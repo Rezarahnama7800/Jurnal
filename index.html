@@ -3,1261 +3,909 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#050505">
 <title>REZX | Trading Journal</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
-
 :root{
- --bg:#050505;--panel:#0d0d0d;--panel2:#121212;
- --line:#262626;--white:#f4f4f4;--muted:#777;
- --silver:#c5c5c5;--green:#b7ff54;--red:#ff5555;
- --gold:#c7a86c;
+ --bg:#050505;--panel:#101010;--panel2:#151515;--line:#292929;
+ --text:#eee;--muted:#858585;--silver:#c9c9c9;
+ --green:#77c69a;--red:#df7777;--gold:#c5ad7a;
 }
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--white);
- font-family:Vazirmatn,sans-serif;
-}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#242424 0,transparent 45%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-.app{max-width:1450px;margin:auto;padding:22px}
-header{
- display:flex;align-items:center;justify-content:space-between;
- gap:12px;margin-bottom:24px;
-}
-.brand{
- font-size:29px;font-weight:900;letter-spacing:4px;
- direction:ltr;
-}
-.brand span{color:var(--silver)}
-.header-right{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.badge{
- font-size:10px;color:var(--muted);
- border:1px solid var(--line);padding:7px 12px;border-radius:20px;
-}
-.btn{
- border:1px solid var(--line);background:#111;color:#ddd;
- padding:10px 15px;border-radius:10px;font-size:12px;
- transition:.2s;
-}
-.btn:hover{border-color:#777;background:#191919}
-.btn.primary{background:#eee;color:#000;border-color:#eee;font-weight:700}
-.btn.green{background:var(--green);color:#000;border-color:var(--green);font-weight:700}
-.btn.danger{border-color:#542626;color:#ff7777}
-.btn.small{padding:6px 10px;font-size:11px}
-.btn.admin.active{border-color:var(--green);color:var(--green)}
-.nav{
- display:flex;gap:8px;overflow:auto;padding:10px 0 20px;
- margin-bottom:10px;
-}
-.nav button{
- white-space:nowrap;background:transparent;border:1px solid var(--line);
- color:#888;padding:10px 18px;border-radius:10px;
-}
-.nav button.active{background:#eee;color:#000;border-color:#eee;font-weight:700}
+.hidden{display:none!important}
+.app{max-width:1450px;margin:auto;padding:25px 22px 70px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:25px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{font-size:23px;font-weight:1000;letter-spacing:-2px;border:1px solid #555;padding:8px 13px;color:#eee}
+.brand small{display:block;color:#777;font-size:9px;letter-spacing:3px;margin-top:5px;direction:ltr}
+.top-actions{display:flex;gap:8px;align-items:center}
+button,.btn{border:1px solid #393939;background:#171717;color:#ddd;padding:10px 14px;border-radius:9px;font-size:12px;transition:.2s}
+button:hover,.btn:hover{border-color:#aaa;background:#222}
+.primary{background:#ddd;color:#080808;border-color:#ddd;font-weight:bold}
+.primary:hover{background:#fff;color:#000}
+.danger{color:#e78c8c;border-color:#673d3d}
+.muted{color:var(--muted)}
+.small{font-size:11px}
 .page{display:none}
 .page.active{display:block}
-.hero{padding:23px 0}
-.eyebrow{font-size:10px;letter-spacing:3px;color:var(--muted);direction:ltr}
-.hero h1{font-size:28px;margin:9px 0 4px}
-.hero p{font-size:12px;color:var(--muted);margin:0}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
-.card,.panel{
- background:var(--panel);border:1px solid var(--line);
- border-radius:15px;padding:17px;
-}
-.stat-label{font-size:11px;color:var(--muted);margin-bottom:12px}
-.stat-value{font-size:24px;font-weight:700;direction:ltr;text-align:right}
-.stat-foot{font-size:10px;color:#666;margin-top:7px}
-.green-text{color:var(--green)!important}
-.red-text{color:var(--red)!important}
-.section-head{
- display:flex;justify-content:space-between;align-items:center;
- gap:10px;margin:26px 0 13px;flex-wrap:wrap;
-}
-.section-head h2{font-size:16px;margin:0}
-.table-wrap{overflow:auto}
-table{width:100%;border-collapse:collapse;min-width:780px}
-th,td{
- text-align:right;padding:12px 10px;
- border-bottom:1px solid #202020;font-size:11px;white-space:nowrap;
-}
-th{color:var(--muted);font-weight:500}
-td{color:#ddd}
+.nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:22px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.nav button{background:transparent;border-color:transparent;color:#888}
+.nav button.active{color:#fff;border-color:#555;background:#171717}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:22px 0 15px}
+.section-title h2{font-size:19px;margin:0}
+.section-title p{font-size:11px;color:#777;margin:6px 0 0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card,.stat{background:linear-gradient(145deg,#141414,#0d0d0d);border:1px solid var(--line);border-radius:14px;padding:17px}
+.stat-label{font-size:11px;color:#888}
+.stat-value{font-size:26px;font-weight:800;margin-top:12px;direction:ltr;text-align:right}
+.stat-sub{font-size:10px;color:#777;margin-top:7px}
+.green{color:var(--green)!important}.red{color:var(--red)!important}
+.gold{color:var(--gold)!important}
+.two-col{display:grid;grid-template-columns:1.35fr 1fr;gap:13px;margin-top:14px}
+.chart-wrap{min-height:250px;position:relative}
+.chart-wrap svg{width:100%;height:250px;overflow:visible}
+.chart-caption{display:flex;justify-content:space-between;color:#777;font-size:10px;margin-top:10px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:760px;font-size:11px}
+th,td{padding:13px 11px;text-align:right;border-bottom:1px solid #222;white-space:nowrap}
+th{color:#999;background:#151515;font-weight:500}
+td{color:#ccc}
 tr:last-child td{border-bottom:0}
-.dir-buy,.result-win{color:var(--green)}
-.dir-sell,.result-loss{color:var(--red)}
-.result-be{color:var(--gold)}
-.actions{display:flex;gap:5px;flex-wrap:wrap}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.field{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
+tr.clickable{cursor:pointer}
+tr.clickable:hover{background:#1b1b1b}
+.empty{text-align:center;color:#777;padding:30px;font-size:12px}
+.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.field{display:flex;flex-direction:column;gap:7px}
 .field label{font-size:11px;color:#999}
-.field input,.field select,.field textarea,.filters input,.filters select{
- width:100%;background:#080808;border:1px solid #292929;
- border-radius:9px;padding:10px;color:#eee;outline:none;font-size:12px;
+.field input,.field select,.field textarea,.filter-input{
+ background:#090909;border:1px solid #333;border-radius:9px;color:#eee;padding:11px;outline:none;width:100%;font-size:12px
 }
-.field input:focus,.field select:focus,.field textarea:focus{border-color:#888}
-.field input[type=file]{font-size:10px}
-.field textarea{min-height:95px;resize:vertical}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#999}
+.field textarea{min-height:90px;resize:vertical}
+.field.full{grid-column:1/-1}
+.form-actions{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap}
+.badge{display:inline-block;padding:5px 8px;border:1px solid #393939;border-radius:6px;font-size:10px;color:#aaa}
+.list{display:grid;gap:8px}
+.list-item{border:1px solid #292929;border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.list-item strong{font-size:12px}
+.list-item small{display:block;color:#888;font-size:10px;margin-top:6px}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}
-.filters input,.filters select{width:auto}
-.empty{padding:35px 10px;text-align:center;color:#666;font-size:12px}
-.rule{
- display:flex;align-items:center;justify-content:space-between;
- gap:10px;padding:12px 0;border-bottom:1px solid #202020;
-}
-.rule:last-child{border:0}
-.rule-text{font-size:12px;line-height:1.9}
-.rule-check{color:var(--green)}
-.note-item{
- padding:14px;border:1px solid #222;border-radius:11px;
- background:#090909;margin-bottom:10px;
-}
-.note-item h3{margin:0 0 7px;font-size:13px}
-.note-item p{
- margin:0;color:#999;font-size:11px;line-height:2;
- white-space:pre-wrap;overflow-wrap:anywhere;
-}
-.note-meta{color:#555;font-size:10px;margin-bottom:7px}
-.modal-backdrop{
- display:none;position:fixed;inset:0;background:#000d;z-index:100;
- align-items:center;justify-content:center;padding:14px;
-}
-.modal-backdrop.show{display:flex}
-.modal{
- background:#0b0b0b;border:1px solid #333;border-radius:17px;
- width:100%;max-width:650px;max-height:92vh;overflow:auto;padding:21px;
-}
-.modal h2{margin:0 0 17px;font-size:18px}
-.modal-actions{
- display:flex;gap:8px;justify-content:flex-end;
- margin-top:12px;flex-wrap:wrap;
-}
-.admin-banner{
- display:none;border:1px solid #36521e;background:#10180a;
- color:var(--green);padding:11px 15px;border-radius:11px;
- margin-bottom:15px;font-size:11px;
- justify-content:space-between;align-items:center;
-}
-.admin-banner.show{display:flex}
-.toast{
- position:fixed;bottom:20px;right:20px;background:#171717;
- border:1px solid #444;padding:12px 17px;border-radius:11px;
- z-index:200;display:none;font-size:12px;max-width:90vw;
-}
-.toast.show{display:block}
-.disclaimer{font-size:10px;color:#555;line-height:2;margin:25px 0}
-footer{color:#444;text-align:center;padding:25px 0;font-size:10px;letter-spacing:3px;direction:ltr}
-
-/* EQUITY CURVE */
-.equity-card{
- background:
- radial-gradient(ellipse at 85% 0%,#1b2810 0%,transparent 42%),
- linear-gradient(145deg,#111,#080808);
- border:1px solid #292929;border-radius:17px;padding:20px;overflow:hidden;
-}
-.equity-top{
- display:flex;justify-content:space-between;
- align-items:flex-start;gap:12px;flex-wrap:wrap;
-}
-.equity-main{font-size:29px;font-weight:800;direction:ltr}
-.equity-caption{font-size:11px;color:#777;margin-top:5px}
-.equity-change{
- font-size:11px;padding:8px 13px;border-radius:20px;
- background:#15200d;color:var(--green);
-}
-.equity-change.negative{background:#241010;color:#ff6666}
-.equity-chart{width:100%;height:240px;margin-top:20px;display:block;overflow:visible}
-.equity-chart text{font-family:Vazirmatn,sans-serif}
-.equity-legend{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:10px;margin-top:10px;
-}
-.equity-legend div{
- background:#111;border:1px solid #252525;
- padding:10px;border-radius:10px;
-}
-.equity-legend span{display:block;color:#777;font-size:9px;margin-bottom:6px}
-.equity-legend b{font-size:12px;direction:ltr;display:block}
-.equity-tooltip{
- font-size:11px;color:#bbb;background:#151515;
- border:1px solid #303030;padding:10px 12px;border-radius:9px;
- margin-top:10px;min-height:36px;
-}
-.chart-point{cursor:pointer}
-.chart-point:hover{r:7}
-
-/* IMAGES */
-.trade-image-preview{
- width:100%;min-height:115px;border:1px dashed #393939;
- border-radius:10px;background:#080808;
- display:flex;align-items:center;justify-content:center;
- overflow:hidden;margin:5px 0;
-}
-.trade-image-preview img{
- width:100%;max-height:210px;object-fit:contain;
- display:block;cursor:zoom-in;
-}
-.trade-image-preview:empty:after{
- content:"NO IMAGE";color:#555;font-size:10px;letter-spacing:2px;
-}
-.image-gallery{
- display:grid;grid-template-columns:1fr 1fr;gap:12px;
-}
-.image-gallery img{
- width:100%;max-height:70vh;object-fit:contain;
- border-radius:10px;background:#080808;
-}
-.image-card{
- border:1px solid #282828;background:#090909;
- padding:10px;border-radius:12px;
-}
-.image-card h4{font-size:11px;color:#999;margin:0 0 9px}
-.image-card img{width:100%;height:120px;object-fit:contain;cursor:zoom-in}
-.image-card .empty{padding:35px 5px}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){
- .app{padding:13px}
- .brand{font-size:23px}
- .hero h1{font-size:23px}
- .grid{gap:8px}
- .card{padding:12px}
- .stat-value{font-size:19px}
- .two-col{grid-template-columns:1fr}
- .form-grid{grid-template-columns:1fr}
- .nav button{padding:9px 13px}
- .equity-card{padding:14px}
- .equity-chart{height:190px}
- .equity-main{font-size:23px}
- .equity-legend{gap:6px}
- .equity-legend div{padding:8px}
+.filters select,.filters input{background:#090909;color:#ddd;border:1px solid #333;border-radius:8px;padding:9px;font-size:11px}
+.click-hint{font-size:10px;color:#777;margin:8px 0 12px}
+.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.metric{background:#0b0b0b;border:1px solid #292929;padding:12px;border-radius:9px}
+.metric span{display:block;color:#888;font-size:10px}
+.metric strong{display:block;font-size:18px;margin-top:8px;direction:ltr;text-align:right}
+.strategy-card{border:1px solid #333;background:linear-gradient(140deg,#171717,#0c0c0c);border-radius:13px;padding:16px;margin-bottom:11px}
+.strategy-head{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.strategy-head h3{margin:0;font-size:15px}
+.strategy-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:15px}
+.strategy-grid div{background:#090909;border:1px solid #252525;padding:10px;border-radius:8px}
+.strategy-grid small{display:block;color:#888;font-size:9px}
+.strategy-grid strong{display:block;margin-top:7px;font-size:15px;direction:ltr;text-align:right}
+.detail-panel{margin-top:12px;border:1px solid #383838;background:#0a0a0a;padding:14px;border-radius:10px}
+.thumb{width:75px;height:55px;object-fit:cover;border:1px solid #444;border-radius:6px;cursor:pointer}
+.image-preview{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.upload-box{border:1px dashed #555;padding:13px;border-radius:9px;background:#0a0a0a}
+.upload-box input{font-size:10px;max-width:100%}
+.modal-backdrop{position:fixed;inset:0;background:#000c;backdrop-filter:blur(8px);z-index:1000;display:flex;align-items:center;justify-content:center;padding:18px}
+.modal{width:min(720px,100%);max-height:90vh;overflow:auto;background:#111;border:1px solid #444;border-radius:16px;padding:22px;box-shadow:0 25px 100px #000}
+.modal h2{font-size:18px;margin:0 0 8px}
+.modal-close{float:left}
+.auth-backdrop{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px;background:#0009;backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)}
+.auth-box{width:min(410px,100%);background:linear-gradient(145deg,#191919,#090909);border:1px solid #555;border-radius:18px;padding:30px;box-shadow:0 30px 100px #000}
+.auth-logo{text-align:center;font-size:34px;font-weight:1000;letter-spacing:-3px}
+.auth-sub{text-align:center;color:#888;font-size:9px;letter-spacing:4px;margin:7px 0 27px;direction:ltr}
+.auth-box h2{text-align:center;font-size:17px;margin:0 0 8px}
+.auth-box .desc{text-align:center;color:#888;font-size:11px;margin-bottom:22px;line-height:2}
+.auth-box input{width:100%;background:#080808;color:white;border:1px solid #383838;padding:13px;border-radius:9px;margin:6px 0 12px;outline:none}
+.auth-box label{font-size:11px;color:#aaa}
+.auth-box button{width:100%;margin-top:8px}
+.auth-switch{background:transparent!important;border:0!important;color:#aaa!important}
+.auth-error{color:#e58a8a;font-size:11px;min-height:18px;margin-top:8px;text-align:center}
+.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#eee;color:#080808;padding:12px 18px;border-radius:9px;z-index:3000;font-size:12px;display:none;box-shadow:0 5px 30px #000}
+.image-modal img{max-width:95vw;max-height:85vh;object-fit:contain}
+.footer{text-align:center;color:#555;font-size:9px;letter-spacing:3px;margin-top:35px;direction:ltr}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}.form-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){
+ .app{padding:15px 12px 50px}.topbar{align-items:flex-start}.brand small{font-size:8px}
+ .nav{display:grid;grid-template-columns:repeat(3,1fr)}
+ .nav button{padding:10px 5px;font-size:10px}
+ .grid{gap:8px}.stat{padding:12px}.stat-value{font-size:21px}
+ .form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}
+ .strategy-grid{grid-template-columns:repeat(2,1fr)}
+ .metric-row{grid-template-columns:repeat(2,1fr)}
+ .section-title h2{font-size:16px}
 }
 </style>
 </head>
 <body>
 
-<div class="app">
-<header>
- <div class="brand">REZ<span>X</span></div>
- <div class="header-right">
-  <span class="badge" id="accountBadge">TRADING JOURNAL</span>
-  <button class="btn admin" id="adminToggle" onclick="toggleAdmin()">⚙ مدیریت</button>
+<div class="app" id="app">
+<header class="topbar">
+ <div class="brand">
+  <div class="logo">REZX</div>
+  <div><strong>TRADING JOURNAL</strong><small>DISCIPLINE / PERFORMANCE / CONTROL</small></div>
+ </div>
+ <div class="top-actions">
+  <span class="small muted" id="userLabel"></span>
+  <button onclick="logout()">خروج</button>
  </div>
 </header>
 
-<div class="admin-banner" id="adminBanner">
- <span>● ADMIN MODE ACTIVE</span>
- <button class="btn small" onclick="logoutAdmin()">خروج از مدیریت</button>
-</div>
-
-<nav class="nav">
- <button class="active" onclick="showPage('dashboard',this)">داشبورد</button>
- <button onclick="showPage('trades',this)">معاملات</button>
- <button onclick="showPage('analytics',this)">تحلیل عملکرد</button>
- <button onclick="showPage('journal',this)">ژورنال و قوانین</button>
- <button onclick="showPage('settings',this)">تنظیمات</button>
+<nav class="nav" id="mainNav">
+ <button class="active" data-page="dashboard">داشبورد</button>
+ <button data-page="trades">معاملات</button>
+ <button data-page="analytics">تحلیل عملکرد</button>
+ <button data-page="strategies">استراتژی</button>
+ <button data-page="rules">قوانین معاملاتی</button>
+ <button data-page="notes">یادداشت‌ها</button>
+ <button data-page="settings">تنظیمات و پشتیبان</button>
 </nav>
 
 <!-- DASHBOARD -->
-<section class="page active" id="dashboard">
- <div class="hero">
-  <div class="eyebrow">PERFORMANCE OVER PROFIT</div>
-  <h1>مرکز عملکرد معاملاتی</h1>
-  <p>تصمیم‌ها را ثبت کن؛ عملکردت را تحلیل کن؛ سیستم را بهبود بده.</p>
- </div>
-
+<section class="page active" id="page-dashboard">
+ <div class="section-title"><div><h2>نمای کلی عملکرد</h2><p>کنترل سرمایه، کیفیت اجرا و نتیجه معاملات</p></div><span class="badge">REZX / OVERVIEW</span></div>
  <div class="grid">
-  <div class="card"><div class="stat-label">موجودی حساب</div><div class="stat-value" id="statBalance">$0</div><div class="stat-foot">Balance</div></div>
-  <div class="card"><div class="stat-label">سود / زیان خالص</div><div class="stat-value" id="statPnL">$0</div><div class="stat-foot">Net P&amp;L</div></div>
-  <div class="card"><div class="stat-label">Win Rate</div><div class="stat-value" id="statWin">0%</div><div class="stat-foot">نرخ معاملات برنده</div></div>
-  <div class="card"><div class="stat-label">تعداد معاملات</div><div class="stat-value" id="statTrades">0</div><div class="stat-foot">Total trades</div></div>
-  <div class="card"><div class="stat-label">Profit Factor</div><div class="stat-value" id="statPF">0.00</div><div class="stat-foot">Gross profit / gross loss</div></div>
-  <div class="card"><div class="stat-label">میانگین سود</div><div class="stat-value green-text" id="statAvgWin">$0</div><div class="stat-foot">Average winning trade</div></div>
-  <div class="card"><div class="stat-label">میانگین ضرر</div><div class="stat-value red-text" id="statAvgLoss">$0</div><div class="stat-foot">Average losing trade</div></div>
-  <div class="card"><div class="stat-label">Expectancy</div><div class="stat-value" id="statExpect">$0</div><div class="stat-foot">Expected value per trade</div></div>
+  <div class="stat"><div class="stat-label">موجودی حساب</div><div class="stat-value" id="dBalance">$0</div><div class="stat-sub">بر اساس سرمایه اولیه و نتایج ثبت‌شده</div></div>
+  <div class="stat"><div class="stat-label">سود / زیان خالص</div><div class="stat-value" id="dNet">$0</div><div class="stat-sub">مجموع نتایج معاملات</div></div>
+  <div class="stat"><div class="stat-label">نرخ برد</div><div class="stat-value" id="dWin">0%</div><div class="stat-sub">درصد معاملات سودده از معاملات تعیین‌تکلیف‌شده</div></div>
+  <div class="stat"><div class="stat-label">تعداد معاملات</div><div class="stat-value" id="dCount">0</div><div class="stat-sub">کل معاملات ثبت‌شده</div></div>
+  <div class="stat"><div class="stat-label">Profit Factor</div><div class="stat-value" id="dPF">0</div><div class="stat-sub">سود ناخالص تقسیم بر زیان ناخالص</div></div>
+  <div class="stat"><div class="stat-label">میانگین برد</div><div class="stat-value green" id="dAvgWin">$0</div><div class="stat-sub">میانگین نتیجه معاملات مثبت</div></div>
+  <div class="stat"><div class="stat-label">میانگین باخت</div><div class="stat-value red" id="dAvgLoss">$0</div><div class="stat-sub">میانگین قدرمطلق معاملات منفی</div></div>
+  <div class="stat"><div class="stat-label">Expectancy</div><div class="stat-value" id="dExpect">$0</div><div class="stat-sub">میانگین نتیجه مورد انتظار هر معامله</div></div>
  </div>
-
- <div class="section-head"><h2>Equity Performance</h2><span class="badge">CUMULATIVE P&amp;L</span></div>
- <div class="equity-card">
-  <div class="equity-top">
-   <div>
-    <div class="stat-label">TOTAL CUMULATIVE P&amp;L</div>
-    <div class="equity-main" id="equityTotal">$0.00</div>
-    <div class="equity-caption">روند تجمعی سود و زیان معاملات ثبت‌شده</div>
+ <div class="two-col">
+  <div class="card">
+   <div class="section-title"><div><h2>منحنی عملکرد سرمایه</h2><p>تغییر تجمعی نتیجه معاملات</p></div><span class="badge">EQUITY CURVE</span></div>
+   <div class="chart-wrap" id="equityChart"></div>
+  </div>
+  <div class="card">
+   <div class="section-title"><div><h2>خلاصه معاملات</h2><p>وضعیت کلی معاملات ثبت‌شده</p></div></div>
+   <div class="metric-row" id="quickMetrics"></div>
+   <div style="margin-top:17px">
+    <div class="list-item"><span class="muted small">بهترین معامله</span><strong class="green" id="bestTrade">—</strong></div>
+    <div class="list-item"><span class="muted small">بدترین معامله</span><strong class="red" id="worstTrade">—</strong></div>
    </div>
-   <div class="equity-change" id="equityChange">0.00%</div>
   </div>
-  <svg id="equityChart" class="equity-chart" viewBox="0 0 900 240" preserveAspectRatio="none"></svg>
-  <div class="equity-legend">
-   <div><span>BEST PERFORMANCE</span><b class="green-text" id="equityBest">$0</b></div>
-   <div><span>WORST PERFORMANCE</span><b class="red-text" id="equityWorst">$0</b></div>
-   <div><span>STARTING POINT</span><b id="equityStart">$0</b></div>
-  </div>
-  <div class="equity-tooltip" id="equityTooltip">برای مشاهده جزئیات، نمودار را بررسی کن.</div>
  </div>
-
- <div class="section-head"><h2>آخرین معاملات</h2><button class="btn small" onclick="showPage('trades')">مشاهده همه</button></div>
- <div class="panel table-wrap">
-  <table>
-   <thead><tr><th>تاریخ</th><th>نماد</th><th>جهت</th><th>نتیجه</th><th>P&amp;L</th></tr></thead>
-   <tbody id="recentTrades"></tbody>
-  </table>
- </div>
+ <div class="section-title"><div><h2>آخرین معاملات</h2><p>آخرین سوابق ثبت‌شده</p></div><button onclick="goPage('trades')">مشاهده همه</button></div>
+ <div class="table-wrap"><table><thead><tr><th>تاریخ</th><th>نماد</th><th>جهت</th><th>استراتژی</th><th>نتیجه</th><th>وضعیت روانی</th></tr></thead><tbody id="recentTrades"></tbody></table></div>
+ <div class="section-title"><div><h2>استراتژی‌های فعال</h2><p>خلاصه عملکرد هر استراتژی</p></div><button onclick="goPage('strategies')">تحلیل استراتژی‌ها</button></div>
+ <div id="dashboardStrategies"></div>
 </section>
 
 <!-- TRADES -->
-<section class="page" id="trades">
- <div class="hero"><div class="eyebrow">TRADE DATABASE</div><h1>معاملات</h1><p>ثبت و بررسی تمام جزئیات معاملات.</p></div>
- <div class="section-head"><h2>لیست معاملات</h2><button class="btn primary" onclick="openTradeModal()">＋ افزودن معامله</button></div>
+<section class="page" id="page-trades">
+ <div class="section-title"><div><h2>دفتر ثبت معاملات</h2><p>اطلاعات ورود، خروج، ریسک، احساسات و تصاویر چارت</p></div><button class="primary" onclick="openTradeForm()">+ ثبت معامله</button></div>
  <div class="filters">
-  <input id="tradeSearch" placeholder="جستجوی نماد یا ستاپ..." oninput="renderTrades()">
-  <select id="tradeFilter" onchange="renderTrades()">
-   <option value="">همه نتایج</option><option value="win">برد</option><option value="loss">باخت</option><option value="be">سر به سر</option>
-  </select>
+  <input id="tradeSearch" placeholder="جستجوی نماد یا استراتژی..." oninput="renderTrades()">
+  <select id="tradeResultFilter" onchange="renderTrades()"><option value="">همه نتایج</option><option value="win">سودده</option><option value="loss">زیان‌ده</option><option value="be">سر به سر</option></select>
+  <select id="tradeEmotionFilter" onchange="renderTrades()"><option value="">همه حالات روانی</option><option>آرامش</option><option>ترس</option><option>طمع</option><option>عجله</option><option>استرس</option><option>انتقام</option><option>خستگی</option><option>اعتمادبه‌نفس</option></select>
+  <button onclick="clearTradeFilters()">پاک‌کردن فیلترها</button>
  </div>
- <div class="panel table-wrap">
-  <table>
-   <thead><tr><th>تاریخ</th><th>نماد</th><th>جهت</th><th>ورود</th><th>خروج</th><th>ریسک</th><th>نتیجه</th><th>P&amp;L</th><th>ستاپ</th><th>تصاویر</th><th>مدیریت</th></tr></thead>
-   <tbody id="tradesTable"></tbody>
-  </table>
- </div>
+ <div class="table-wrap"><table><thead><tr>
+  <th>تاریخ</th><th>ساعت</th><th>نماد</th><th>جهت</th><th>استراتژی</th><th>نتیجه</th><th>R</th><th>روان‌شناسی</th><th>کیفیت اجرا</th><th>تصاویر</th><th>عملیات</th>
+ </tr></thead><tbody id="tradeRows"></tbody></table></div>
+ <p class="click-hint">برای مشاهده جزئیات هر معامله روی ردیف آن کلیک کن.</p>
 </section>
 
 <!-- ANALYTICS -->
-<section class="page" id="analytics">
- <div class="hero"><div class="eyebrow">DATA &amp; ANALYSIS</div><h1>تحلیل عملکرد</h1><p>تحلیل آماری رفتار و خروجی سیستم معاملاتی.</p></div>
+<section class="page" id="page-analytics">
+ <div class="section-title"><div><h2>تحلیل عملکرد</h2><p>برای مشاهده معاملات مرتبط روی هر شاخص یا گزینه کلیک کن.</p></div><span class="badge">PERFORMANCE ANALYSIS</span></div>
  <div class="grid">
-  <div class="card"><div class="stat-label">معاملات برنده</div><div class="stat-value green-text" id="aWins">0</div></div>
-  <div class="card"><div class="stat-label">معاملات بازنده</div><div class="stat-value red-text" id="aLosses">0</div></div>
-  <div class="card"><div class="stat-label">بهترین معامله</div><div class="stat-value green-text" id="aBest">$0</div></div>
-  <div class="card"><div class="stat-label">بدترین معامله</div><div class="stat-value red-text" id="aWorst">$0</div></div>
+  <div class="stat clickable" onclick="showDrill('daily','')"><div class="stat-label">روزهای معاملاتی</div><div class="stat-value" id="aDays">0</div><div class="stat-sub">برای مشاهده معاملات روزانه کلیک کن</div></div>
+  <div class="stat clickable" onclick="showDrill('emotion','آرامش')"><div class="stat-label">معاملات در آرامش</div><div class="stat-value" id="aCalm">0</div><div class="stat-sub">مشاهده معاملات انجام‌شده در آرامش</div></div>
+  <div class="stat clickable" onclick="showDrill('quality','عالی')"><div class="stat-label">اجرای عالی</div><div class="stat-value" id="aExcellent">0</div><div class="stat-sub">معاملات با کیفیت اجرای عالی</div></div>
+  <div class="stat clickable" onclick="showDrill('followed','')"><div class="stat-label">پایبندی به پلن</div><div class="stat-value" id="aFollow">0%</div><div class="stat-sub">مشاهده معاملات مطابق پلن</div></div>
  </div>
- <div class="two-col" style="margin-top:14px">
-  <div class="panel"><h3 style="font-size:13px">عملکرد خرید / فروش</h3><div id="directionStats"></div></div>
-  <div class="panel"><h3 style="font-size:13px">عملکرد سشن‌ها</h3><div id="sessionStats"></div></div>
+ <div class="two-col">
+  <div class="card"><div class="section-title"><div><h2>عملکرد روزانه</h2><p>روی هر روز کلیک کن تا معاملات همان روز نمایش داده شوند.</p></div></div><div id="dailyPerformance" class="list"></div></div>
+  <div class="card"><div class="section-title"><div><h2>روان‌شناسی معاملات</h2><p>تعداد و نتیجه معاملات در هر حالت ذهنی</p></div></div><div id="emotionPerformance" class="list"></div></div>
  </div>
- <div class="section-head"><h2>عملکرد روزانه</h2></div>
- <div class="panel" id="dailyStats"></div>
- <div class="section-head"><h2>تحلیل روانشناسی</h2></div>
- <div class="panel" id="emotionStats"></div>
+ <div class="two-col">
+  <div class="card"><div class="section-title"><div><h2>عملکرد بر اساس سشن</h2><p>تحلیل بازدهی هر بازه معاملاتی</p></div></div><div id="sessionPerformance" class="list"></div></div>
+  <div class="card"><div class="section-title"><div><h2>عملکرد خرید و فروش</h2><p>مقایسه معاملات Long و Short</p></div></div><div id="directionPerformance" class="list"></div></div>
+ </div>
+ <div class="card" style="margin-top:14px">
+  <div class="section-title"><div><h2 id="drillTitle">جزئیات انتخاب‌شده</h2><p id="drillDesc">برای مشاهده معاملات، یکی از شاخص‌های بالا را انتخاب کن.</p></div><button onclick="clearDrill()">پاک‌کردن انتخاب</button></div>
+  <div class="table-wrap"><table><thead><tr><th>تاریخ</th><th>نماد</th><th>جهت</th><th>استراتژی</th><th>نتیجه</th><th>حالت روانی</th><th>کیفیت</th></tr></thead><tbody id="drillRows"><tr><td colspan="7" class="empty">هنوز موردی انتخاب نشده است.</td></tr></tbody></table></div>
+ </div>
 </section>
 
-<!-- JOURNAL -->
-<section class="page" id="journal">
- <div class="hero"><div class="eyebrow">PROCESS &amp; DISCIPLINE</div><h1>ژورنال و قوانین</h1><p>رفتار، تصمیم و اجرای سیستم را مستند کن.</p></div>
- <div class="two-col">
-  <div class="panel">
-   <div class="section-head" style="margin-top:0"><h2>قوانین معاملاتی</h2><button class="btn small" onclick="addRule()">＋ قانون</button></div>
-   <div id="rulesList"></div>
-  </div>
-  <div class="panel">
-   <div class="section-head" style="margin-top:0"><h2>یادداشت روزانه</h2><button class="btn small primary" onclick="openNoteModal()">＋ یادداشت</button></div>
-   <div id="notesList"></div>
-  </div>
+<!-- STRATEGIES -->
+<section class="page" id="page-strategies">
+ <div class="section-title"><div><h2>مرکز تحلیل استراتژی‌ها</h2><p>عملکرد هر استراتژی به‌صورت مستقل و بر اساس معاملات واقعی ثبت‌شده</p></div><span class="badge">STRATEGY INTELLIGENCE</span></div>
+ <div class="grid">
+  <div class="stat"><div class="stat-label">تعداد استراتژی‌ها</div><div class="stat-value" id="sCount">0</div></div>
+  <div class="stat"><div class="stat-label">بهترین استراتژی بر اساس سود خالص</div><div class="stat-value" style="font-size:17px" id="sBest">—</div></div>
+  <div class="stat"><div class="stat-label">بالاترین نرخ برد</div><div class="stat-value" id="sWin">0%</div></div>
+  <div class="stat"><div class="stat-label">مجموع معاملات دارای استراتژی</div><div class="stat-value" id="sTrades">0</div></div>
+ </div>
+ <div class="section-title"><div><h2>گزارش تفکیکی استراتژی‌ها</h2><p>برای مشاهده تحلیل کامل و معاملات هر استراتژی روی آن کلیک کن.</p></div></div>
+ <div id="strategyList"></div>
+ <div class="card" id="strategyDetail"><div class="empty">یک استراتژی را انتخاب کن تا گزارش کامل آن نمایش داده شود.</div></div>
+</section>
+
+<!-- RULES -->
+<section class="page" id="page-rules">
+ <div class="section-title"><div><h2>قوانین معاملاتی</h2><p>چارچوب اجرایی و انضباط معاملاتی</p></div><button class="primary" onclick="addRule()">+ افزودن قانون</button></div>
+ <div id="rulesList" class="list"></div>
+</section>
+
+<!-- NOTES -->
+<section class="page" id="page-notes">
+ <div class="section-title"><div><h2>یادداشت‌های معاملاتی</h2><p>ثبت تحلیل‌ها، مشاهدات و نکات روزانه</p></div></div>
+ <div class="card">
+  <div class="field"><label>یادداشت روزانه</label><textarea id="dailyNote" placeholder="امروز چه چیزی یاد گرفتم؟ چه اشتباهی داشتم؟"></textarea></div>
+  <div class="form-actions"><button class="primary" onclick="saveNote()">ذخیره یادداشت</button></div>
+  <div id="noteStatus" class="small muted" style="margin-top:10px"></div>
  </div>
 </section>
 
 <!-- SETTINGS -->
-<section class="page" id="settings">
- <div class="hero"><div class="eyebrow">CONFIGURATION</div><h1>تنظیمات</h1><p>تنظیم حساب، داده‌ها و مدیریت ژورنال.</p></div>
- <div class="two-col">
-  <div class="panel">
-   <h2 style="font-size:14px">تنظیم حساب</h2>
-   <div class="field"><label>نام حساب</label><input id="setAccountName" placeholder="REZX Trading"></div>
-   <div class="field"><label>موجودی اولیه (USD)</label><input id="setInitialBalance" type="number" step="any"></div>
-   <div class="field"><label>ریسک پیش‌فرض (%)</label><input id="setRisk" type="number" step="any"></div>
-   <button class="btn primary" onclick="saveSettings()">ذخیره تنظیمات</button>
+<section class="page" id="page-settings">
+ <div class="section-title"><div><h2>تنظیمات حساب</h2><p>سرمایه اولیه، واحد پول و مدیریت اطلاعات</p></div></div>
+ <div class="card">
+  <div class="form-grid">
+   <div class="field"><label>نام حساب</label><input id="accountName" placeholder="Trading Account"></div>
+   <div class="field"><label>سرمایه اولیه</label><input id="initialBalance" type="number" step="any"></div>
+   <div class="field"><label>ریسک پیش‌فرض درصد</label><input id="defaultRisk" type="number" step="any"></div>
+   <div class="field"><label>واحد پول</label><select id="currency"><option value="$">دلار ($)</option><option value="€">یورو (€)</option><option value="تومان">تومان</option></select></div>
   </div>
-  <div class="panel">
-   <h2 style="font-size:14px">مدیریت داده‌ها</h2>
-   <p style="font-size:11px;color:#888;line-height:2">از اطلاعات ژورنال خروجی بگیر یا نسخه پشتیبان قبلی را بازیابی کن.</p>
-   <div style="display:flex;gap:8px;flex-wrap:wrap">
-    <button class="btn" onclick="exportData()">خروجی JSON</button>
-    <button class="btn" onclick="exportCSV()">خروجی CSV</button>
-    <button class="btn danger" onclick="clearData()">حذف همه اطلاعات</button>
-   </div>
-   <hr style="border:0;border-top:1px solid #252525;margin:17px 0">
-   <div class="field"><label>فایل پشتیبان JSON</label><input type="file" id="importFile" accept=".json,application/json"></div>
-   <button class="btn" onclick="importData()">بازیابی اطلاعات</button>
-  </div>
+  <div class="form-actions"><button class="primary" onclick="saveSettings()">ذخیره تنظیمات</button></div>
  </div>
- <div class="panel" style="margin-top:14px">
-  <h2 style="font-size:14px">دسترسی مدیریت</h2>
-  <p style="font-size:11px;color:#888;line-height:2">برای مدیریت اطلاعات، حالت مدیریت را فعال و وارد حساب مدیر شو.</p>
-  <button class="btn admin" onclick="toggleAdmin()">فعال‌سازی پنل مدیریت</button>
+ <div class="card" style="margin-top:14px">
+  <h3 style="font-size:14px">پشتیبان‌گیری و بازیابی</h3>
+  <p class="small muted">برای جلوگیری از ازدست‌رفتن معاملات و تصاویر، مرتباً پشتیبان تهیه کن.</p>
+  <div class="form-actions">
+   <button onclick="exportBackup()">دریافت پشتیبان JSON</button>
+   <button onclick="document.getElementById('backupFile').click()">بازیابی پشتیبان</button>
+   <button onclick="exportCSV()">خروجی CSV معاملات</button>
+   <input id="backupFile" type="file" accept=".json,application/json" class="hidden">
+  </div>
  </div>
 </section>
 
-<div class="disclaimer">
- REZX TRADING JOURNAL — PERSONAL PERFORMANCE TOOL.
- DATA IS STORED LOCALLY IN YOUR BROWSER.
- CLIENT-SIDE LOGIN IS NOT SECURE FOR SENSITIVE DATA.
-</div>
-<footer>REZX · BUILT FOR DISCIPLINE</footer>
+<div class="footer">REZX / BUILT FOR DISCIPLINE</div>
 </div>
 
-<!-- LOGIN MODAL -->
-<div class="modal-backdrop" id="loginModal">
- <div class="modal" style="max-width:400px">
-  <h2>ورود مدیر</h2>
-  <div class="field"><label>نام کاربری</label><input id="loginUser" autocomplete="username"></div>
-  <div class="field"><label>رمز عبور</label><input id="loginPass" type="password" autocomplete="current-password"></div>
-  <div class="modal-actions">
-   <button class="btn" onclick="closeLogin()">لغو</button>
-   <button class="btn primary" onclick="loginAdmin()">ورود</button>
-  </div>
+<!-- AUTH MODAL -->
+<div class="auth-backdrop" id="authBackdrop">
+ <div class="auth-box">
+  <div class="auth-logo">REZX</div><div class="auth-sub">TRADING JOURNAL / ACCESS</div>
+  <h2 id="authTitle">ورود به حساب</h2>
+  <div class="desc" id="authDesc">برای دسترسی به ژورنال معاملاتی وارد حساب خود شو.</div>
+  <form id="authForm">
+   <label>نام کاربری</label><input id="authUsername" autocomplete="username" minlength="3" required placeholder="Username">
+   <label>رمز عبور</label><input id="authPassword" type="password" autocomplete="current-password" minlength="6" required placeholder="Password">
+   <button class="primary" id="authSubmit" type="submit">ورود</button>
+  </form>
+  <div class="auth-error" id="authError"></div>
+  <button class="auth-switch" id="authSwitch" onclick="switchAuth()">حساب نداری؟ ثبت‌نام کن</button>
+  <div class="small muted" style="text-align:center;margin-top:15px">ACCESS SESSION / 12 HOURS</div>
  </div>
 </div>
 
 <!-- TRADE MODAL -->
-<div class="modal-backdrop" id="tradeModal">
+<div class="modal-backdrop hidden" id="tradeBackdrop">
  <div class="modal">
-  <h2 id="tradeModalTitle">ثبت معامله</h2>
-  <form id="tradeForm" onsubmit="saveTrade(event)">
-   <input type="hidden" id="tradeId">
+  <button class="modal-close" onclick="closeTradeForm()">✕</button>
+  <h2 id="tradeModalTitle">ثبت معامله جدید</h2><p class="small muted">تمام اطلاعات مهم معامله را ثبت کن.</p>
+  <form id="tradeForm">
+   <input type="hidden" id="editTradeId">
    <div class="form-grid">
-    <div class="field"><label>تاریخ</label><input type="date" id="tDate" required></div>
-    <div class="field"><label>نماد</label><input id="tSymbol" placeholder="XAUUSD" required></div>
-    <div class="field"><label>جهت</label><select id="tDirection"><option value="buy">Buy / خرید</option><option value="sell">Sell / فروش</option></select></div>
-    <div class="field"><label>سشن</label><select id="tSession"><option>London</option><option>New York</option><option>Asia</option><option>Overlap</option><option>Other</option></select></div>
-    <div class="field"><label>قیمت ورود</label><input type="number" step="any" id="tEntry"></div>
-    <div class="field"><label>قیمت خروج</label><input type="number" step="any" id="tExit"></div>
-    <div class="field"><label>حد ضرر</label><input type="number" step="any" id="tSL"></div>
-    <div class="field"><label>حد سود</label><input type="number" step="any" id="tTP"></div>
-    <div class="field"><label>ریسک (%)</label><input type="number" step="any" id="tRisk"></div>
-    <div class="field"><label>سود / زیان (USD)</label><input type="number" step="any" id="tPnL" required></div>
-    <div class="field"><label>نتیجه</label><select id="tResult"><option value="win">برد</option><option value="loss">باخت</option><option value="be">سر به سر</option></select></div>
-    <div class="field"><label>ستاپ</label><input id="tSetup" placeholder="Setup"></div>
-    <div class="field"><label>احساس قبل معامله</label><select id="tEmotion"><option>آرام</option><option>تمرکز</option><option>ترس</option><option>طمع</option><option>عجله</option><option>انتقام</option><option>FOMO</option><option>خستگی</option><option>نامشخص</option></select></div>
+    <div class="field"><label>تاریخ</label><input id="tDate" type="date" required></div>
+    <div class="field"><label>ساعت</label><input id="tTime" type="time"></div>
+    <div class="field"><label>نماد</label><input id="tSymbol" value="XAUUSD" required></div>
+    <div class="field"><label>جهت معامله</label><select id="tDirection"><option value="خرید">خرید / Long</option><option value="فروش">فروش / Short</option></select></div>
+    <div class="field"><label>سشن معاملاتی</label><select id="tSession"><option>آسیا</option><option>لندن</option><option>نیویورک</option><option>لندن - نیویورک</option><option>سایر</option></select></div>
+    <div class="field"><label>استراتژی</label><input id="tStrategy" list="strategyOptions" placeholder="نام استراتژی را وارد کن"><datalist id="strategyOptions"></datalist></div>
+    <div class="field"><label>قیمت ورود</label><input id="tEntry" type="number" step="any"></div>
+    <div class="field"><label>قیمت خروج</label><input id="tExit" type="number" step="any"></div>
+    <div class="field"><label>حد ضرر</label><input id="tSL" type="number" step="any"></div>
+    <div class="field"><label>حد سود</label><input id="tTP" type="number" step="any"></div>
+    <div class="field"><label>ریسک معامله (درصد)</label><input id="tRisk" type="number" step="any" placeholder="مثلاً 1"></div>
+    <div class="field"><label>نتیجه مالی معامله</label><input id="tPnL" type="number" step="any" required placeholder="مثلاً 120 یا -50"></div>
+    <div class="field"><label>نتیجه بر حسب R</label><input id="tR" type="number" step="any" placeholder="مثلاً 2 یا -1"></div>
+    <div class="field"><label>وضعیت روانی</label><select id="tEmotion"><option>آرامش</option><option>ترس</option><option>طمع</option><option>عجله</option><option>استرس</option><option>انتقام</option><option>خستگی</option><option>اعتمادبه‌نفس</option></select></div>
+    <div class="field"><label>کیفیت اجرا</label><select id="tQuality"><option>عالی</option><option>خوب</option><option>متوسط</option><option>ضعیف</option><option>بسیار ضعیف</option></select></div>
+    <div class="field"><label>رعایت پلن معاملاتی</label><select id="tFollowed"><option value="yes">بله</option><option value="no">خیر</option></select></div>
+    <div class="field full"><label>دلیل ورود / ستاپ</label><textarea id="tSetup" placeholder="شرایط ورود، ساختار بازار، تأییدیه‌ها و..."></textarea></div>
+    <div class="field full"><label>یادداشت معامله</label><textarea id="tNotes" placeholder="اشتباهات، نکات و توضیحات..."></textarea></div>
+    <div class="field"><label>تصویر چارت هنگام ورود</label><div class="upload-box"><input type="file" id="tEntryImage" accept="image/*" onchange="previewUpload('entry')"><div id="entryPreview" class="image-preview"></div></div></div>
+    <div class="field"><label>تصویر چارت هنگام خروج</label><div class="upload-box"><input type="file" id="tExitImage" accept="image/*" onchange="previewUpload('exit')"><div id="exitPreview" class="image-preview"></div></div></div>
    </div>
-
-   <div class="section-head"><h2>تصاویر معامله</h2><span class="badge">ENTRY / EXIT</span></div>
-   <div class="two-col">
-    <div class="field">
-     <label>تصویر لحظه ورود (ENTRY SCREENSHOT)</label>
-     <input type="file" id="tEntryImage" accept="image/*" onchange="previewTradeImage('entry',this)">
-     <div id="entryPreview" class="trade-image-preview"></div>
-     <button type="button" class="btn small danger" onclick="clearTradeImage('entry')">حذف تصویر ورود</button>
-    </div>
-    <div class="field">
-     <label>تصویر لحظه خروج (EXIT SCREENSHOT)</label>
-     <input type="file" id="tExitImage" accept="image/*" onchange="previewTradeImage('exit',this)">
-     <div id="exitPreview" class="trade-image-preview"></div>
-     <button type="button" class="btn small danger" onclick="clearTradeImage('exit')">حذف تصویر خروج</button>
-    </div>
-   </div>
-
-   <div class="field"><label>توضیحات و تحلیل</label><textarea id="tNotes" placeholder="دلیل ورود، اجرای پلن، اشتباهات و نکات..."></textarea></div>
-   <div class="modal-actions">
-    <button type="button" class="btn" onclick="closeTradeModal()">لغو</button>
-    <button class="btn primary" id="saveTradeBtn" type="submit">ذخیره معامله</button>
-   </div>
+   <div class="form-actions"><button type="submit" class="primary">ذخیره معامله</button><button type="button" onclick="closeTradeForm()">انصراف</button></div>
   </form>
  </div>
 </div>
 
-<!-- NOTE MODAL -->
-<div class="modal-backdrop" id="noteModal">
- <div class="modal" style="max-width:450px">
-  <h2 id="noteModalTitle">یادداشت ژورنال</h2>
-  <input type="hidden" id="noteId">
-  <div class="field"><label>عنوان</label><input id="noteTitle"></div>
-  <div class="field"><label>متن</label><textarea id="noteBody"></textarea></div>
-  <div class="modal-actions">
-   <button class="btn" onclick="closeNoteModal()">لغو</button>
-   <button class="btn primary" onclick="saveNote()">ذخیره</button>
-  </div>
- </div>
+<!-- DETAIL MODAL -->
+<div class="modal-backdrop hidden" id="detailBackdrop" onclick="if(event.target===this)closeDetail()">
+ <div class="modal"><button class="modal-close" onclick="closeDetail()">✕</button><div id="detailContent"></div></div>
 </div>
-
-<!-- IMAGE MODAL -->
-<div class="modal-backdrop" id="imageModal" onclick="closeImageModal()">
- <div class="modal" style="max-width:850px" onclick="event.stopPropagation()">
-  <div class="section-head" style="margin-top:0">
-   <h2 id="imageModalTitle">تصویر معامله</h2>
-   <button class="btn small" onclick="closeImageModal()">بستن</button>
-  </div>
-  <img id="fullTradeImage" style="width:100%;max-height:70vh;object-fit:contain;border-radius:10px">
- </div>
-</div>
-
+<div class="modal-backdrop hidden image-modal" id="imageBackdrop" onclick="this.classList.add('hidden')"><img id="largeImage" alt="Trade chart"></div>
 <div class="toast" id="toast"></div>
 
 <script>
-"use strict";
+const $=id=>document.getElementById(id);
+const DB_KEY="rezx_trading_journal_v1";
+const USERS_KEY="rezx_journal_users_v2";
+const SESSION_KEY="rezx_journal_session_v2";
+const SESSION_DURATION=12*60*60*1000;
 
-/* CONFIG */
-const ADMIN_USER="rezxadmin";
-const ADMIN_PASS="RX@2026#Vault91";
-const STORE_KEY="rezx_trading_journal_v1";
+let authMode="login",currentUser="",data=null;
+let pendingImages={entry:null,exit:null};
+let selectedStrategy=null,drillState=null;
 
-let admin=false;
-let pendingEntryImage=null;
-let pendingExitImage=null;
-let currentEntryImage=null;
-let currentExitImage=null;
-
-const defaultData={
- settings:{accountName:"REZX Trading",initialBalance:2500,risk:2},
- trades:[],
- rules:[
-  "فقط طبق پلن معاملاتی وارد می‌شوم.",
-  "بعد از اولین ضرر روزانه، بدون بررسی دوباره وارد معامله نمی‌شوم.",
-  "ریسک هر معامله از مقدار تعیین‌شده بیشتر نمی‌شود.",
-  "از معاملات خارج از ساعت و شرایط پلن اجتناب می‌کنم.",
-  "برای جبران ضرر، معامله نمی‌کنم.",
-  "قبل از ورود، ستاپ و دلیل معامله را ثبت می‌کنم.",
-  "بعد از پایان روز، عملکردم را بررسی می‌کنم."
- ],
- notes:[]
+const blankData=()=>({
+ trades:[],rules:[],notes:{},settings:{accountName:"Trading Account",initialBalance:10000,defaultRisk:1,currency:"$"}
+});
+const safeRead=(key,fallback)=>{
+ try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}
 };
-
-let data=structuredClone(defaultData);
-
-/* HELPERS */
-function uid(){
- return Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const money=n=>{
+ const value=Number(n)||0;
+ return (value>0?"+":"")+(data?.settings?.currency||"$")+value.toLocaleString("en-US",{maximumFractionDigits:2});
+};
+const num=n=>(Number(n)||0).toLocaleString("en-US",{maximumFractionDigits:2});
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>new Date().toISOString().slice(0,10);
+const tradeResult=t=>Number(t.pnl??t.result??0);
+const emotion=t=>t.emotion||"ثبت‌نشده";
+const strategy=t=>(t.strategy||t.setupName||"بدون استراتژی").trim();
+const quality=t=>t.quality||t.qualityLabel||"ثبت‌نشده";
+const isFollowed=t=>t.followed===true||t.followed==="yes"||t.followed==="بله";
+const tradeDate=t=>t.date||"";
+const faDate=d=>d?new Date(d+"T12:00:00").toLocaleDateString("fa-IR"):"—";
+function toast(message){
+ const el=$("toast");el.textContent=message;el.style.display="block";
+ clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display="none",2600);
 }
-function esc(s){
- return String(s??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
+function getUsers(){return safeRead(USERS_KEY,{})}
+async function hashPassword(password){
+ const bytes=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(password));
+ return Array.from(new Uint8Array(bytes)).map(b=>b.toString(16).padStart(2,"0")).join("");
 }
-function money(n){
- return "$"+Number(n||0).toLocaleString("en-US",{
-  minimumFractionDigits:2,maximumFractionDigits:2
- });
-}
-function dateNow(){
- const d=new Date();
- return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
-}
-function toast(msg){
- const el=document.getElementById("toast");
- el.textContent=msg;
- el.classList.add("show");
- clearTimeout(window.toastTimer);
- window.toastTimer=setTimeout(()=>el.classList.remove("show"),2500);
-}
-function numOrNull(id){
- const v=document.getElementById(id).value;
- return v===""?null:Number(v);
-}
-
-/* DATA */
-function loadData(){
- try{
-  const saved=localStorage.getItem(STORE_KEY);
-  if(saved){
-   const parsed=JSON.parse(saved);
-   data={
-    ...defaultData,...parsed,
-    settings:{...defaultData.settings,...(parsed.settings||{})},
-    trades:Array.isArray(parsed.trades)?parsed.trades:[],
-    rules:Array.isArray(parsed.rules)?parsed.rules:[],
-    notes:Array.isArray(parsed.notes)?parsed.notes:[]
-   };
+function userDataKey(name){return "rezx_journal_data_v2_"+encodeURIComponent(name.toLowerCase())}
+function loadUserData(name){
+ let saved=safeRead(userDataKey(name),null);
+ if(!saved){
+  const legacy=safeRead(DB_KEY,null);
+  if(legacy){
+   saved=Array.isArray(legacy)?{...blankData(),trades:legacy}: {...blankData(),...legacy};
+   localStorage.setItem(userDataKey(name),JSON.stringify(saved));
   }
- }catch(e){
-  console.error(e);
-  toast("خطا در خواندن اطلاعات ذخیره‌شده");
  }
+ data={...blankData(),...(saved||{})};
+ if(!Array.isArray(data.trades))data.trades=[];
+ if(!Array.isArray(data.rules))data.rules=[];
+ if(!data.notes||typeof data.notes!=="object")data.notes={};
+ if(!data.settings)data.settings=blankData().settings;
+ data.trades=data.trades.map(t=>({
+  ...t,
+  id:t.id||crypto.randomUUID(),
+  pnl:Number(t.pnl??t.result??0),
+  strategy:t.strategy||t.setupName||"",
+  emotion:t.emotion||"آرامش",
+  quality:t.quality||t.qualityLabel||"متوسط"
+ }));
 }
-function persist(){
+function saveData(){
  try{
-  localStorage.setItem(STORE_KEY,JSON.stringify(data));
-  renderAll();
+  localStorage.setItem(userDataKey(currentUser),JSON.stringify(data));
   return true;
  }catch(e){
-  console.error(e);
-  toast("فضای ذخیره‌سازی مرورگر کافی نیست؛ تصاویر را کوچک‌تر کن یا خروجی بگیر.");
+  toast("فضای ذخیره‌سازی مرورگر کافی نیست؛ تصاویر را کوچک‌تر کن یا پشتیبان بگیر.");
   return false;
  }
 }
+function sessionValid(){
+ const s=safeRead(SESSION_KEY,null);
+ if(!s||!s.username||!s.expiresAt)return false;
+ if(Date.now()>s.expiresAt){localStorage.removeItem(SESSION_KEY);return false}
+ return true;
+}
+function showAuth(){
+ $("app").classList.add("hidden");
+ $("authBackdrop").classList.remove("hidden");
+ $("authError").textContent="";
+}
+function showApp(){
+ $("authBackdrop").classList.add("hidden");
+ $("app").classList.remove("hidden");
+ $("userLabel").textContent=currentUser;
+ loadUserData(currentUser);
+ renderAll();
+}
+function switchAuth(){
+ authMode=authMode==="login"?"register":"login";
+ $("authTitle").textContent=authMode==="login"?"ورود به حساب":"ساخت حساب جدید";
+ $("authSubmit").textContent=authMode==="login"?"ورود":"ثبت‌نام";
+ $("authSwitch").textContent=authMode==="login"?"حساب نداری؟ ثبت‌نام کن":"حساب داری؟ وارد شو";
+ $("authDesc").textContent=authMode==="login"?"برای دسترسی به ژورنال معاملاتی وارد حساب خود شو.":"نام کاربری حداقل ۳ و رمز عبور حداقل ۶ کاراکتر باشد.";
+ $("authPassword").value="";
+ $("authError").textContent="";
+ $("authPassword").autocomplete=authMode==="login"?"current-password":"new-password";
+}
+$("authForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const name=$("authUsername").value.trim();
+ const pass=$("authPassword").value;
+ if(name.length<3||pass.length<6){$("authError").textContent="نام کاربری یا رمز عبور کوتاه است.";return}
+ const users=getUsers(),key=name.toLowerCase(),hash=await hashPassword(pass);
+ if(authMode==="register"){
+  if(users[key]){$("authError").textContent="این نام کاربری قبلاً ثبت شده است.";return}
+  users[key]={username:name,passwordHash:hash,createdAt:Date.now()};
+  try{
+   localStorage.setItem(USERS_KEY,JSON.stringify(users));
+   localStorage.setItem(userDataKey(name),JSON.stringify(blankData()));
+  }catch(err){$("authError").textContent="فضای ذخیره‌سازی کافی نیست.";return}
+  toast("حساب ساخته شد؛ اکنون وارد شو.");
+  switchAuth();
+  return;
+ }
+ if(!users[key]||users[key].passwordHash!==hash){$("authError").textContent="نام کاربری یا رمز عبور اشتباه است.";return}
+ currentUser=users[key].username;
+ localStorage.setItem(SESSION_KEY,JSON.stringify({username:currentUser,expiresAt:Date.now()+SESSION_DURATION}));
+ $("authPassword").value="";
+ showApp();
+});
+function logout(){
+ localStorage.removeItem(SESSION_KEY);
+ currentUser="";data=null;showAuth();toast("از حساب خارج شدی.");
+}
+function checkSession(){
+ const s=safeRead(SESSION_KEY,null);
+ if(sessionValid()){
+  currentUser=s.username;showApp();
+ }else showAuth();
+}
+setInterval(()=>{
+ if(currentUser&&!sessionValid()){
+  currentUser="";data=null;showAuth();toast("اعتبار ورود ۱۲ ساعته تمام شد.");
+ }
+},30000);
 
 /* NAVIGATION */
-function showPage(id,btn){
+function goPage(page){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
- if(btn)btn.classList.add("active");
- else{
-  const ids=["dashboard","trades","analytics","journal","settings"];
-  document.querySelectorAll(".nav button")[ids.indexOf(id)]?.classList.add("active");
- }
- renderAll();
- window.scrollTo({top:0,behavior:"smooth"});
+ $("page-"+page).classList.add("active");
+ document.querySelectorAll("#mainNav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ if(page==="analytics")renderAnalytics();
+ if(page==="strategies")renderStrategies();
 }
+$("mainNav").addEventListener("click",e=>{
+ const b=e.target.closest("button[data-page]");if(b)goPage(b.dataset.page);
+});
 
-/* ADMIN */
-function toggleAdmin(){
- if(admin){logoutAdmin();return}
- document.getElementById("loginUser").value="";
- document.getElementById("loginPass").value="";
- document.getElementById("loginModal").classList.add("show");
- document.getElementById("loginUser").focus();
-}
-function closeLogin(){
- document.getElementById("loginModal").classList.remove("show");
-}
-function loginAdmin(){
- const u=document.getElementById("loginUser").value;
- const p=document.getElementById("loginPass").value;
- if(u===ADMIN_USER&&p===ADMIN_PASS){
-  admin=true;
-  closeLogin();
-  renderAll();
-  toast("حالت مدیریت فعال شد");
- }else{
-  toast("نام کاربری یا رمز اشتباه است");
- }
-}
-function logoutAdmin(){
- admin=false;
- renderAll();
- toast("از پنل مدیریت خارج شدی");
-}
-
-/* CALCULATIONS */
-function calc(){
- const trades=data.trades;
- const wins=trades.filter(t=>t.result==="win");
- const losses=trades.filter(t=>t.result==="loss");
- const bes=trades.filter(t=>t.result==="be");
- const totalPnL=trades.reduce((s,t)=>s+Number(t.pnl||0),0);
- const grossWin=wins.reduce((s,t)=>s+Math.max(0,Number(t.pnl||0)),0);
- const grossLoss=Math.abs(losses.reduce((s,t)=>s+Math.min(0,Number(t.pnl||0)),0));
- const avgWin=wins.length?wins.reduce((s,t)=>s+Number(t.pnl||0),0)/wins.length:0;
- const avgLoss=losses.length?losses.reduce((s,t)=>s+Number(t.pnl||0),0)/losses.length:0;
- return{
-  trades,wins,losses,bes,totalPnL,grossWin,grossLoss,avgWin,avgLoss,
-  winRate:trades.length?wins.length/trades.length*100:0,
+/* STATS */
+function stats(items){
+ const wins=items.filter(t=>tradeResult(t)>0);
+ const losses=items.filter(t=>tradeResult(t)<0);
+ const grossWin=wins.reduce((s,t)=>s+tradeResult(t),0);
+ const grossLoss=Math.abs(losses.reduce((s,t)=>s+tradeResult(t),0));
+ const decided=wins.length+losses.length;
+ const net=grossWin-grossLoss;
+ return {
+  count:items.length,wins:wins.length,losses:losses.length,
+  winRate:decided?wins.length/decided*100:0,
+  grossWin,grossLoss,net,
   pf:grossLoss?grossWin/grossLoss:(grossWin?Infinity:0),
-  expectancy:trades.length?totalPnL/trades.length:0
+  avgWin:wins.length?grossWin/wins.length:0,
+  avgLoss:losses.length?grossLoss/losses.length:0,
+  expectancy:items.length?net/items.length:0,
+  best:items.length?[...items].sort((a,b)=>tradeResult(b)-tradeResult(a))[0]:null,
+  worst:items.length?[...items].sort((a,b)=>tradeResult(a)-tradeResult(b))[0]:null
  };
 }
-
-/* RENDER */
-function renderAll(){
- document.getElementById("adminToggle").classList.toggle("active",admin);
- document.getElementById("adminToggle").textContent=admin?"● مدیریت فعال":"⚙ مدیریت";
- document.getElementById("adminBanner").classList.toggle("show",admin);
- document.getElementById("accountBadge").textContent=data.settings.accountName||"TRADING JOURNAL";
- renderDashboard();
- renderTrades();
- renderAnalytics();
- renderRules();
- renderNotes();
- renderSettings();
-}
-
 function renderDashboard(){
- const c=calc();
- const balance=Number(data.settings.initialBalance||0)+c.totalPnL;
-
- document.getElementById("statBalance").textContent=money(balance);
-
- const pnl=document.getElementById("statPnL");
- pnl.textContent=money(c.totalPnL);
- pnl.className="stat-value "+(c.totalPnL>=0?"green-text":"red-text");
-
- document.getElementById("statWin").textContent=c.winRate.toFixed(1)+"%";
- document.getElementById("statTrades").textContent=c.trades.length;
- document.getElementById("statPF").textContent=c.pf===Infinity?"∞":c.pf.toFixed(2);
- document.getElementById("statAvgWin").textContent=money(c.avgWin);
- document.getElementById("statAvgLoss").textContent=money(c.avgLoss);
-
- const ex=document.getElementById("statExpect");
- ex.textContent=money(c.expectancy);
- ex.className="stat-value "+(c.expectancy>=0?"green-text":"red-text");
-
- const recent=[...data.trades].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,5);
-
- document.getElementById("recentTrades").innerHTML=recent.length?recent.map(t=>`
-  <tr>
-   <td>${esc(t.date)}</td><td>${esc(t.symbol)}</td>
-   <td class="${t.direction==="buy"?"dir-buy":"dir-sell"}">${t.direction==="buy"?"BUY":"SELL"}</td>
-   <td class="${resultClass(t.result)}">${resultName(t.result)}</td>
-   <td class="${Number(t.pnl)>=0?"green-text":"red-text"}">${money(t.pnl)}</td>
-  </tr>
- `).join(""):`<tr><td colspan="5"><div class="empty">هنوز معامله‌ای ثبت نشده است.</div></td></tr>`;
-
- renderChart();
+ const s=stats(data.trades),currency=data.settings.currency||"$";
+ const balance=Number(data.settings.initialBalance||0)+s.net;
+ $("dBalance").textContent=currency+num(balance);
+ $("dNet").textContent=money(s.net);$("dNet").className="stat-value "+(s.net>=0?"green":"red");
+ $("dWin").textContent=num(s.winRate)+"%";$("dCount").textContent=s.count;
+ $("dPF").textContent=Number.isFinite(s.pf)?num(s.pf):"∞";
+ $("dAvgWin").textContent=money(s.avgWin);$("dAvgLoss").textContent=money(-s.avgLoss);
+ $("dExpect").textContent=money(s.expectancy);
+ $("bestTrade").textContent=s.best?money(tradeResult(s.best)):"—";
+ $("worstTrade").textContent=s.worst?money(tradeResult(s.worst)):"—";
+ $("quickMetrics").innerHTML=`
+  <div class="metric"><span>سود ناخالص</span><strong class="green">${esc(money(s.grossWin))}</strong></div>
+  <div class="metric"><span>زیان ناخالص</span><strong class="red">${esc(money(-s.grossLoss))}</strong></div>
+  <div class="metric"><span>نرخ برد</span><strong>${num(s.winRate)}%</strong></div>
+  <div class="metric"><span>بردها</span><strong>${s.wins}</strong></div>
+  <div class="metric"><span>باخت‌ها</span><strong>${s.losses}</strong></div>
+  <div class="metric"><span>امید ریاضی</span><strong>${esc(money(s.expectancy))}</strong></div>`;
+ renderEquity();
+ const recent=[...data.trades].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,6);
+ $("recentTrades").innerHTML=recent.length?recent.map(t=>`
+  <tr class="clickable" onclick="openTradeDetail('${esc(t.id)}')">
+   <td>${faDate(t.date)}</td><td>${esc(t.symbol||"—")}</td><td>${esc(t.direction||"—")}</td>
+   <td>${esc(strategy(t))}</td><td class="${tradeResult(t)>=0?"green":"red"}">${esc(money(tradeResult(t)))}</td>
+   <td>${esc(emotion(t))}</td>
+  </tr>`).join(""):'<tr><td colspan="6" class="empty">هنوز معامله‌ای ثبت نشده است.</td></tr>';
+ renderDashboardStrategies();
 }
-
-/* EQUITY CURVE */
-function renderChart(){
- const trades=[...data.trades].sort((a,b)=>
-  (a.date||"").localeCompare(b.date||"")||
-  Number(a.created||0)-Number(b.created||0)
- );
-
- let cumulative=0;
- const values=[0];
- trades.forEach(t=>{
-  cumulative+=Number(t.pnl||0);
-  values.push(cumulative);
- });
-
- const total=cumulative;
- const start=Number(data.settings.initialBalance||0);
- const change=start?total/start*100:0;
-
- document.getElementById("equityTotal").textContent=money(total);
- document.getElementById("equityTotal").style.color=total>=0?"#b7ff54":"#ff5555";
-
- const badge=document.getElementById("equityChange");
- badge.textContent=(change>=0?"+":"")+change.toFixed(2)+"%";
- badge.classList.toggle("negative",change<0);
-
- document.getElementById("equityStart").textContent=money(0);
- document.getElementById("equityBest").textContent=money(Math.max(...values));
- document.getElementById("equityWorst").textContent=money(Math.min(...values));
-
- const svg=document.getElementById("equityChart");
- const tooltip=document.getElementById("equityTooltip");
-
- if(!trades.length){
-  svg.innerHTML=`<text x="450" y="120" fill="#666" text-anchor="middle" font-size="16">NO TRADE DATA</text>`;
-  tooltip.textContent="برای ساخت نمودار، ابتدا معامله ثبت کن.";
-  return;
- }
-
- const W=900,H=240,left=15,right=15,top=18,bottom=20;
- const min=Math.min(...values,0);
- const max=Math.max(...values,0);
+function renderEquity(){
+ const trades=[...data.trades].sort((a,b)=>((a.date||"")+(a.time||"")).localeCompare((b.date||"")+(b.time||"")));
+ const el=$("equityChart");
+ if(!trades.length){el.innerHTML='<div class="empty">برای نمایش نمودار، معامله ثبت کن.</div>';return}
+ let sum=0;const values=[0,...trades.map(t=>sum+=tradeResult(t))];
+ const w=700,h=220,pad=30,min=Math.min(...values,0),max=Math.max(...values,0);
  const range=max-min||1;
-
- const x=i=>left+i*(W-left-right)/(values.length-1);
- const y=v=>top+(max-v)*(H-top-bottom)/range;
-
- const points=values.map((v,i)=>[x(i),y(v)]);
- const line=points.map((p,i)=>(i?"L":"M")+p[0].toFixed(2)+" "+p[1].toFixed(2)).join(" ");
- const area=line+
-  ` L ${points[points.length-1][0]} ${H-bottom}`+
-  ` L ${points[0][0]} ${H-bottom} Z`;
-
- const zeroY=y(0);
- const positive=total>=0;
- const stroke=positive?"#b7ff54":"#ff5555";
- const gradient=positive?"url(#profitGradient)":"url(#lossGradient)";
-
- const grid=[0,.25,.5,.75,1].map(r=>{
-  const gy=top+r*(H-top-bottom);
-  return `<line x1="${left}" y1="${gy}" x2="${W-right}" y2="${gy}" stroke="#292929" stroke-dasharray="4 7"/>`;
- }).join("");
-
- const zeroLine=`<line x1="${left}" y1="${zeroY}" x2="${W-right}" y2="${zeroY}" stroke="#777" stroke-dasharray="5 5" opacity=".8"/>`;
-
- const circles=points.map((p,i)=>`
-  <circle class="chart-point" cx="${p[0]}" cy="${p[1]}" r="4"
-   fill="${stroke}" stroke="#080808" stroke-width="2"
-   data-point="${i}">
-   <title>${i===0?"شروع":esc(trades[i-1].date||"")} : ${money(values[i])}</title>
-  </circle>
- `).join("");
-
- svg.innerHTML=`
-  <defs>
-   <linearGradient id="profitGradient" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0%" stop-color="#b7ff54" stop-opacity=".30"/>
-    <stop offset="100%" stop-color="#b7ff54" stop-opacity="0"/>
-   </linearGradient>
-   <linearGradient id="lossGradient" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0%" stop-color="#ff5555" stop-opacity=".25"/>
-    <stop offset="100%" stop-color="#ff5555" stop-opacity="0"/>
-   </linearGradient>
-  </defs>
-  ${grid}
-  ${zeroLine}
-  <path d="${area}" fill="${gradient}"/>
-  <path d="${line}" fill="none" stroke="${stroke}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  ${circles}
-  <circle cx="${points.at(-1)[0]}" cy="${points.at(-1)[1]}" r="7" fill="${stroke}" stroke="#080808" stroke-width="3"/>
- `;
-
- svg.querySelectorAll("[data-point]").forEach(el=>{
-  const update=()=>{
-   const i=Number(el.getAttribute("data-point"));
-   const date=i===0?"شروع":trades[i-1].date;
-   tooltip.textContent=`${date} | سود و زیان تجمعی: ${money(values[i])}`;
-  };
-  el.addEventListener("mouseenter",update);
-  el.addEventListener("click",update);
+ const pts=values.map((v,i)=>`${pad+i*(w-2*pad)/(values.length-1)},${h-pad-(v-min)/range*(h-2*pad)}`);
+ const path=pts.join(" ");
+ const zeroY=h-pad-(0-min)/range*(h-2*pad);
+ const last=values.at(-1);
+ el.innerHTML=`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+  <defs><linearGradient id="eqFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${last>=0?"#9ac9aa":"#d88b8b"}" stop-opacity=".3"/><stop offset="1" stop-color="#111" stop-opacity="0"/></linearGradient></defs>
+  <line x1="${pad}" y1="${zeroY}" x2="${w-pad}" y2="${zeroY}" stroke="#555" stroke-dasharray="5 6"/>
+  <polygon points="${pad},${zeroY} ${path} ${w-pad},${zeroY}" fill="url(#eqFill)"/>
+  <polyline points="${path}" fill="none" stroke="${last>=0?"#a8cbb2":"#d58a8a"}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  ${pts.map(p=>{const [x,y]=p.split(",");return `<circle cx="${x}" cy="${y}" r="3" fill="#ddd"/>`}).join("")}
+ </svg><div class="chart-caption"><span>شروع دوره: ${money(0)}</span><strong class="${last>=0?"green":"red"}">${money(last)}</strong><span>آخرین معامله</span></div>`;
+}
+function strategyGroups(){
+ const groups={};
+ data.trades.forEach(t=>{
+  const name=strategy(t);
+  (groups[name]??=[]).push(t);
  });
-
- tooltip.textContent=`آخرین وضعیت: ${money(total)} | تعداد معاملات: ${trades.length}`;
+ return groups;
+}
+function renderDashboardStrategies(){
+ const groups=strategyGroups(),arr=Object.entries(groups).map(([name,trades])=>({name,...stats(trades)})).sort((a,b)=>b.net-a.net).slice(0,4);
+ $("dashboardStrategies").innerHTML=arr.length?arr.map(s=>`
+  <div class="list-item clickable" onclick="goPage('strategies');selectStrategy('${esc(s.name)}')">
+   <div><strong>${esc(s.name)}</strong><small>${s.count} معامله · نرخ برد ${num(s.winRate)}٪ · PF ${Number.isFinite(s.pf)?num(s.pf):"∞"}</small></div>
+   <strong class="${s.net>=0?"green":"red"}">${esc(money(s.net))}</strong>
+  </div>`).join(""):'<div class="empty">هنوز استراتژی‌ای ثبت نشده است.</div>';
 }
 
-/* TRADE DISPLAY */
-function resultName(r){
- return r==="win"?"برد":r==="loss"?"باخت":"سر به سر";
+/* TRADES */
+function openTradeForm(id=null){
+ pendingImages={entry:null,exit:null};
+ $("tradeForm").reset();$("editTradeId").value=id||"";
+ $("tDate").value=today();$("tSymbol").value="XAUUSD";
+ $("tRisk").value=data.settings.defaultRisk||1;
+ $("tradeModalTitle").textContent=id?"ویرایش معامله":"ثبت معامله جدید";
+ $("entryPreview").innerHTML="";$("exitPreview").innerHTML="";
+ const options=[...new Set(data.trades.map(strategy).filter(x=>x!=="بدون استراتژی"))];
+ $("strategyOptions").innerHTML=options.map(x=>`<option value="${esc(x)}">`).join("");
+ if(id){
+  const t=data.trades.find(x=>String(x.id)===String(id));if(!t)return;
+  $("tDate").value=t.date||today();$("tTime").value=t.time||"";
+  $("tSymbol").value=t.symbol||"XAUUSD";$("tDirection").value=t.direction||"خرید";
+  $("tSession").value=t.session||"سایر";$("tStrategy").value=t.strategy||"";
+  $("tEntry").value=t.entry??"";$("tExit").value=t.exit??"";
+  $("tSL").value=t.sl??"";$("tTP").value=t.tp??"";
+  $("tRisk").value=t.risk??1;$("tPnL").value=tradeResult(t);
+  $("tR").value=t.r??"";$("tEmotion").value=t.emotion||"آرامش";
+  $("tQuality").value=quality(t);$("tFollowed").value=isFollowed(t)?"yes":"no";
+  $("tSetup").value=t.setup||"";$("tNotes").value=t.notes||"";
+  if(t.entryImage){$("entryPreview").innerHTML=`<img class="thumb" src="${t.entryImage}" onclick="showImage('${t.id}','entry')"><button type="button" onclick="removeExistingImage('${t.id}','entry')">حذف تصویر</button>`}
+  if(t.exitImage){$("exitPreview").innerHTML=`<img class="thumb" src="${t.exitImage}" onclick="showImage('${t.id}','exit')"><button type="button" onclick="removeExistingImage('${t.id}','exit')">حذف تصویر</button>`}
+ }
+ $("tradeBackdrop").classList.remove("hidden");
 }
-function resultClass(r){
- return r==="win"?"result-win":r==="loss"?"result-loss":"result-be";
-}
-
-function renderTrades(){
- const q=(document.getElementById("tradeSearch")?.value||"").toLowerCase();
- const f=document.getElementById("tradeFilter")?.value||"";
-
- let list=[...data.trades].sort((a,b)=>(b.date||"").localeCompare(a.date||""));
- list=list.filter(t=>
-  (`${t.symbol||""} ${t.setup||""} ${t.notes||""}`).toLowerCase().includes(q)&&
-  (!f||t.result===f)
- );
-
- document.getElementById("tradesTable").innerHTML=list.length?list.map(t=>`
-  <tr>
-   <td>${esc(t.date)}</td>
-   <td>${esc(t.symbol)}</td>
-   <td class="${t.direction==="buy"?"dir-buy":"dir-sell"}">${t.direction==="buy"?"BUY":"SELL"}</td>
-   <td>${t.entry??"-"}</td>
-   <td>${t.exit??"-"}</td>
-   <td>${t.risk??"-"}%</td>
-   <td class="${resultClass(t.result)}">${resultName(t.result)}</td>
-   <td class="${Number(t.pnl)>=0?"green-text":"red-text"}">${money(t.pnl)}</td>
-   <td>${esc(t.setup||"-")}</td>
-   <td>
-    <div class="actions">
-     ${t.entryImage?`<button class="btn small" onclick="viewTradeImage('${t.id}','entry')">ورود</button>`:"—"}
-     ${t.exitImage?`<button class="btn small" onclick="viewTradeImage('${t.id}','exit')">خروج</button>`:""}
-    </div>
-   </td>
-   <td>${admin?`<div class="actions">
-    <button class="btn small" onclick="editTrade('${t.id}')">ویرایش</button>
-    <button class="btn small danger" onclick="deleteTrade('${t.id}')">حذف</button>
-   </div>`:"—"}</td>
-  </tr>
- `).join(""):`<tr><td colspan="11"><div class="empty">معامله‌ای یافت نشد.</div></td></tr>`;
-}
-
-/* IMAGE COMPRESSION */
-function compressTradeImage(file){
- return new Promise((resolve,reject)=>{
-  if(!file||!file.type.startsWith("image/")){
-   reject(new Error("فایل تصویر معتبر نیست"));
-   return;
-  }
-  const reader=new FileReader();
-  reader.onload=()=>{
-   const img=new Image();
-   img.onload=()=>{
-    const maxSize=1200;
-    const scale=Math.min(1,maxSize/Math.max(img.width,img.height));
-    const canvas=document.createElement("canvas");
-    canvas.width=Math.max(1,Math.round(img.width*scale));
-    canvas.height=Math.max(1,Math.round(img.height*scale));
-    const ctx=canvas.getContext("2d");
-    ctx.drawImage(img,0,0,canvas.width,canvas.height);
-    resolve(canvas.toDataURL("image/jpeg",.72));
-   };
-   img.onerror=()=>reject(new Error("خطا در خواندن تصویر"));
-   img.src=reader.result;
-  };
-  reader.onerror=()=>reject(new Error("خطا در بارگذاری فایل"));
-  reader.readAsDataURL(file);
- });
-}
-
-function previewTradeImage(type,input){
- const file=input.files?.[0];
+function closeTradeForm(){$("tradeBackdrop").classList.add("hidden")}
+function previewUpload(type){
+ const file=$(type==="entry"?"tEntryImage":"tExitImage").files[0];
  if(!file)return;
-
- if(file.size>15*1024*1024){
-  toast("حجم تصویر باید کمتر از ۱۵ مگابایت باشد");
-  input.value="";
-  return;
- }
-
- const target=type==="entry"?"entryPreview":"exitPreview";
- document.getElementById(target).textContent="در حال پردازش تصویر...";
-
- compressTradeImage(file).then(src=>{
-  if(type==="entry")pendingEntryImage=src;
-  else pendingExitImage=src;
-  showTradeImagePreview(type,src);
- }).catch(()=>{
-  showTradeImagePreview(type,"");
-  input.value="";
-  toast("تصویر قابل بارگذاری نیست");
- });
+ if(!file.type.startsWith("image/")){toast("فایل باید تصویر باشد.");return}
+ if(file.size>12*1024*1024){toast("حجم تصویر بیشتر از ۱۲ مگابایت است.");return}
+ const reader=new FileReader();
+ reader.onload=async()=>{
+  try{
+   const img=new Image();img.src=reader.result;
+   await img.decode();
+   const max=1400,scale=Math.min(1,max/Math.max(img.width,img.height));
+   const canvas=document.createElement("canvas");
+   canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
+   canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+   pendingImages[type]=canvas.toDataURL("image/jpeg",.78);
+   $(type==="entry"?"entryPreview":"exitPreview").innerHTML=`<img class="thumb" src="${pendingImages[type]}" onclick="showPendingImage('${type}')"><span class="small muted">تصویر آماده ذخیره</span>`;
+  }catch(e){toast("پردازش تصویر انجام نشد.")}
+ };
+ reader.readAsDataURL(file);
 }
-
-function showTradeImagePreview(type,src){
- const target=document.getElementById(type==="entry"?"entryPreview":"exitPreview");
- target.innerHTML=src?
-  `<img src="${src}" alt="Trade screenshot" onclick="openPreviewImage('${type}')">`:"";
+function showPendingImage(type){
+ if(!pendingImages[type])return;
+ $("largeImage").src=pendingImages[type];$("imageBackdrop").classList.remove("hidden");
 }
-
-function openPreviewImage(type){
- const src=type==="entry"?(pendingEntryImage??currentEntryImage):(pendingExitImage??currentExitImage);
- if(src)showFullImage(src,type==="entry"?"ENTRY SCREENSHOT":"EXIT SCREENSHOT");
+function showImage(id,type){
+ const t=data.trades.find(x=>String(x.id)===String(id));if(!t)return;
+ const src=type==="entry"?t.entryImage:t.exitImage;if(!src)return;
+ $("largeImage").src=src;$("imageBackdrop").classList.remove("hidden");
 }
-
-function clearTradeImage(type){
- if(!admin)return;
- if(type==="entry"){
-  pendingEntryImage="";
-  currentEntryImage="";
-  document.getElementById("tEntryImage").value="";
- }else{
-  pendingExitImage="";
-  currentExitImage="";
-  document.getElementById("tExitImage").value="";
- }
- showTradeImagePreview(type,"");
+function removeExistingImage(id,type){
+ const t=data.trades.find(x=>String(x.id)===String(id));if(!t)return;
+ if(type==="entry")t.entryImage="";else t.exitImage="";
+ saveData();openTradeForm(id);
 }
-
-function showFullImage(src,title){
- document.getElementById("imageModalTitle").textContent=title;
- document.getElementById("fullTradeImage").src=src;
- document.getElementById("imageModal").classList.add("show");
-}
-function viewTradeImage(id,type){
- const t=data.trades.find(x=>x.id===id);
- if(!t)return;
- const src=type==="entry"?t.entryImage:t.exitImage;
- if(!src){toast("تصویری برای نمایش وجود ندارد");return}
- showFullImage(src,type==="entry"?"ENTRY SCREENSHOT":"EXIT SCREENSHOT");
-}
-function closeImageModal(){
- document.getElementById("imageModal").classList.remove("show");
- document.getElementById("fullTradeImage").src="";
-}
-
-/* TRADE FORM */
-function openTradeModal(id){
- if(!admin){
-  toast("برای افزودن معامله وارد حالت مدیریت شو");
-  return;
- }
-
- const t=id?data.trades.find(x=>x.id===id):null;
- pendingEntryImage=null;
- pendingExitImage=null;
- currentEntryImage=t?.entryImage||"";
- currentExitImage=t?.exitImage||"";
-
- document.getElementById("tradeModalTitle").textContent=t?"ویرایش معامله":"ثبت معامله";
- document.getElementById("tradeId").value=t?.id||"";
- document.getElementById("tDate").value=t?.date||dateNow();
- document.getElementById("tSymbol").value=t?.symbol||"";
- document.getElementById("tDirection").value=t?.direction||"buy";
- document.getElementById("tSession").value=t?.session||"London";
- document.getElementById("tEntry").value=t?.entry??"";
- document.getElementById("tExit").value=t?.exit??"";
- document.getElementById("tSL").value=t?.sl??"";
- document.getElementById("tTP").value=t?.tp??"";
- document.getElementById("tRisk").value=t?.risk??data.settings.risk;
- document.getElementById("tPnL").value=t?.pnl??"";
- document.getElementById("tResult").value=t?.result||"win";
- document.getElementById("tSetup").value=t?.setup||"";
- document.getElementById("tEmotion").value=t?.emotion||"آرام";
- document.getElementById("tNotes").value=t?.notes||"";
- document.getElementById("tEntryImage").value="";
- document.getElementById("tExitImage").value="";
-
- showTradeImagePreview("entry",currentEntryImage);
- showTradeImagePreview("exit",currentExitImage);
- document.getElementById("tradeModal").classList.add("show");
-}
-function editTrade(id){openTradeModal(id)}
-function closeTradeModal(){document.getElementById("tradeModal").classList.remove("show")}
-
-async function saveTrade(e){
+$("tradeForm").addEventListener("submit",e=>{
  e.preventDefault();
- if(!admin)return;
-
- const id=document.getElementById("tradeId").value;
- const submit=document.getElementById("saveTradeBtn");
- submit.disabled=true;
- submit.textContent="در حال ذخیره...";
-
- try{
-  const entryImage=pendingEntryImage===null?currentEntryImage:pendingEntryImage;
-  const exitImage=pendingExitImage===null?currentExitImage:pendingExitImage;
-
-  const t={
-   id:id||uid(),
-   date:document.getElementById("tDate").value,
-   symbol:document.getElementById("tSymbol").value.trim().toUpperCase(),
-   direction:document.getElementById("tDirection").value,
-   session:document.getElementById("tSession").value,
-   entry:numOrNull("tEntry"),
-   exit:numOrNull("tExit"),
-   sl:numOrNull("tSL"),
-   tp:numOrNull("tTP"),
-   risk:numOrNull("tRisk"),
-   pnl:Number(document.getElementById("tPnL").value||0),
-   result:document.getElementById("tResult").value,
-   setup:document.getElementById("tSetup").value.trim(),
-   emotion:document.getElementById("tEmotion").value,
-   notes:document.getElementById("tNotes").value.trim(),
-   entryImage,
-   exitImage,
-   created:id?(data.trades.find(x=>x.id===id)?.created||Date.now()):Date.now()
-  };
-
-  const idx=data.trades.findIndex(x=>x.id===id);
-  if(idx>=0)data.trades[idx]=t;
-  else data.trades.push(t);
-
-  if(persist()){
-   closeTradeModal();
-   toast(idx>=0?"معامله ویرایش شد":"معامله ثبت شد");
-  }
- }catch(err){
-  console.error(err);
-  toast("ذخیره انجام نشد؛ فضای ذخیره‌سازی را بررسی کن");
- }finally{
-  submit.disabled=false;
-  submit.textContent="ذخیره معامله";
- }
+ const id=$("editTradeId").value;
+ const existing=id?data.trades.find(t=>String(t.id)===String(id)):null;
+ const t={
+  ...(existing||{}),id:id||crypto.randomUUID(),
+  date:$("tDate").value,time:$("tTime").value,symbol:$("tSymbol").value.trim(),
+  direction:$("tDirection").value,session:$("tSession").value,
+  strategy:$("tStrategy").value.trim(),entry:$("tEntry").value,exit:$("tExit").value,
+  sl:$("tSL").value,tp:$("tTP").value,risk:Number($("tRisk").value)||0,
+  pnl:Number($("tPnL").value),r:$("tR").value===""?null:Number($("tR").value),
+  emotion:$("tEmotion").value,quality:$("tQuality").value,
+  followed:$("tFollowed").value==="yes",setup:$("tSetup").value.trim(),notes:$("tNotes").value.trim(),
+  entryImage:pendingImages.entry??existing?.entryImage??"",
+  exitImage:pendingImages.exit??existing?.exitImage??""
+ };
+ if(!t.date||!t.symbol){toast("تاریخ و نماد را وارد کن.");return}
+ if(existing){data.trades=data.trades.map(x=>String(x.id)===String(id)?t:x)}
+ else data.trades.push(t);
+ if(saveData()){closeTradeForm();renderAll();toast(existing?"معامله ویرایش شد.":"معامله ثبت شد.");}
+});
+function renderTrades(){
+ const search=$("tradeSearch").value.toLowerCase(),result=$("tradeResultFilter").value,em=$("tradeEmotionFilter").value;
+ const items=[...data.trades].filter(t=>{
+  const match=(t.symbol||"").toLowerCase().includes(search)||strategy(t).toLowerCase().includes(search);
+  const pnl=tradeResult(t);
+  return match&&(!result||(result==="win"&&pnl>0)||(result==="loss"&&pnl<0)||(result==="be"&&pnl===0))&&(!em||emotion(t)===em);
+ }).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+ $("tradeRows").innerHTML=items.length?items.map(t=>`
+ <tr class="clickable" onclick="openTradeDetail('${esc(t.id)}')">
+  <td>${faDate(t.date)}</td><td>${esc(t.time||"—")}</td><td>${esc(t.symbol)}</td><td>${esc(t.direction||"—")}</td>
+  <td>${esc(strategy(t))}</td><td class="${tradeResult(t)>=0?"green":"red"}">${esc(money(tradeResult(t)))}</td>
+  <td>${t.r===null||t.r===undefined?"—":num(t.r)+"R"}</td><td>${esc(emotion(t))}</td><td>${esc(quality(t))}</td>
+  <td>${t.entryImage||t.exitImage?"📷":"—"}</td>
+  <td><button onclick="event.stopPropagation();openTradeForm('${esc(t.id)}')">ویرایش</button> <button class="danger" onclick="event.stopPropagation();deleteTrade('${esc(t.id)}')">حذف</button></td>
+ </tr>`).join(""):'<tr><td colspan="11" class="empty">معامله‌ای با این مشخصات پیدا نشد.</td></tr>';
 }
-
+function clearTradeFilters(){$("tradeSearch").value="";$("tradeResultFilter").value="";$("tradeEmotionFilter").value="";renderTrades()}
 function deleteTrade(id){
- if(!admin)return;
- if(confirm("این معامله حذف شود؟")){
-  data.trades=data.trades.filter(t=>t.id!==id);
-  persist();
-  toast("معامله حذف شد");
- }
+ if(!confirm("این معامله حذف شود؟"))return;
+ data.trades=data.trades.filter(t=>String(t.id)!==String(id));saveData();renderAll();toast("معامله حذف شد.");
 }
+function openTradeDetail(id){
+ const t=data.trades.find(x=>String(x.id)===String(id));if(!t)return;
+ $("detailContent").innerHTML=`
+ <h2>${esc(t.symbol)} / ${esc(t.direction||"")}</h2><p class="small muted">${faDate(t.date)} · ${esc(t.time||"—")}</p>
+ <div class="metric-row">
+  <div class="metric"><span>نتیجه</span><strong class="${tradeResult(t)>=0?"green":"red"}">${esc(money(tradeResult(t)))}</strong></div>
+  <div class="metric"><span>R-Multiple</span><strong>${t.r===null||t.r===undefined?"—":num(t.r)+"R"}</strong></div>
+  <div class="metric"><span>ریسک</span><strong>${num(t.risk)}%</strong></div>
+ </div>
+ <div class="detail-panel">
+  <div class="list-item"><span>استراتژی</span><strong>${esc(strategy(t))}</strong></div>
+  <div class="list-item"><span>سشن</span><strong>${esc(t.session||"—")}</strong></div>
+  <div class="list-item"><span>حالت روانی</span><strong>${esc(emotion(t))}</strong></div>
+  <div class="list-item"><span>کیفیت اجرا</span><strong>${esc(quality(t))}</strong></div>
+  <div class="list-item"><span>رعایت پلن</span><strong>${isFollowed(t)?"بله":"خیر"}</strong></div>
+  <div class="list-item"><span>ورود / خروج</span><strong>${esc(t.entry||"—")} / ${esc(t.exit||"—")}</strong></div>
+  <div class="list-item"><span>حد ضرر / حد سود</span><strong>${esc(t.sl||"—")} / ${esc(t.tp||"—")}</strong></div>
+ </div>
+ <div class="detail-panel"><strong>دلیل ورود و ستاپ</strong><p class="small">${esc(t.setup||"ثبت نشده")}</p><strong>یادداشت</strong><p class="small">${esc(t.notes||"ثبت نشده")}</p></div>
+ <div class="detail-panel"><strong>تصاویر معامله</strong><div class="image-preview">
+ ${t.entryImage?`<div><small>ورود</small><br><img class="thumb" src="${t.entryImage}" onclick="showImage('${esc(t.id)}','entry')"></div>`:""}
+ ${t.exitImage?`<div><small>خروج</small><br><img class="thumb" src="${t.exitImage}" onclick="showImage('${esc(t.id)}','exit')"></div>`:""}
+ ${!t.entryImage&&!t.exitImage?'<span class="small muted">تصویری ثبت نشده است.</span>':""}
+ </div></div>
+ <div class="form-actions"><button class="primary" onclick="closeDetail();openTradeForm('${esc(t.id)}')">ویرایش معامله</button><button class="danger" onclick="closeDetail();deleteTrade('${esc(t.id)}')">حذف معامله</button></div>`;
+ $("detailBackdrop").classList.remove("hidden");
+}
+function closeDetail(){$("detailBackdrop").classList.add("hidden")}
 
 /* ANALYTICS */
+function clickableList(container,items,type){
+ $(container).innerHTML=items.length?items.map(x=>`
+ <div class="list-item clickable" onclick="showDrill('${type}','${esc(x.key)}')">
+  <div><strong>${esc(x.key)}</strong><small>${x.count} معامله · نرخ برد ${num(x.winRate)}٪</small></div>
+  <strong class="${x.net>=0?"green":"red"}">${esc(money(x.net))}</strong>
+ </div>`).join(""):'<div class="empty">داده‌ای ثبت نشده است.</div>';
+}
+function grouped(items,keyFn){
+ const map={};
+ items.forEach(t=>{const k=keyFn(t)||"ثبت‌نشده";(map[k]??=[]).push(t)});
+ return Object.entries(map).map(([key,trades])=>({key,...stats(trades)}));
+}
 function renderAnalytics(){
- const c=calc();
- document.getElementById("aWins").textContent=c.wins.length;
- document.getElementById("aLosses").textContent=c.losses.length;
-
- const pnls=data.trades.map(t=>Number(t.pnl||0));
- document.getElementById("aBest").textContent=money(pnls.length?Math.max(...pnls):0);
- document.getElementById("aWorst").textContent=money(pnls.length?Math.min(...pnls):0);
-
- document.getElementById("directionStats").innerHTML=["buy","sell"].map(d=>{
-  const arr=data.trades.filter(t=>t.direction===d);
-  const sum=arr.reduce((s,t)=>s+Number(t.pnl||0),0);
-  return `<div class="rule"><span>${d==="buy"?"خرید (Buy)":"فروش (Sell)"}</span><span>${arr.length} معامله · <b class="${sum>=0?"green-text":"red-text"}">${money(sum)}</b></span></div>`;
- }).join("");
-
- const sessions=[...new Set(data.trades.map(t=>t.session||"Other"))];
- document.getElementById("sessionStats").innerHTML=sessions.length?sessions.map(s=>{
-  const arr=data.trades.filter(t=>(t.session||"Other")===s);
-  const sum=arr.reduce((a,t)=>a+Number(t.pnl||0),0);
-  return `<div class="rule"><span>${esc(s)}</span><span>${arr.length} · <b class="${sum>=0?"green-text":"red-text"}">${money(sum)}</b></span></div>`;
- }).join(""):`<div class="empty">اطلاعاتی نیست.</div>`;
-
- const days={};
- data.trades.forEach(t=>{
-  const d=t.date||"بدون تاریخ";
-  days[d]=days[d]||{n:0,p:0};
-  days[d].n++;
-  days[d].p+=Number(t.pnl||0);
+ const trades=data.trades;
+ const days=[...new Set(trades.map(t=>t.date).filter(Boolean))];
+ $("aDays").textContent=days.length;
+ $("aCalm").textContent=trades.filter(t=>emotion(t)==="آرامش").length;
+ $("aExcellent").textContent=trades.filter(t=>quality(t)==="عالی").length;
+ $("aFollow").textContent=(trades.length?trades.filter(isFollowed).length/trades.length*100:0).toFixed(0)+"%";
+ const daily=grouped(trades,t=>t.date||"بدون تاریخ").sort((a,b)=>b.key.localeCompare(a.key));
+ clickableList("dailyPerformance",daily,"daily");
+ clickableList("emotionPerformance",grouped(trades,emotion).sort((a,b)=>b.count-a.count),"emotion");
+ clickableList("sessionPerformance",grouped(trades,t=>t.session||"ثبت‌نشده").sort((a,b)=>b.net-a.net),"session");
+ clickableList("directionPerformance",grouped(trades,t=>t.direction||"ثبت‌نشده").sort((a,b)=>b.net-a.net),"direction");
+ if(drillState)showDrill(drillState.type,drillState.value);
+}
+function showDrill(type,value){
+ drillState={type,value};
+ let items=data.trades.filter(t=>{
+  if(type==="daily")return (t.date||"بدون تاریخ")===value;
+  if(type==="emotion")return emotion(t)===value;
+  if(type==="session")return (t.session||"ثبت‌نشده")===value;
+  if(type==="direction")return (t.direction||"ثبت‌نشده")===value;
+  if(type==="quality")return quality(t)===value;
+  if(type==="followed")return isFollowed(t);
+  return true;
  });
- const daily=Object.entries(days).sort((a,b)=>b[0].localeCompare(a[0]));
- document.getElementById("dailyStats").innerHTML=daily.length?daily.map(([d,v])=>
-  `<div class="rule"><span>${esc(d)}</span><span>${v.n} معامله · <b class="${v.p>=0?"green-text":"red-text"}">${money(v.p)}</b></span></div>`
- ).join(""):`<div class="empty">هنوز داده‌ای ثبت نشده است.</div>`;
+ const labels={daily:"عملکرد روزانه",emotion:"روان‌شناسی معاملات",session:"عملکرد سشن",direction:"عملکرد جهت معامله",quality:"کیفیت اجرا",followed:"معاملات مطابق پلن"};
+ $("drillTitle").textContent=labels[type]+(value?" / "+value:"");
+ const s=stats(items);
+ $("drillDesc").textContent=`${items.length} معامله · نرخ برد ${num(s.winRate)}٪ · سود و زیان خالص ${money(s.net)}`;
+ $("drillRows").innerHTML=items.length?items.sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(t=>`
+ <tr class="clickable" onclick="openTradeDetail('${esc(t.id)}')">
+  <td>${faDate(t.date)}</td><td>${esc(t.symbol)}</td><td>${esc(t.direction||"—")}</td>
+  <td>${esc(strategy(t))}</td><td class="${tradeResult(t)>=0?"green":"red"}">${esc(money(tradeResult(t)))}</td>
+  <td>${esc(emotion(t))}</td><td>${esc(quality(t))}</td>
+ </tr>`).join(""):'<tr><td colspan="7" class="empty">معامله‌ای در این دسته ثبت نشده است.</td></tr>';
+}
+function clearDrill(){
+ drillState=null;$("drillTitle").textContent="جزئیات انتخاب‌شده";
+ $("drillDesc").textContent="برای مشاهده معاملات، یکی از شاخص‌های بالا را انتخاب کن.";
+ $("drillRows").innerHTML='<tr><td colspan="7" class="empty">هنوز موردی انتخاب نشده است.</td></tr>';
+}
 
- const emotions={};
- data.trades.forEach(t=>{
-  const e=t.emotion||"نامشخص";
-  emotions[e]=emotions[e]||{n:0,p:0};
-  emotions[e].n++;
-  emotions[e].p+=Number(t.pnl||0);
- });
- document.getElementById("emotionStats").innerHTML=Object.entries(emotions).length?
- Object.entries(emotions).map(([e,v])=>
-  `<div class="rule"><span>${esc(e)}</span><span>${v.n} معامله · <b class="${v.p>=0?"green-text":"red-text"}">${money(v.p)}</b></span></div>`
- ).join(""):`<div class="empty">احساسات معاملات هنوز ثبت نشده است.</div>`;
+/* STRATEGIES */
+function renderStrategies(){
+ const groups=strategyGroups();
+ const arr=Object.entries(groups).map(([name,trades])=>({name,trades,...stats(trades)})).sort((a,b)=>b.net-a.net);
+ $("sCount").textContent=arr.length;
+ $("sTrades").textContent=arr.reduce((s,x)=>s+x.count,0);
+ $("sBest").textContent=arr[0]?.name||"—";
+ $("sWin").textContent=arr.length?num(arr.reduce((s,x)=>s+x.winRate*x.count,0)/arr.reduce((s,x)=>s+x.count,0))+"%":"0%";
+ $("strategyList").innerHTML=arr.length?arr.map(s=>`
+  <div class="strategy-card clickable" onclick="selectStrategy('${esc(s.name)}')">
+   <div class="strategy-head"><h3>${esc(s.name)}</h3><span class="badge">${s.count} معامله</span></div>
+   <div class="strategy-grid">
+    <div><small>سود / زیان خالص</small><strong class="${s.net>=0?"green":"red"}">${esc(money(s.net))}</strong></div>
+    <div><small>نرخ برد</small><strong>${num(s.winRate)}%</strong></div>
+    <div><small>Profit Factor</small><strong>${Number.isFinite(s.pf)?num(s.pf):"∞"}</strong></div>
+    <div><small>Expectancy</small><strong>${esc(money(s.expectancy))}</strong></div>
+   </div>
+  </div>`).join(""):'<div class="empty">برای تحلیل استراتژی، هنگام ثبت معامله نام استراتژی را وارد کن.</div>';
+ if(selectedStrategy&&groups[selectedStrategy])selectStrategy(selectedStrategy);
+ else if(!selectedStrategy)$("strategyDetail").innerHTML='<div class="empty">یک استراتژی را انتخاب کن تا گزارش کامل آن نمایش داده شود.</div>';
+}
+function selectStrategy(name){
+ selectedStrategy=name;
+ const trades=data.trades.filter(t=>strategy(t)===name),s=stats(trades);
+ const emotionGroups=grouped(trades,emotion).sort((a,b)=>b.net-a.net);
+ const sessionGroups=grouped(trades,t=>t.session||"ثبت‌نشده").sort((a,b)=>b.net-a.net);
+ const followed=trades.filter(isFollowed),notFollowed=trades.filter(t=>!isFollowed(t));
+ const qualityGroups=grouped(trades,quality);
+ $("strategyDetail").innerHTML=`
+ <div class="section-title"><div><h2>${esc(name)}</h2><p>گزارش کامل استراتژی / ${trades.length} معامله</p></div><span class="badge">STRATEGY REPORT</span></div>
+ <div class="grid">
+  <div class="stat"><div class="stat-label">سود خالص</div><div class="stat-value ${s.net>=0?"green":"red"}">${esc(money(s.net))}</div></div>
+  <div class="stat"><div class="stat-label">نرخ برد</div><div class="stat-value">${num(s.winRate)}%</div></div>
+  <div class="stat"><div class="stat-label">Profit Factor</div><div class="stat-value">${Number.isFinite(s.pf)?num(s.pf):"∞"}</div></div>
+  <div class="stat"><div class="stat-label">Expectancy</div><div class="stat-value">${esc(money(s.expectancy))}</div></div>
+  <div class="stat"><div class="stat-label">میانگین برد</div><div class="stat-value green">${esc(money(s.avgWin))}</div></div>
+  <div class="stat"><div class="stat-label">میانگین باخت</div><div class="stat-value red">${esc(money(-s.avgLoss))}</div></div>
+  <div class="stat"><div class="stat-label">بهترین معامله</div><div class="stat-value green">${s.best?esc(money(tradeResult(s.best))):"—"}</div></div>
+  <div class="stat"><div class="stat-label">بدترین معامله</div><div class="stat-value red">${s.worst?esc(money(tradeResult(s.worst))):"—"}</div></div>
+ </div>
+ <div class="two-col">
+  <div class="card"><h3 style="font-size:13px">عملکرد بر اساس وضعیت روانی</h3>
+   ${emotionGroups.map(x=>`<div class="list-item clickable" onclick="showStrategyTrades('${esc(name)}','emotion','${esc(x.key)}')"><span>${esc(x.key)} · ${x.count} معامله</span><strong class="${x.net>=0?"green":"red"}">${esc(money(x.net))}</strong></div>`).join("")||'<div class="empty">داده‌ای نیست.</div>'}
+  </div>
+  <div class="card"><h3 style="font-size:13px">عملکرد بر اساس سشن</h3>
+   ${sessionGroups.map(x=>`<div class="list-item clickable" onclick="showStrategyTrades('${esc(name)}','session','${esc(x.key)}')"><span>${esc(x.key)} · ${x.count} معامله</span><strong class="${x.net>=0?"green":"red"}">${esc(money(x.net))}</strong></div>`).join("")||'<div class="empty">داده‌ای نیست.</div>'}
+  </div>
+ </div>
+ <div class="two-col">
+  <div class="card"><h3 style="font-size:13px">کیفیت اجرا</h3>
+   ${qualityGroups.map(x=>`<div class="list-item"><span>${esc(x.key)} · ${x.count} معامله</span><strong>${num(x.winRate)}٪ برد</strong></div>`).join("")}
+  </div>
+  <div class="card"><h3 style="font-size:13px">پایبندی به پلن</h3>
+   <div class="list-item"><span>مطابق پلن</span><strong class="green">${followed.length} معامله · ${num(trades.length?followed.length/trades.length*100:0)}٪</strong></div>
+   <div class="list-item"><span>خارج از پلن</span><strong class="red">${notFollowed.length} معامله</strong></div>
+   <div class="list-item"><span>نتیجه معاملات مطابق پلن</span><strong class="${stats(followed).net>=0?"green":"red"}">${esc(money(stats(followed).net))}</strong></div>
+   <div class="list-item"><span>نتیجه معاملات خارج از پلن</span><strong class="${stats(notFollowed).net>=0?"green":"red"}">${esc(money(stats(notFollowed).net))}</strong></div>
+  </div>
+ </div>
+ <div class="section-title"><div><h2>تمام معاملات این استراتژی</h2><p>برای دیدن جزئیات هر معامله روی آن کلیک کن.</p></div></div>
+ <div class="table-wrap"><table><thead><tr><th>تاریخ</th><th>نماد</th><th>جهت</th><th>نتیجه</th><th>R</th><th>روان‌شناسی</th><th>کیفیت</th></tr></thead>
+ <tbody>${trades.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(t=>`
+ <tr class="clickable" onclick="openTradeDetail('${esc(t.id)}')"><td>${faDate(t.date)}</td><td>${esc(t.symbol)}</td><td>${esc(t.direction||"—")}</td><td class="${tradeResult(t)>=0?"green":"red"}">${esc(money(tradeResult(t)))}</td><td>${t.r??"—"}</td><td>${esc(emotion(t))}</td><td>${esc(quality(t))}</td></tr>`).join("")}</tbody></table></div>`;
+}
+function showStrategyTrades(name,type,value){
+ const list=data.trades.filter(t=>strategy(t)===name&&(type==="emotion"?emotion(t)===value:(t.session||"ثبت‌نشده")===value));
+ $("strategyDetail").innerHTML=`
+ <div class="section-title"><div><h2>${esc(name)} / ${esc(value)}</h2><p>${list.length} معامله مرتبط</p></div><button onclick="selectStrategy('${esc(name)}')">بازگشت به گزارش</button></div>
+ <div class="table-wrap"><table><thead><tr><th>تاریخ</th><th>نماد</th><th>نتیجه</th><th>روان‌شناسی</th><th>کیفیت</th></tr></thead><tbody>
+ ${list.map(t=>`<tr class="clickable" onclick="openTradeDetail('${esc(t.id)}')"><td>${faDate(t.date)}</td><td>${esc(t.symbol)}</td><td class="${tradeResult(t)>=0?"green":"red"}">${esc(money(tradeResult(t)))}</td><td>${esc(emotion(t))}</td><td>${esc(quality(t))}</td></tr>`).join("")}
+ </tbody></table></div>`;
 }
 
 /* RULES */
 function renderRules(){
- document.getElementById("rulesList").innerHTML=data.rules.length?
- data.rules.map((r,i)=>`
-  <div class="rule">
-   <span class="rule-text">${i+1}. ${esc(r)}</span>
-   ${admin?`<div class="actions">
-    <button class="btn small" onclick="editRule(${i})">ویرایش</button>
-    <button class="btn small danger" onclick="deleteRule(${i})">حذف</button>
-   </div>`:`<span class="rule-check">✓</span>`}
-  </div>`).join(""):`<div class="empty">قانونی ثبت نشده.</div>`;
+ $("rulesList").innerHTML=data.rules.length?data.rules.map((r,i)=>`
+ <div class="list-item"><div><strong>${esc(r.title)}</strong><small>${esc(r.description||"")}</small></div><button class="danger" onclick="deleteRule(${i})">حذف</button></div>`).join(""):'<div class="empty">هنوز قانونی ثبت نشده است.</div>';
 }
 function addRule(){
- if(!admin){toast("برای مدیریت قوانین وارد پنل شو");return}
- const r=prompt("قانون جدید را وارد کن:");
- if(r?.trim()){
-  data.rules.push(r.trim());
-  persist();
-  toast("قانون اضافه شد");
- }
-}
-function editRule(i){
- if(!admin)return;
- const updated=prompt("ویرایش قانون:",data.rules[i]);
- if(updated!==null&&updated.trim()){
-  data.rules[i]=updated.trim();
-  persist();
-  toast("قانون ویرایش شد");
- }
+ const title=prompt("عنوان قانون معاملاتی:");
+ if(!title||!title.trim())return;
+ const description=prompt("توضیحات قانون:")||"";
+ data.rules.push({title:title.trim(),description});saveData();renderRules();
 }
 function deleteRule(i){
- if(!admin)return;
- if(confirm("این قانون حذف شود؟")){
-  data.rules.splice(i,1);
-  persist();
-  toast("قانون حذف شد");
- }
+ if(!confirm("این قانون حذف شود؟"))return;
+ data.rules.splice(i,1);saveData();renderRules();
 }
 
 /* NOTES */
-function renderNotes(){
- document.getElementById("notesList").innerHTML=data.notes.length?
- [...data.notes].sort((a,b)=>b.created-a.created).map(n=>`
-  <div class="note-item">
-   <div class="note-meta">${new Date(n.created).toLocaleDateString("fa-IR")}</div>
-   <h3>${esc(n.title)}</h3>
-   <p>${esc(n.body)}</p>
-   ${admin?`<div class="actions" style="margin-top:10px">
-    <button class="btn small" onclick="editNote('${n.id}')">ویرایش</button>
-    <button class="btn small danger" onclick="deleteNote('${n.id}')">حذف</button>
-   </div>`:""}
-  </div>`).join(""):`<div class="empty">یادداشتی ثبت نشده است.</div>`;
-}
-function openNoteModal(id){
- if(!admin){toast("برای ثبت یادداشت وارد مدیریت شو");return}
- const n=id?data.notes.find(x=>x.id===id):null;
- document.getElementById("noteModalTitle").textContent=n?"ویرایش یادداشت":"یادداشت ژورنال";
- document.getElementById("noteId").value=n?.id||"";
- document.getElementById("noteTitle").value=n?.title||"";
- document.getElementById("noteBody").value=n?.body||"";
- document.getElementById("noteModal").classList.add("show");
-}
-function editNote(id){openNoteModal(id)}
-function closeNoteModal(){document.getElementById("noteModal").classList.remove("show")}
 function saveNote(){
- if(!admin)return;
- const id=document.getElementById("noteId").value;
- const title=document.getElementById("noteTitle").value.trim();
- const body=document.getElementById("noteBody").value.trim();
- if(!title||!body){toast("عنوان و متن یادداشت را وارد کن");return}
-
- if(id){
-  const n=data.notes.find(x=>x.id===id);
-  if(n){n.title=title;n.body=body}
- }else{
-  data.notes.push({id:uid(),title,body,created:Date.now()});
- }
- closeNoteModal();
- persist();
- toast(id?"یادداشت ویرایش شد":"یادداشت ثبت شد");
+ data.notes[today()]=$("dailyNote").value;
+ saveData();$("noteStatus").textContent="ذخیره شد · "+new Date().toLocaleTimeString("fa-IR");
 }
-function deleteNote(id){
- if(!admin)return;
- if(confirm("یادداشت حذف شود؟")){
-  data.notes=data.notes.filter(n=>n.id!==id);
-  persist();
-  toast("یادداشت حذف شد");
- }
+function renderNotes(){
+ $("dailyNote").value=data.notes[today()]||"";
 }
 
 /* SETTINGS */
 function renderSettings(){
- document.getElementById("setAccountName").value=data.settings.accountName||"";
- document.getElementById("setInitialBalance").value=data.settings.initialBalance??0;
- document.getElementById("setRisk").value=data.settings.risk??1;
+ $("accountName").value=data.settings.accountName||"";
+ $("initialBalance").value=data.settings.initialBalance??10000;
+ $("defaultRisk").value=data.settings.defaultRisk??1;
+ $("currency").value=data.settings.currency||"$";
 }
 function saveSettings(){
- if(!admin){toast("برای تغییر تنظیمات وارد مدیریت شو");return}
- data.settings.accountName=document.getElementById("setAccountName").value.trim();
- data.settings.initialBalance=Number(document.getElementById("setInitialBalance").value||0);
- data.settings.risk=Number(document.getElementById("setRisk").value||0);
- persist();
- toast("تنظیمات ذخیره شد");
+ data.settings={
+  ...data.settings,
+  accountName:$("accountName").value.trim(),
+  initialBalance:Number($("initialBalance").value)||0,
+  defaultRisk:Number($("defaultRisk").value)||0,
+  currency:$("currency").value
+ };
+ saveData();renderAll();toast("تنظیمات ذخیره شد.");
 }
 
 /* BACKUP */
-function downloadBlob(blob,name){
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;
- a.download=name;
- document.body.appendChild(a);
- a.click();
- a.remove();
- setTimeout(()=>URL.revokeObjectURL(url),1000);
+function downloadFile(content,name,type){
+ const blob=new Blob([content],{type}),url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1200);
 }
-function exportData(){
- const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
- downloadBlob(blob,"rezx-journal-backup.json");
+function exportBackup(){
+ downloadFile(JSON.stringify({version:2,exportedAt:new Date().toISOString(),data},null,2),"rezx-journal-backup.json","application/json");
 }
-function exportCSV(){
- const cols=["date","symbol","direction","entry","exit","sl","tp","risk","result","pnl","session","setup","emotion","notes"];
- const csv=[cols.join(","),...data.trades.map(t=>cols.map(k=>JSON.stringify(t[k]??"")).join(","))].join("\n");
- downloadBlob(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),"rezx-trades.csv");
-}
-function importData(){
- if(!admin){toast("برای بازیابی وارد مدیریت شو");return}
- const file=document.getElementById("importFile").files[0];
- if(!file){toast("فایل انتخاب نشده");return}
- const reader=new FileReader();
- reader.onload=()=>{
-  try{
-   const obj=JSON.parse(reader.result);
-   if(!obj||!Array.isArray(obj.trades)||!Array.isArray(obj.rules)||!Array.isArray(obj.notes))throw new Error("invalid");
-   if(confirm("اطلاعات فعلی با اطلاعات فایل جایگزین شود؟")){
-    const previous=data;
-    data={
-     ...defaultData,...obj,
-     settings:{...defaultData.settings,...(obj.settings||{})},
-     trades:obj.trades,rules:obj.rules,notes:obj.notes
-    };
-    if(!persist()){
-     data=previous;
-     renderAll();
-    }else{
-     toast("اطلاعات بازیابی شد");
-    }
-   }
-  }catch(e){toast("فایل پشتیبان معتبر نیست")}
- };
- reader.readAsText(file);
-}
-function clearData(){
- if(!admin){toast("برای حذف اطلاعات وارد مدیریت شو");return}
- if(confirm("تمام معاملات، تصاویر، یادداشت‌ها و قوانین حذف شوند؟ این عمل برگشت‌پذیر نیست.")){
-  const previous=data;
-  data={
-   ...defaultData,
-   settings:{...data.settings},
-   trades:[],notes:[],rules:[]
-  };
-  if(persist())toast("اطلاعات حذف شدند");
-  else{data=previous;renderAll()}
- }
-}
-
-/* KEYBOARD */
-document.addEventListener("keydown",e=>{
- if(e.key==="Escape"){
-  closeLogin();
-  closeTradeModal();
-  closeNoteModal();
-  closeImageModal();
- }
- if(e.key==="Enter"&&document.getElementById("loginModal").classList.contains("show")){
-  loginAdmin();
- }
+$("backupFile").addEventListener("change",async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+  const parsed=JSON.parse(await file.text());
+  const imported=parsed.data||parsed;
+  if(!Array.isArray(imported.trades))throw Error("invalid");
+  if(!confirm("اطلاعات فعلی با پشتیبان جایگزین شود؟"))return;
+  data={...blankData(),...imported};
+  if(saveData()){renderAll();toast("پشتیبان بازیابی شد.");}
+ }catch(err){toast("فایل پشتیبان معتبر نیست.");}
+ e.target.value="";
 });
+function exportCSV(){
+ const headers=["date","time","symbol","direction","session","strategy","entry","exit","sl","tp","risk","pnl","r","emotion","quality","followed","setup","notes"];
+ const rows=[headers,...data.trades.map(t=>headers.map(k=>t[k]??""))];
+ const csv="\uFEFF"+rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");
+ downloadFile(csv,"rezx-trades.csv","text/csv;charset=utf-8");
+}
 
-/* START */
-loadData();
-renderAll();
+/* RENDER */
+function renderAll(){
+ renderDashboard();renderTrades();renderAnalytics();renderStrategies();
+ renderRules();renderNotes();renderSettings();
+}
+checkSession();
 </script>
 </body>
 </html>

@@ -8,101 +8,237 @@
 <title>REZX | Trading Journal</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+
 :root{
---bg:#050505;--panel:#0c0c0c;--panel2:#111;--line:#252525;
---white:#f4f4f4;--muted:#777;--silver:#c5c5c5;
---green:#b7ff54;--red:#ff5555;--gold:#c7a86c
+ --bg:#050505;--panel:#0d0d0d;--panel2:#121212;
+ --line:#262626;--white:#f4f4f4;--muted:#777;
+ --silver:#c5c5c5;--green:#b7ff54;--red:#ff5555;
+ --gold:#c7a86c;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Vazirmatn,sans-serif}
+body{
+ margin:0;background:var(--bg);color:var(--white);
+ font-family:Vazirmatn,sans-serif;
+}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .app{max-width:1450px;margin:auto;padding:22px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:25px}
-.brand{font-size:29px;font-weight:900;letter-spacing:4px;direction:ltr}
+header{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:12px;margin-bottom:24px;
+}
+.brand{
+ font-size:29px;font-weight:900;letter-spacing:4px;
+ direction:ltr;
+}
 .brand span{color:var(--silver)}
 .header-right{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.badge{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:6px 12px;border-radius:20px}
-.btn{border:1px solid var(--line);background:#111;color:#ddd;padding:10px 15px;border-radius:10px;font-size:12px;transition:.2s}
+.badge{
+ font-size:10px;color:var(--muted);
+ border:1px solid var(--line);padding:7px 12px;border-radius:20px;
+}
+.btn{
+ border:1px solid var(--line);background:#111;color:#ddd;
+ padding:10px 15px;border-radius:10px;font-size:12px;
+ transition:.2s;
+}
 .btn:hover{border-color:#777;background:#191919}
 .btn.primary{background:#eee;color:#000;border-color:#eee;font-weight:700}
 .btn.green{background:var(--green);color:#000;border-color:var(--green);font-weight:700}
 .btn.danger{border-color:#542626;color:#ff7777}
 .btn.small{padding:6px 10px;font-size:11px}
 .btn.admin.active{border-color:var(--green);color:var(--green)}
-.nav{display:flex;gap:8px;overflow:auto;padding:10px 0 20px;margin-bottom:10px}
-.nav button{white-space:nowrap;background:transparent;border:1px solid var(--line);color:#888;padding:10px 18px;border-radius:10px}
+.nav{
+ display:flex;gap:8px;overflow:auto;padding:10px 0 20px;
+ margin-bottom:10px;
+}
+.nav button{
+ white-space:nowrap;background:transparent;border:1px solid var(--line);
+ color:#888;padding:10px 18px;border-radius:10px;
+}
 .nav button.active{background:#eee;color:#000;border-color:#eee;font-weight:700}
-.page{display:none}.page.active{display:block}
+.page{display:none}
+.page.active{display:block}
 .hero{padding:23px 0}
 .eyebrow{font-size:10px;letter-spacing:3px;color:var(--muted);direction:ltr}
 .hero h1{font-size:28px;margin:9px 0 4px}
 .hero p{font-size:12px;color:var(--muted);margin:0}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
-.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px}
+.card,.panel{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:15px;padding:17px;
+}
 .stat-label{font-size:11px;color:var(--muted);margin-bottom:12px}
 .stat-value{font-size:24px;font-weight:700;direction:ltr;text-align:right}
 .stat-foot{font-size:10px;color:#666;margin-top:7px}
-.green-text{color:var(--green)!important}.red-text{color:var(--red)!important}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:26px 0 13px;flex-wrap:wrap}
+.green-text{color:var(--green)!important}
+.red-text{color:var(--red)!important}
+.section-head{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;margin:26px 0 13px;flex-wrap:wrap;
+}
 .section-head h2{font-size:16px;margin:0}
 .table-wrap{overflow:auto}
 table{width:100%;border-collapse:collapse;min-width:780px}
-th,td{text-align:right;padding:12px 10px;border-bottom:1px solid #202020;font-size:11px;white-space:nowrap}
+th,td{
+ text-align:right;padding:12px 10px;
+ border-bottom:1px solid #202020;font-size:11px;white-space:nowrap;
+}
 th{color:var(--muted);font-weight:500}
 td{color:#ddd}
 tr:last-child td{border-bottom:0}
-.dir-buy,.result-win{color:var(--green)}.dir-sell,.result-loss{color:var(--red)}
+.dir-buy,.result-win{color:var(--green)}
+.dir-sell,.result-loss{color:var(--red)}
 .result-be{color:var(--gold)}
-.actions{display:flex;gap:5px}
+.actions{display:flex;gap:5px;flex-wrap:wrap}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:13px}
 .field{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
 .field label{font-size:11px;color:#999}
 .field input,.field select,.field textarea,.filters input,.filters select{
-width:100%;background:#080808;border:1px solid #292929;border-radius:9px;
-padding:10px;color:#eee;outline:none;font-size:12px
+ width:100%;background:#080808;border:1px solid #292929;
+ border-radius:9px;padding:10px;color:#eee;outline:none;font-size:12px;
 }
 .field input:focus,.field select:focus,.field textarea:focus{border-color:#888}
+.field input[type=file]{font-size:10px}
 .field textarea{min-height:95px;resize:vertical}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}
 .filters input,.filters select{width:auto}
 .empty{padding:35px 10px;text-align:center;color:#666;font-size:12px}
-.rule{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #202020}
+.rule{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;padding:12px 0;border-bottom:1px solid #202020;
+}
 .rule:last-child{border:0}
 .rule-text{font-size:12px;line-height:1.9}
 .rule-check{color:var(--green)}
-.note-item{padding:14px;border:1px solid #222;border-radius:11px;background:#090909;margin-bottom:10px}
+.note-item{
+ padding:14px;border:1px solid #222;border-radius:11px;
+ background:#090909;margin-bottom:10px;
+}
 .note-item h3{margin:0 0 7px;font-size:13px}
-.note-item p{margin:0;color:#999;font-size:11px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere}
+.note-item p{
+ margin:0;color:#999;font-size:11px;line-height:2;
+ white-space:pre-wrap;overflow-wrap:anywhere;
+}
 .note-meta{color:#555;font-size:10px;margin-bottom:7px}
-.modal-backdrop{display:none;position:fixed;inset:0;background:#000d;z-index:100;align-items:center;justify-content:center;padding:14px}
+.modal-backdrop{
+ display:none;position:fixed;inset:0;background:#000d;z-index:100;
+ align-items:center;justify-content:center;padding:14px;
+}
 .modal-backdrop.show{display:flex}
-.modal{background:#0b0b0b;border:1px solid #333;border-radius:17px;width:100%;max-width:610px;max-height:92vh;overflow:auto;padding:21px}
+.modal{
+ background:#0b0b0b;border:1px solid #333;border-radius:17px;
+ width:100%;max-width:650px;max-height:92vh;overflow:auto;padding:21px;
+}
 .modal h2{margin:0 0 17px;font-size:18px}
-.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
-.admin-banner{display:none;border:1px solid #36521e;background:#10180a;color:var(--green);padding:11px 15px;border-radius:11px;margin-bottom:15px;font-size:11px;justify-content:space-between;align-items:center}
+.modal-actions{
+ display:flex;gap:8px;justify-content:flex-end;
+ margin-top:12px;flex-wrap:wrap;
+}
+.admin-banner{
+ display:none;border:1px solid #36521e;background:#10180a;
+ color:var(--green);padding:11px 15px;border-radius:11px;
+ margin-bottom:15px;font-size:11px;
+ justify-content:space-between;align-items:center;
+}
 .admin-banner.show{display:flex}
-.chart-bars{display:flex;align-items:flex-end;gap:5px;height:135px;padding:10px 0}
-.chart-bar{flex:1;border-radius:4px 4px 0 0;min-height:3px}
-.chart-bar.pos{background:var(--green)}.chart-bar.neg{background:var(--red)}
-.chart-labels{display:flex;justify-content:space-between;color:#666;font-size:10px}
-.toast{position:fixed;bottom:20px;right:20px;background:#171717;border:1px solid #444;padding:12px 17px;border-radius:11px;z-index:200;display:none;font-size:12px}
+.toast{
+ position:fixed;bottom:20px;right:20px;background:#171717;
+ border:1px solid #444;padding:12px 17px;border-radius:11px;
+ z-index:200;display:none;font-size:12px;max-width:90vw;
+}
 .toast.show{display:block}
 .disclaimer{font-size:10px;color:#555;line-height:2;margin:25px 0}
 footer{color:#444;text-align:center;padding:25px 0;font-size:10px;letter-spacing:3px;direction:ltr}
+
+/* EQUITY CURVE */
+.equity-card{
+ background:
+ radial-gradient(ellipse at 85% 0%,#1b2810 0%,transparent 42%),
+ linear-gradient(145deg,#111,#080808);
+ border:1px solid #292929;border-radius:17px;padding:20px;overflow:hidden;
+}
+.equity-top{
+ display:flex;justify-content:space-between;
+ align-items:flex-start;gap:12px;flex-wrap:wrap;
+}
+.equity-main{font-size:29px;font-weight:800;direction:ltr}
+.equity-caption{font-size:11px;color:#777;margin-top:5px}
+.equity-change{
+ font-size:11px;padding:8px 13px;border-radius:20px;
+ background:#15200d;color:var(--green);
+}
+.equity-change.negative{background:#241010;color:#ff6666}
+.equity-chart{width:100%;height:240px;margin-top:20px;display:block;overflow:visible}
+.equity-chart text{font-family:Vazirmatn,sans-serif}
+.equity-legend{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:10px;margin-top:10px;
+}
+.equity-legend div{
+ background:#111;border:1px solid #252525;
+ padding:10px;border-radius:10px;
+}
+.equity-legend span{display:block;color:#777;font-size:9px;margin-bottom:6px}
+.equity-legend b{font-size:12px;direction:ltr;display:block}
+.equity-tooltip{
+ font-size:11px;color:#bbb;background:#151515;
+ border:1px solid #303030;padding:10px 12px;border-radius:9px;
+ margin-top:10px;min-height:36px;
+}
+.chart-point{cursor:pointer}
+.chart-point:hover{r:7}
+
+/* IMAGES */
+.trade-image-preview{
+ width:100%;min-height:115px;border:1px dashed #393939;
+ border-radius:10px;background:#080808;
+ display:flex;align-items:center;justify-content:center;
+ overflow:hidden;margin:5px 0;
+}
+.trade-image-preview img{
+ width:100%;max-height:210px;object-fit:contain;
+ display:block;cursor:zoom-in;
+}
+.trade-image-preview:empty:after{
+ content:"NO IMAGE";color:#555;font-size:10px;letter-spacing:2px;
+}
+.image-gallery{
+ display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+.image-gallery img{
+ width:100%;max-height:70vh;object-fit:contain;
+ border-radius:10px;background:#080808;
+}
+.image-card{
+ border:1px solid #282828;background:#090909;
+ padding:10px;border-radius:12px;
+}
+.image-card h4{font-size:11px;color:#999;margin:0 0 9px}
+.image-card img{width:100%;height:120px;object-fit:contain;cursor:zoom-in}
+.image-card .empty{padding:35px 5px}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){
-.app{padding:13px}.brand{font-size:23px}
-.hero h1{font-size:23px}.grid{gap:8px}
-.card{padding:12px}.stat-value{font-size:19px}
-.two-col{grid-template-columns:1fr}
-.form-grid{grid-template-columns:1fr}
-.nav button{padding:9px 13px}
+ .app{padding:13px}
+ .brand{font-size:23px}
+ .hero h1{font-size:23px}
+ .grid{gap:8px}
+ .card{padding:12px}
+ .stat-value{font-size:19px}
+ .two-col{grid-template-columns:1fr}
+ .form-grid{grid-template-columns:1fr}
+ .nav button{padding:9px 13px}
+ .equity-card{padding:14px}
+ .equity-chart{height:190px}
+ .equity-main{font-size:23px}
+ .equity-legend{gap:6px}
+ .equity-legend div{padding:8px}
 }
 </style>
 </head>
 <body>
+
 <div class="app">
 <header>
  <div class="brand">REZ<span>X</span></div>
@@ -125,12 +261,14 @@ footer{color:#444;text-align:center;padding:25px 0;font-size:10px;letter-spacing
  <button onclick="showPage('settings',this)">تنظیمات</button>
 </nav>
 
+<!-- DASHBOARD -->
 <section class="page active" id="dashboard">
  <div class="hero">
   <div class="eyebrow">PERFORMANCE OVER PROFIT</div>
   <h1>مرکز عملکرد معاملاتی</h1>
   <p>تصمیم‌ها را ثبت کن؛ عملکردت را تحلیل کن؛ سیستم را بهبود بده.</p>
  </div>
+
  <div class="grid">
   <div class="card"><div class="stat-label">موجودی حساب</div><div class="stat-value" id="statBalance">$0</div><div class="stat-foot">Balance</div></div>
   <div class="card"><div class="stat-label">سود / زیان خالص</div><div class="stat-value" id="statPnL">$0</div><div class="stat-foot">Net P&amp;L</div></div>
@@ -141,12 +279,36 @@ footer{color:#444;text-align:center;padding:25px 0;font-size:10px;letter-spacing
   <div class="card"><div class="stat-label">میانگین ضرر</div><div class="stat-value red-text" id="statAvgLoss">$0</div><div class="stat-foot">Average losing trade</div></div>
   <div class="card"><div class="stat-label">Expectancy</div><div class="stat-value" id="statExpect">$0</div><div class="stat-foot">Expected value per trade</div></div>
  </div>
+
+ <div class="section-head"><h2>Equity Performance</h2><span class="badge">CUMULATIVE P&amp;L</span></div>
+ <div class="equity-card">
+  <div class="equity-top">
+   <div>
+    <div class="stat-label">TOTAL CUMULATIVE P&amp;L</div>
+    <div class="equity-main" id="equityTotal">$0.00</div>
+    <div class="equity-caption">روند تجمعی سود و زیان معاملات ثبت‌شده</div>
+   </div>
+   <div class="equity-change" id="equityChange">0.00%</div>
+  </div>
+  <svg id="equityChart" class="equity-chart" viewBox="0 0 900 240" preserveAspectRatio="none"></svg>
+  <div class="equity-legend">
+   <div><span>BEST PERFORMANCE</span><b class="green-text" id="equityBest">$0</b></div>
+   <div><span>WORST PERFORMANCE</span><b class="red-text" id="equityWorst">$0</b></div>
+   <div><span>STARTING POINT</span><b id="equityStart">$0</b></div>
+  </div>
+  <div class="equity-tooltip" id="equityTooltip">برای مشاهده جزئیات، نمودار را بررسی کن.</div>
+ </div>
+
  <div class="section-head"><h2>آخرین معاملات</h2><button class="btn small" onclick="showPage('trades')">مشاهده همه</button></div>
- <div class="panel table-wrap"><table><thead><tr><th>تاریخ</th><th>نماد</th><th>جهت</th><th>نتیجه</th><th>P&amp;L</th></tr></thead><tbody id="recentTrades"></tbody></table></div>
- <div class="section-head"><h2>نمودار عملکرد تجمعی</h2></div>
- <div class="panel"><div id="dashChart" class="chart-bars"></div><div id="dashChartLabels" class="chart-labels"></div></div>
+ <div class="panel table-wrap">
+  <table>
+   <thead><tr><th>تاریخ</th><th>نماد</th><th>جهت</th><th>نتیجه</th><th>P&amp;L</th></tr></thead>
+   <tbody id="recentTrades"></tbody>
+  </table>
+ </div>
 </section>
 
+<!-- TRADES -->
 <section class="page" id="trades">
  <div class="hero"><div class="eyebrow">TRADE DATABASE</div><h1>معاملات</h1><p>ثبت و بررسی تمام جزئیات معاملات.</p></div>
  <div class="section-head"><h2>لیست معاملات</h2><button class="btn primary" onclick="openTradeModal()">＋ افزودن معامله</button></div>
@@ -156,11 +318,15 @@ footer{color:#444;text-align:center;padding:25px 0;font-size:10px;letter-spacing
    <option value="">همه نتایج</option><option value="win">برد</option><option value="loss">باخت</option><option value="be">سر به سر</option>
   </select>
  </div>
- <div class="panel table-wrap"><table>
- <thead><tr><th>تاریخ</th><th>نماد</th><th>جهت</th><th>ورود</th><th>خروج</th><th>ریسک</th><th>نتیجه</th><th>P&amp;L</th><th>ستاپ</th><th>مدیریت</th></tr></thead>
- <tbody id="tradesTable"></tbody></table></div>
+ <div class="panel table-wrap">
+  <table>
+   <thead><tr><th>تاریخ</th><th>نماد</th><th>جهت</th><th>ورود</th><th>خروج</th><th>ریسک</th><th>نتیجه</th><th>P&amp;L</th><th>ستاپ</th><th>تصاویر</th><th>مدیریت</th></tr></thead>
+   <tbody id="tradesTable"></tbody>
+  </table>
+ </div>
 </section>
 
+<!-- ANALYTICS -->
 <section class="page" id="analytics">
  <div class="hero"><div class="eyebrow">DATA &amp; ANALYSIS</div><h1>تحلیل عملکرد</h1><p>تحلیل آماری رفتار و خروجی سیستم معاملاتی.</p></div>
  <div class="grid">
@@ -179,6 +345,7 @@ footer{color:#444;text-align:center;padding:25px 0;font-size:10px;letter-spacing
  <div class="panel" id="emotionStats"></div>
 </section>
 
+<!-- JOURNAL -->
 <section class="page" id="journal">
  <div class="hero"><div class="eyebrow">PROCESS &amp; DISCIPLINE</div><h1>ژورنال و قوانین</h1><p>رفتار، تصمیم و اجرای سیستم را مستند کن.</p></div>
  <div class="two-col">
@@ -193,6 +360,7 @@ footer{color:#444;text-align:center;padding:25px 0;font-size:10px;letter-spacing
  </div>
 </section>
 
+<!-- SETTINGS -->
 <section class="page" id="settings">
  <div class="hero"><div class="eyebrow">CONFIGURATION</div><h1>تنظیمات</h1><p>تنظیم حساب، داده‌ها و مدیریت ژورنال.</p></div>
  <div class="two-col">
@@ -223,11 +391,15 @@ footer{color:#444;text-align:center;padding:25px 0;font-size:10px;letter-spacing
  </div>
 </section>
 
-<div class="disclaimer">REZX TRADING JOURNAL — PERSONAL PERFORMANCE TOOL. DATA IS STORED LOCALLY IN YOUR BROWSER. CLIENT-SIDE LOGIN IS NOT SECURE FOR SENSITIVE DATA.</div>
+<div class="disclaimer">
+ REZX TRADING JOURNAL — PERSONAL PERFORMANCE TOOL.
+ DATA IS STORED LOCALLY IN YOUR BROWSER.
+ CLIENT-SIDE LOGIN IS NOT SECURE FOR SENSITIVE DATA.
+</div>
 <footer>REZX · BUILT FOR DISCIPLINE</footer>
 </div>
 
-<!-- LOGIN -->
+<!-- LOGIN MODAL -->
 <div class="modal-backdrop" id="loginModal">
  <div class="modal" style="max-width:400px">
   <h2>ورود مدیر</h2>
@@ -240,7 +412,7 @@ footer{color:#444;text-align:center;padding:25px 0;font-size:10px;letter-spacing
  </div>
 </div>
 
-<!-- TRADE -->
+<!-- TRADE MODAL -->
 <div class="modal-backdrop" id="tradeModal">
  <div class="modal">
   <h2 id="tradeModalTitle">ثبت معامله</h2>
@@ -261,16 +433,33 @@ footer{color:#444;text-align:center;padding:25px 0;font-size:10px;letter-spacing
     <div class="field"><label>ستاپ</label><input id="tSetup" placeholder="Setup"></div>
     <div class="field"><label>احساس قبل معامله</label><select id="tEmotion"><option>آرام</option><option>تمرکز</option><option>ترس</option><option>طمع</option><option>عجله</option><option>انتقام</option><option>FOMO</option><option>خستگی</option><option>نامشخص</option></select></div>
    </div>
+
+   <div class="section-head"><h2>تصاویر معامله</h2><span class="badge">ENTRY / EXIT</span></div>
+   <div class="two-col">
+    <div class="field">
+     <label>تصویر لحظه ورود (ENTRY SCREENSHOT)</label>
+     <input type="file" id="tEntryImage" accept="image/*" onchange="previewTradeImage('entry',this)">
+     <div id="entryPreview" class="trade-image-preview"></div>
+     <button type="button" class="btn small danger" onclick="clearTradeImage('entry')">حذف تصویر ورود</button>
+    </div>
+    <div class="field">
+     <label>تصویر لحظه خروج (EXIT SCREENSHOT)</label>
+     <input type="file" id="tExitImage" accept="image/*" onchange="previewTradeImage('exit',this)">
+     <div id="exitPreview" class="trade-image-preview"></div>
+     <button type="button" class="btn small danger" onclick="clearTradeImage('exit')">حذف تصویر خروج</button>
+    </div>
+   </div>
+
    <div class="field"><label>توضیحات و تحلیل</label><textarea id="tNotes" placeholder="دلیل ورود، اجرای پلن، اشتباهات و نکات..."></textarea></div>
    <div class="modal-actions">
     <button type="button" class="btn" onclick="closeTradeModal()">لغو</button>
-    <button class="btn primary" type="submit">ذخیره معامله</button>
+    <button class="btn primary" id="saveTradeBtn" type="submit">ذخیره معامله</button>
    </div>
   </form>
  </div>
 </div>
 
-<!-- NOTE -->
+<!-- NOTE MODAL -->
 <div class="modal-backdrop" id="noteModal">
  <div class="modal" style="max-width:450px">
   <h2 id="noteModalTitle">یادداشت ژورنال</h2>
@@ -283,45 +472,63 @@ footer{color:#444;text-align:center;padding:25px 0;font-size:10px;letter-spacing
   </div>
  </div>
 </div>
+
+<!-- IMAGE MODAL -->
+<div class="modal-backdrop" id="imageModal" onclick="closeImageModal()">
+ <div class="modal" style="max-width:850px" onclick="event.stopPropagation()">
+  <div class="section-head" style="margin-top:0">
+   <h2 id="imageModalTitle">تصویر معامله</h2>
+   <button class="btn small" onclick="closeImageModal()">بستن</button>
+  </div>
+  <img id="fullTradeImage" style="width:100%;max-height:70vh;object-fit:contain;border-radius:10px">
+ </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
 "use strict";
 
+/* CONFIG */
 const ADMIN_USER="rezxadmin";
 const ADMIN_PASS="RX@2026#Vault91";
 const STORE_KEY="rezx_trading_journal_v1";
 
 let admin=false;
+let pendingEntryImage=null;
+let pendingExitImage=null;
+let currentEntryImage=null;
+let currentExitImage=null;
 
 const defaultData={
  settings:{accountName:"REZX Trading",initialBalance:2500,risk:2},
  trades:[],
  rules:[
- "فقط طبق پلن معاملاتی وارد می‌شوم.",
- "بعد از اولین ضرر روزانه، بدون بررسی دوباره وارد معامله نمی‌شوم.",
- "ریسک هر معامله از مقدار تعیین‌شده بیشتر نمی‌شود.",
- "از معاملات خارج از ساعت و شرایط پلن اجتناب می‌کنم.",
- "برای جبران ضرر، معامله نمی‌کنم.",
- "قبل از ورود، ستاپ و دلیل معامله را ثبت می‌کنم.",
- "بعد از پایان روز، عملکردم را بررسی می‌کنم."
+  "فقط طبق پلن معاملاتی وارد می‌شوم.",
+  "بعد از اولین ضرر روزانه، بدون بررسی دوباره وارد معامله نمی‌شوم.",
+  "ریسک هر معامله از مقدار تعیین‌شده بیشتر نمی‌شود.",
+  "از معاملات خارج از ساعت و شرایط پلن اجتناب می‌کنم.",
+  "برای جبران ضرر، معامله نمی‌کنم.",
+  "قبل از ورود، ستاپ و دلیل معامله را ثبت می‌کنم.",
+  "بعد از پایان روز، عملکردم را بررسی می‌کنم."
  ],
  notes:[]
 };
 
 let data=structuredClone(defaultData);
 
+/* HELPERS */
 function uid(){
  return Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 }
 function esc(s){
  return String(s??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
 function money(n){
  return "$"+Number(n||0).toLocaleString("en-US",{
- minimumFractionDigits:2,maximumFractionDigits:2
+  minimumFractionDigits:2,maximumFractionDigits:2
  });
 }
 function dateNow(){
@@ -333,8 +540,14 @@ function toast(msg){
  el.textContent=msg;
  el.classList.add("show");
  clearTimeout(window.toastTimer);
- window.toastTimer=setTimeout(()=>el.classList.remove("show"),2300);
+ window.toastTimer=setTimeout(()=>el.classList.remove("show"),2500);
 }
+function numOrNull(id){
+ const v=document.getElementById(id).value;
+ return v===""?null:Number(v);
+}
+
+/* DATA */
 function loadData(){
  try{
   const saved=localStorage.getItem(STORE_KEY);
@@ -348,15 +561,24 @@ function loadData(){
     notes:Array.isArray(parsed.notes)?parsed.notes:[]
    };
   }
- }catch(e){console.error(e);toast("خطا در خواندن اطلاعات ذخیره‌شده")}
+ }catch(e){
+  console.error(e);
+  toast("خطا در خواندن اطلاعات ذخیره‌شده");
+ }
 }
 function persist(){
  try{
   localStorage.setItem(STORE_KEY,JSON.stringify(data));
   renderAll();
- }catch(e){toast("فضای ذخیره‌سازی مرورگر کافی نیست")}
+  return true;
+ }catch(e){
+  console.error(e);
+  toast("فضای ذخیره‌سازی مرورگر کافی نیست؛ تصاویر را کوچک‌تر کن یا خروجی بگیر.");
+  return false;
+ }
 }
 
+/* NAVIGATION */
 function showPage(id,btn){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  document.getElementById(id).classList.add("active");
@@ -370,6 +592,7 @@ function showPage(id,btn){
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
+/* ADMIN */
 function toggleAdmin(){
  if(admin){logoutAdmin();return}
  document.getElementById("loginUser").value="";
@@ -398,6 +621,7 @@ function logoutAdmin(){
  toast("از پنل مدیریت خارج شدی");
 }
 
+/* CALCULATIONS */
 function calc(){
  const trades=data.trades;
  const wins=trades.filter(t=>t.result==="win");
@@ -409,13 +633,14 @@ function calc(){
  const avgWin=wins.length?wins.reduce((s,t)=>s+Number(t.pnl||0),0)/wins.length:0;
  const avgLoss=losses.length?losses.reduce((s,t)=>s+Number(t.pnl||0),0)/losses.length:0;
  return{
- trades,wins,losses,bes,totalPnL,grossWin,grossLoss,avgWin,avgLoss,
- winRate:trades.length?wins.length/trades.length*100:0,
- pf:grossLoss?grossWin/grossLoss:(grossWin?Infinity:0),
- expectancy:trades.length?totalPnL/trades.length:0
+  trades,wins,losses,bes,totalPnL,grossWin,grossLoss,avgWin,avgLoss,
+  winRate:trades.length?wins.length/trades.length*100:0,
+  pf:grossLoss?grossWin/grossLoss:(grossWin?Infinity:0),
+  expectancy:trades.length?totalPnL/trades.length:0
  };
 }
 
+/* RENDER */
 function renderAll(){
  document.getElementById("adminToggle").classList.toggle("active",admin);
  document.getElementById("adminToggle").textContent=admin?"● مدیریت فعال":"⚙ مدیریت";
@@ -432,47 +657,142 @@ function renderAll(){
 function renderDashboard(){
  const c=calc();
  const balance=Number(data.settings.initialBalance||0)+c.totalPnL;
+
  document.getElementById("statBalance").textContent=money(balance);
+
  const pnl=document.getElementById("statPnL");
  pnl.textContent=money(c.totalPnL);
  pnl.className="stat-value "+(c.totalPnL>=0?"green-text":"red-text");
+
  document.getElementById("statWin").textContent=c.winRate.toFixed(1)+"%";
  document.getElementById("statTrades").textContent=c.trades.length;
  document.getElementById("statPF").textContent=c.pf===Infinity?"∞":c.pf.toFixed(2);
  document.getElementById("statAvgWin").textContent=money(c.avgWin);
  document.getElementById("statAvgLoss").textContent=money(c.avgLoss);
+
  const ex=document.getElementById("statExpect");
  ex.textContent=money(c.expectancy);
  ex.className="stat-value "+(c.expectancy>=0?"green-text":"red-text");
 
  const recent=[...data.trades].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,5);
+
  document.getElementById("recentTrades").innerHTML=recent.length?recent.map(t=>`
- <tr><td>${esc(t.date)}</td><td>${esc(t.symbol)}</td>
- <td class="${t.direction==="buy"?"dir-buy":"dir-sell"}">${t.direction==="buy"?"BUY":"SELL"}</td>
- <td class="${resultClass(t.result)}">${resultName(t.result)}</td>
- <td class="${Number(t.pnl)>=0?"green-text":"red-text"}">${money(t.pnl)}</td></tr>
+  <tr>
+   <td>${esc(t.date)}</td><td>${esc(t.symbol)}</td>
+   <td class="${t.direction==="buy"?"dir-buy":"dir-sell"}">${t.direction==="buy"?"BUY":"SELL"}</td>
+   <td class="${resultClass(t.result)}">${resultName(t.result)}</td>
+   <td class="${Number(t.pnl)>=0?"green-text":"red-text"}">${money(t.pnl)}</td>
+  </tr>
  `).join(""):`<tr><td colspan="5"><div class="empty">هنوز معامله‌ای ثبت نشده است.</div></td></tr>`;
+
  renderChart();
 }
 
+/* EQUITY CURVE */
 function renderChart(){
- const sorted=[...data.trades].sort((a,b)=>(a.date||"").localeCompare(b.date||""));
- let running=0;
- const vals=sorted.map(t=>running+=Number(t.pnl||0)).slice(-30);
- const box=document.getElementById("dashChart");
- if(!vals.length){
-  box.innerHTML="<div class='empty' style='width:100%'>برای نمایش نمودار معامله ثبت کن.</div>";
-  document.getElementById("dashChartLabels").innerHTML="";
+ const trades=[...data.trades].sort((a,b)=>
+  (a.date||"").localeCompare(b.date||"")||
+  Number(a.created||0)-Number(b.created||0)
+ );
+
+ let cumulative=0;
+ const values=[0];
+ trades.forEach(t=>{
+  cumulative+=Number(t.pnl||0);
+  values.push(cumulative);
+ });
+
+ const total=cumulative;
+ const start=Number(data.settings.initialBalance||0);
+ const change=start?total/start*100:0;
+
+ document.getElementById("equityTotal").textContent=money(total);
+ document.getElementById("equityTotal").style.color=total>=0?"#b7ff54":"#ff5555";
+
+ const badge=document.getElementById("equityChange");
+ badge.textContent=(change>=0?"+":"")+change.toFixed(2)+"%";
+ badge.classList.toggle("negative",change<0);
+
+ document.getElementById("equityStart").textContent=money(0);
+ document.getElementById("equityBest").textContent=money(Math.max(...values));
+ document.getElementById("equityWorst").textContent=money(Math.min(...values));
+
+ const svg=document.getElementById("equityChart");
+ const tooltip=document.getElementById("equityTooltip");
+
+ if(!trades.length){
+  svg.innerHTML=`<text x="450" y="120" fill="#666" text-anchor="middle" font-size="16">NO TRADE DATA</text>`;
+  tooltip.textContent="برای ساخت نمودار، ابتدا معامله ثبت کن.";
   return;
  }
- const min=Math.min(0,...vals),max=Math.max(0,...vals),range=max-min||1;
- box.innerHTML=vals.map(v=>{
-  const h=Math.max(5,((v-min)/range)*100);
-  return `<div class="chart-bar ${v>=0?"pos":"neg"}" style="height:${h}%" title="${money(v)}"></div>`;
+
+ const W=900,H=240,left=15,right=15,top=18,bottom=20;
+ const min=Math.min(...values,0);
+ const max=Math.max(...values,0);
+ const range=max-min||1;
+
+ const x=i=>left+i*(W-left-right)/(values.length-1);
+ const y=v=>top+(max-v)*(H-top-bottom)/range;
+
+ const points=values.map((v,i)=>[x(i),y(v)]);
+ const line=points.map((p,i)=>(i?"L":"M")+p[0].toFixed(2)+" "+p[1].toFixed(2)).join(" ");
+ const area=line+
+  ` L ${points[points.length-1][0]} ${H-bottom}`+
+  ` L ${points[0][0]} ${H-bottom} Z`;
+
+ const zeroY=y(0);
+ const positive=total>=0;
+ const stroke=positive?"#b7ff54":"#ff5555";
+ const gradient=positive?"url(#profitGradient)":"url(#lossGradient)";
+
+ const grid=[0,.25,.5,.75,1].map(r=>{
+  const gy=top+r*(H-top-bottom);
+  return `<line x1="${left}" y1="${gy}" x2="${W-right}" y2="${gy}" stroke="#292929" stroke-dasharray="4 7"/>`;
  }).join("");
- document.getElementById("dashChartLabels").innerHTML=`<span>${money(min)}</span><span>${money(max)}</span>`;
+
+ const zeroLine=`<line x1="${left}" y1="${zeroY}" x2="${W-right}" y2="${zeroY}" stroke="#777" stroke-dasharray="5 5" opacity=".8"/>`;
+
+ const circles=points.map((p,i)=>`
+  <circle class="chart-point" cx="${p[0]}" cy="${p[1]}" r="4"
+   fill="${stroke}" stroke="#080808" stroke-width="2"
+   data-point="${i}">
+   <title>${i===0?"شروع":esc(trades[i-1].date||"")} : ${money(values[i])}</title>
+  </circle>
+ `).join("");
+
+ svg.innerHTML=`
+  <defs>
+   <linearGradient id="profitGradient" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#b7ff54" stop-opacity=".30"/>
+    <stop offset="100%" stop-color="#b7ff54" stop-opacity="0"/>
+   </linearGradient>
+   <linearGradient id="lossGradient" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#ff5555" stop-opacity=".25"/>
+    <stop offset="100%" stop-color="#ff5555" stop-opacity="0"/>
+   </linearGradient>
+  </defs>
+  ${grid}
+  ${zeroLine}
+  <path d="${area}" fill="${gradient}"/>
+  <path d="${line}" fill="none" stroke="${stroke}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  ${circles}
+  <circle cx="${points.at(-1)[0]}" cy="${points.at(-1)[1]}" r="7" fill="${stroke}" stroke="#080808" stroke-width="3"/>
+ `;
+
+ svg.querySelectorAll("[data-point]").forEach(el=>{
+  const update=()=>{
+   const i=Number(el.getAttribute("data-point"));
+   const date=i===0?"شروع":trades[i-1].date;
+   tooltip.textContent=`${date} | سود و زیان تجمعی: ${money(values[i])}`;
+  };
+  el.addEventListener("mouseenter",update);
+  el.addEventListener("click",update);
+ });
+
+ tooltip.textContent=`آخرین وضعیت: ${money(total)} | تعداد معاملات: ${trades.length}`;
 }
 
+/* TRADE DISPLAY */
 function resultName(r){
  return r==="win"?"برد":r==="loss"?"باخت":"سر به سر";
 }
@@ -483,30 +803,145 @@ function resultClass(r){
 function renderTrades(){
  const q=(document.getElementById("tradeSearch")?.value||"").toLowerCase();
  const f=document.getElementById("tradeFilter")?.value||"";
+
  let list=[...data.trades].sort((a,b)=>(b.date||"").localeCompare(a.date||""));
  list=list.filter(t=>
   (`${t.symbol||""} ${t.setup||""} ${t.notes||""}`).toLowerCase().includes(q)&&
   (!f||t.result===f)
  );
+
  document.getElementById("tradesTable").innerHTML=list.length?list.map(t=>`
- <tr>
- <td>${esc(t.date)}</td><td>${esc(t.symbol)}</td>
- <td class="${t.direction==="buy"?"dir-buy":"dir-sell"}">${t.direction==="buy"?"BUY":"SELL"}</td>
- <td>${t.entry??"-"}</td><td>${t.exit??"-"}</td><td>${t.risk??"-"}%</td>
- <td class="${resultClass(t.result)}">${resultName(t.result)}</td>
- <td class="${Number(t.pnl)>=0?"green-text":"red-text"}">${money(t.pnl)}</td>
- <td>${esc(t.setup||"-")}</td>
- <td>${admin?`<div class="actions">
- <button class="btn small" onclick="editTrade('${t.id}')">ویرایش</button>
- <button class="btn small danger" onclick="deleteTrade('${t.id}')">حذف</button>
- </div>`:"—"}</td>
- </tr>
- `).join(""):`<tr><td colspan="10"><div class="empty">معامله‌ای یافت نشد.</div></td></tr>`;
+  <tr>
+   <td>${esc(t.date)}</td>
+   <td>${esc(t.symbol)}</td>
+   <td class="${t.direction==="buy"?"dir-buy":"dir-sell"}">${t.direction==="buy"?"BUY":"SELL"}</td>
+   <td>${t.entry??"-"}</td>
+   <td>${t.exit??"-"}</td>
+   <td>${t.risk??"-"}%</td>
+   <td class="${resultClass(t.result)}">${resultName(t.result)}</td>
+   <td class="${Number(t.pnl)>=0?"green-text":"red-text"}">${money(t.pnl)}</td>
+   <td>${esc(t.setup||"-")}</td>
+   <td>
+    <div class="actions">
+     ${t.entryImage?`<button class="btn small" onclick="viewTradeImage('${t.id}','entry')">ورود</button>`:"—"}
+     ${t.exitImage?`<button class="btn small" onclick="viewTradeImage('${t.id}','exit')">خروج</button>`:""}
+    </div>
+   </td>
+   <td>${admin?`<div class="actions">
+    <button class="btn small" onclick="editTrade('${t.id}')">ویرایش</button>
+    <button class="btn small danger" onclick="deleteTrade('${t.id}')">حذف</button>
+   </div>`:"—"}</td>
+  </tr>
+ `).join(""):`<tr><td colspan="11"><div class="empty">معامله‌ای یافت نشد.</div></td></tr>`;
 }
 
+/* IMAGE COMPRESSION */
+function compressTradeImage(file){
+ return new Promise((resolve,reject)=>{
+  if(!file||!file.type.startsWith("image/")){
+   reject(new Error("فایل تصویر معتبر نیست"));
+   return;
+  }
+  const reader=new FileReader();
+  reader.onload=()=>{
+   const img=new Image();
+   img.onload=()=>{
+    const maxSize=1200;
+    const scale=Math.min(1,maxSize/Math.max(img.width,img.height));
+    const canvas=document.createElement("canvas");
+    canvas.width=Math.max(1,Math.round(img.width*scale));
+    canvas.height=Math.max(1,Math.round(img.height*scale));
+    const ctx=canvas.getContext("2d");
+    ctx.drawImage(img,0,0,canvas.width,canvas.height);
+    resolve(canvas.toDataURL("image/jpeg",.72));
+   };
+   img.onerror=()=>reject(new Error("خطا در خواندن تصویر"));
+   img.src=reader.result;
+  };
+  reader.onerror=()=>reject(new Error("خطا در بارگذاری فایل"));
+  reader.readAsDataURL(file);
+ });
+}
+
+function previewTradeImage(type,input){
+ const file=input.files?.[0];
+ if(!file)return;
+
+ if(file.size>15*1024*1024){
+  toast("حجم تصویر باید کمتر از ۱۵ مگابایت باشد");
+  input.value="";
+  return;
+ }
+
+ const target=type==="entry"?"entryPreview":"exitPreview";
+ document.getElementById(target).textContent="در حال پردازش تصویر...";
+
+ compressTradeImage(file).then(src=>{
+  if(type==="entry")pendingEntryImage=src;
+  else pendingExitImage=src;
+  showTradeImagePreview(type,src);
+ }).catch(()=>{
+  showTradeImagePreview(type,"");
+  input.value="";
+  toast("تصویر قابل بارگذاری نیست");
+ });
+}
+
+function showTradeImagePreview(type,src){
+ const target=document.getElementById(type==="entry"?"entryPreview":"exitPreview");
+ target.innerHTML=src?
+  `<img src="${src}" alt="Trade screenshot" onclick="openPreviewImage('${type}')">`:"";
+}
+
+function openPreviewImage(type){
+ const src=type==="entry"?(pendingEntryImage??currentEntryImage):(pendingExitImage??currentExitImage);
+ if(src)showFullImage(src,type==="entry"?"ENTRY SCREENSHOT":"EXIT SCREENSHOT");
+}
+
+function clearTradeImage(type){
+ if(!admin)return;
+ if(type==="entry"){
+  pendingEntryImage="";
+  currentEntryImage="";
+  document.getElementById("tEntryImage").value="";
+ }else{
+  pendingExitImage="";
+  currentExitImage="";
+  document.getElementById("tExitImage").value="";
+ }
+ showTradeImagePreview(type,"");
+}
+
+function showFullImage(src,title){
+ document.getElementById("imageModalTitle").textContent=title;
+ document.getElementById("fullTradeImage").src=src;
+ document.getElementById("imageModal").classList.add("show");
+}
+function viewTradeImage(id,type){
+ const t=data.trades.find(x=>x.id===id);
+ if(!t)return;
+ const src=type==="entry"?t.entryImage:t.exitImage;
+ if(!src){toast("تصویری برای نمایش وجود ندارد");return}
+ showFullImage(src,type==="entry"?"ENTRY SCREENSHOT":"EXIT SCREENSHOT");
+}
+function closeImageModal(){
+ document.getElementById("imageModal").classList.remove("show");
+ document.getElementById("fullTradeImage").src="";
+}
+
+/* TRADE FORM */
 function openTradeModal(id){
- if(!admin){toast("برای افزودن معامله وارد حالت مدیریت شو");return}
+ if(!admin){
+  toast("برای افزودن معامله وارد حالت مدیریت شو");
+  return;
+ }
+
  const t=id?data.trades.find(x=>x.id===id):null;
+ pendingEntryImage=null;
+ pendingExitImage=null;
+ currentEntryImage=t?.entryImage||"";
+ currentExitImage=t?.exitImage||"";
+
  document.getElementById("tradeModalTitle").textContent=t?"ویرایش معامله":"ثبت معامله";
  document.getElementById("tradeId").value=t?.id||"";
  document.getElementById("tDate").value=t?.date||dateNow();
@@ -523,52 +958,82 @@ function openTradeModal(id){
  document.getElementById("tSetup").value=t?.setup||"";
  document.getElementById("tEmotion").value=t?.emotion||"آرام";
  document.getElementById("tNotes").value=t?.notes||"";
+ document.getElementById("tEntryImage").value="";
+ document.getElementById("tExitImage").value="";
+
+ showTradeImagePreview("entry",currentEntryImage);
+ showTradeImagePreview("exit",currentExitImage);
  document.getElementById("tradeModal").classList.add("show");
 }
 function editTrade(id){openTradeModal(id)}
 function closeTradeModal(){document.getElementById("tradeModal").classList.remove("show")}
-function numOrNull(id){
- const v=document.getElementById(id).value;
- return v===""?null:Number(v);
-}
-function saveTrade(e){
+
+async function saveTrade(e){
  e.preventDefault();
  if(!admin)return;
+
  const id=document.getElementById("tradeId").value;
- const t={
- id:id||uid(),
- date:document.getElementById("tDate").value,
- symbol:document.getElementById("tSymbol").value.trim().toUpperCase(),
- direction:document.getElementById("tDirection").value,
- session:document.getElementById("tSession").value,
- entry:numOrNull("tEntry"),exit:numOrNull("tExit"),
- sl:numOrNull("tSL"),tp:numOrNull("tTP"),
- risk:numOrNull("tRisk"),
- pnl:Number(document.getElementById("tPnL").value||0),
- result:document.getElementById("tResult").value,
- setup:document.getElementById("tSetup").value.trim(),
- emotion:document.getElementById("tEmotion").value,
- notes:document.getElementById("tNotes").value.trim()
- };
- const idx=data.trades.findIndex(x=>x.id===id);
- if(idx>=0)data.trades[idx]=t;
- else data.trades.push(t);
- closeTradeModal();
- persist();
- toast(idx>=0?"معامله ویرایش شد":"معامله ثبت شد");
+ const submit=document.getElementById("saveTradeBtn");
+ submit.disabled=true;
+ submit.textContent="در حال ذخیره...";
+
+ try{
+  const entryImage=pendingEntryImage===null?currentEntryImage:pendingEntryImage;
+  const exitImage=pendingExitImage===null?currentExitImage:pendingExitImage;
+
+  const t={
+   id:id||uid(),
+   date:document.getElementById("tDate").value,
+   symbol:document.getElementById("tSymbol").value.trim().toUpperCase(),
+   direction:document.getElementById("tDirection").value,
+   session:document.getElementById("tSession").value,
+   entry:numOrNull("tEntry"),
+   exit:numOrNull("tExit"),
+   sl:numOrNull("tSL"),
+   tp:numOrNull("tTP"),
+   risk:numOrNull("tRisk"),
+   pnl:Number(document.getElementById("tPnL").value||0),
+   result:document.getElementById("tResult").value,
+   setup:document.getElementById("tSetup").value.trim(),
+   emotion:document.getElementById("tEmotion").value,
+   notes:document.getElementById("tNotes").value.trim(),
+   entryImage,
+   exitImage,
+   created:id?(data.trades.find(x=>x.id===id)?.created||Date.now()):Date.now()
+  };
+
+  const idx=data.trades.findIndex(x=>x.id===id);
+  if(idx>=0)data.trades[idx]=t;
+  else data.trades.push(t);
+
+  if(persist()){
+   closeTradeModal();
+   toast(idx>=0?"معامله ویرایش شد":"معامله ثبت شد");
+  }
+ }catch(err){
+  console.error(err);
+  toast("ذخیره انجام نشد؛ فضای ذخیره‌سازی را بررسی کن");
+ }finally{
+  submit.disabled=false;
+  submit.textContent="ذخیره معامله";
+ }
 }
+
 function deleteTrade(id){
  if(!admin)return;
  if(confirm("این معامله حذف شود؟")){
   data.trades=data.trades.filter(t=>t.id!==id);
-  persist();toast("معامله حذف شد");
+  persist();
+  toast("معامله حذف شد");
  }
 }
 
+/* ANALYTICS */
 function renderAnalytics(){
  const c=calc();
  document.getElementById("aWins").textContent=c.wins.length;
  document.getElementById("aLosses").textContent=c.losses.length;
+
  const pnls=data.trades.map(t=>Number(t.pnl||0));
  document.getElementById("aBest").textContent=money(pnls.length?Math.max(...pnls):0);
  document.getElementById("aWorst").textContent=money(pnls.length?Math.min(...pnls):0);
@@ -576,8 +1041,7 @@ function renderAnalytics(){
  document.getElementById("directionStats").innerHTML=["buy","sell"].map(d=>{
   const arr=data.trades.filter(t=>t.direction===d);
   const sum=arr.reduce((s,t)=>s+Number(t.pnl||0),0);
-  return `<div class="rule"><span>${d==="buy"?"خرید (Buy)":"فروش (Sell)"}</span>
-  <span>${arr.length} معامله · <b class="${sum>=0?"green-text":"red-text"}">${money(sum)}</b></span></div>`;
+  return `<div class="rule"><span>${d==="buy"?"خرید (Buy)":"فروش (Sell)"}</span><span>${arr.length} معامله · <b class="${sum>=0?"green-text":"red-text"}">${money(sum)}</b></span></div>`;
  }).join("");
 
  const sessions=[...new Set(data.trades.map(t=>t.session||"Other"))];
@@ -612,48 +1076,58 @@ function renderAnalytics(){
  ).join(""):`<div class="empty">احساسات معاملات هنوز ثبت نشده است.</div>`;
 }
 
+/* RULES */
 function renderRules(){
  document.getElementById("rulesList").innerHTML=data.rules.length?
  data.rules.map((r,i)=>`
- <div class="rule">
-  <span class="rule-text">${i+1}. ${esc(r)}</span>
-  ${admin?`<div class="actions">
-   <button class="btn small" onclick="editRule(${i})">ویرایش</button>
-   <button class="btn small danger" onclick="deleteRule(${i})">حذف</button>
-  </div>`:`<span class="rule-check">✓</span>`}
- </div>`).join(""):`<div class="empty">قانونی ثبت نشده.</div>`;
+  <div class="rule">
+   <span class="rule-text">${i+1}. ${esc(r)}</span>
+   ${admin?`<div class="actions">
+    <button class="btn small" onclick="editRule(${i})">ویرایش</button>
+    <button class="btn small danger" onclick="deleteRule(${i})">حذف</button>
+   </div>`:`<span class="rule-check">✓</span>`}
+  </div>`).join(""):`<div class="empty">قانونی ثبت نشده.</div>`;
 }
 function addRule(){
  if(!admin){toast("برای مدیریت قوانین وارد پنل شو");return}
  const r=prompt("قانون جدید را وارد کن:");
- if(r?.trim()){data.rules.push(r.trim());persist();toast("قانون اضافه شد")}
+ if(r?.trim()){
+  data.rules.push(r.trim());
+  persist();
+  toast("قانون اضافه شد");
+ }
 }
 function editRule(i){
  if(!admin)return;
  const updated=prompt("ویرایش قانون:",data.rules[i]);
  if(updated!==null&&updated.trim()){
   data.rules[i]=updated.trim();
-  persist();toast("قانون ویرایش شد");
+  persist();
+  toast("قانون ویرایش شد");
  }
 }
 function deleteRule(i){
  if(!admin)return;
  if(confirm("این قانون حذف شود؟")){
-  data.rules.splice(i,1);persist();toast("قانون حذف شد");
+  data.rules.splice(i,1);
+  persist();
+  toast("قانون حذف شد");
  }
 }
 
+/* NOTES */
 function renderNotes(){
  document.getElementById("notesList").innerHTML=data.notes.length?
  [...data.notes].sort((a,b)=>b.created-a.created).map(n=>`
- <div class="note-item">
-  <div class="note-meta">${new Date(n.created).toLocaleDateString("fa-IR")}</div>
-  <h3>${esc(n.title)}</h3><p>${esc(n.body)}</p>
-  ${admin?`<div class="actions" style="margin-top:10px">
-   <button class="btn small" onclick="editNote('${n.id}')">ویرایش</button>
-   <button class="btn small danger" onclick="deleteNote('${n.id}')">حذف</button>
-  </div>`:""}
- </div>`).join(""):`<div class="empty">یادداشتی ثبت نشده است.</div>`;
+  <div class="note-item">
+   <div class="note-meta">${new Date(n.created).toLocaleDateString("fa-IR")}</div>
+   <h3>${esc(n.title)}</h3>
+   <p>${esc(n.body)}</p>
+   ${admin?`<div class="actions" style="margin-top:10px">
+    <button class="btn small" onclick="editNote('${n.id}')">ویرایش</button>
+    <button class="btn small danger" onclick="deleteNote('${n.id}')">حذف</button>
+   </div>`:""}
+  </div>`).join(""):`<div class="empty">یادداشتی ثبت نشده است.</div>`;
 }
 function openNoteModal(id){
  if(!admin){toast("برای ثبت یادداشت وارد مدیریت شو");return}
@@ -672,22 +1146,27 @@ function saveNote(){
  const title=document.getElementById("noteTitle").value.trim();
  const body=document.getElementById("noteBody").value.trim();
  if(!title||!body){toast("عنوان و متن یادداشت را وارد کن");return}
+
  if(id){
   const n=data.notes.find(x=>x.id===id);
   if(n){n.title=title;n.body=body}
  }else{
   data.notes.push({id:uid(),title,body,created:Date.now()});
  }
- closeNoteModal();persist();toast(id?"یادداشت ویرایش شد":"یادداشت ثبت شد");
+ closeNoteModal();
+ persist();
+ toast(id?"یادداشت ویرایش شد":"یادداشت ثبت شد");
 }
 function deleteNote(id){
  if(!admin)return;
  if(confirm("یادداشت حذف شود؟")){
   data.notes=data.notes.filter(n=>n.id!==id);
-  persist();toast("یادداشت حذف شد");
+  persist();
+  toast("یادداشت حذف شد");
  }
 }
 
+/* SETTINGS */
 function renderSettings(){
  document.getElementById("setAccountName").value=data.settings.accountName||"";
  document.getElementById("setInitialBalance").value=data.settings.initialBalance??0;
@@ -698,14 +1177,19 @@ function saveSettings(){
  data.settings.accountName=document.getElementById("setAccountName").value.trim();
  data.settings.initialBalance=Number(document.getElementById("setInitialBalance").value||0);
  data.settings.risk=Number(document.getElementById("setRisk").value||0);
- persist();toast("تنظیمات ذخیره شد");
+ persist();
+ toast("تنظیمات ذخیره شد");
 }
 
+/* BACKUP */
 function downloadBlob(blob,name){
  const url=URL.createObjectURL(blob);
  const a=document.createElement("a");
- a.href=url;a.download=name;
- document.body.appendChild(a);a.click();a.remove();
+ a.href=url;
+ a.download=name;
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
  setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 function exportData(){
@@ -727,12 +1211,18 @@ function importData(){
    const obj=JSON.parse(reader.result);
    if(!obj||!Array.isArray(obj.trades)||!Array.isArray(obj.rules)||!Array.isArray(obj.notes))throw new Error("invalid");
    if(confirm("اطلاعات فعلی با اطلاعات فایل جایگزین شود؟")){
+    const previous=data;
     data={
      ...defaultData,...obj,
      settings:{...defaultData.settings,...(obj.settings||{})},
      trades:obj.trades,rules:obj.rules,notes:obj.notes
     };
-    persist();toast("اطلاعات بازیابی شد");
+    if(!persist()){
+     data=previous;
+     renderAll();
+    }else{
+     toast("اطلاعات بازیابی شد");
+    }
    }
   }catch(e){toast("فایل پشتیبان معتبر نیست")}
  };
@@ -740,24 +1230,32 @@ function importData(){
 }
 function clearData(){
  if(!admin){toast("برای حذف اطلاعات وارد مدیریت شو");return}
- if(confirm("تمام معاملات، یادداشت‌ها و قوانین حذف شوند؟ این عمل برگشت‌پذیر نیست.")){
-  data.trades=[];
-  data.notes=[];
-  data.rules=[];
-  persist();
-  toast("اطلاعات حذف شدند");
+ if(confirm("تمام معاملات، تصاویر، یادداشت‌ها و قوانین حذف شوند؟ این عمل برگشت‌پذیر نیست.")){
+  const previous=data;
+  data={
+   ...defaultData,
+   settings:{...data.settings},
+   trades:[],notes:[],rules:[]
+  };
+  if(persist())toast("اطلاعات حذف شدند");
+  else{data=previous;renderAll()}
  }
 }
 
+/* KEYBOARD */
 document.addEventListener("keydown",e=>{
  if(e.key==="Escape"){
-  closeLogin();closeTradeModal();closeNoteModal();
+  closeLogin();
+  closeTradeModal();
+  closeNoteModal();
+  closeImageModal();
  }
  if(e.key==="Enter"&&document.getElementById("loginModal").classList.contains("show")){
   loginAdmin();
  }
 });
 
+/* START */
 loadData();
 renderAll();
 </script>

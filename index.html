@@ -111,7 +111,7 @@ tr.clickable:hover{background:#1b1b1b}
 .image-modal img{max-width:95vw;max-height:85vh;object-fit:contain}
 .footer{text-align:center;color:#555;font-size:9px;letter-spacing:3px;margin-top:35px;direction:ltr}
 
-/* REZX INTERACTION EFFECTS */
+/* Interaction */
 button,.btn,a,select,input[type="checkbox"],input[type="radio"],.clickable,tr.clickable,.thumb,.upload-box,.nav button,.list-item.clickable,.strategy-card.clickable,.stat.clickable,.auth-switch{cursor:pointer}
 button,.btn{transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease}
 button:hover,.btn:hover{transform:translateY(-2px)}
@@ -129,22 +129,27 @@ tr.clickable:hover{background:#202020}
 .field input,.field select,.field textarea,.filters input,.filters select{transition:border-color .2s ease,background .2s ease}
 .field input:hover,.field select:hover,.field textarea:hover,.filters input:hover,.filters select:hover{border-color:#666}
 
-/* RULE MODAL */
+/* Dark rule modal */
 .rule-modal{
  width:min(520px,100%);
  background:linear-gradient(145deg,#191919,#090909);
  border:1px solid #555;
+ border-radius:16px;
  box-shadow:0 25px 100px #000;
+ color:#eee;
 }
 .rule-modal h2{color:#eee}
 .rule-modal .field input,.rule-modal .field textarea{
- background:#080808;border:1px solid #383838;color:#eee
+ background:#080808;
+ border:1px solid #383838;
+ color:#eee;
 }
 .rule-modal .field input:focus,.rule-modal .field textarea:focus{
- border-color:#aaa;box-shadow:0 0 0 2px #ffffff0a
+ border-color:#aaa;
+ box-shadow:0 0 0 2px #ffffff0a;
 }
 
-/* NOTE ITEMS */
+/* Notes */
 .note-item{
  border:1px solid #292929;
  border-radius:11px;
@@ -159,15 +164,24 @@ tr.clickable:hover{background:#202020}
 .note-item-content{min-width:0;flex:1}
 .note-item-content strong{font-size:12px}
 .note-preview{
- color:#888;font-size:11px;margin-top:7px;
- line-height:1.9;overflow-wrap:anywhere;
+ color:#888;
+ font-size:11px;
+ margin-top:7px;
+ line-height:1.9;
+ overflow-wrap:anywhere;
 }
 .note-actions{display:flex;gap:7px;flex-shrink:0}
 .note-detail-text{
- white-space:pre-wrap;overflow-wrap:anywhere;
- color:#ccc;font-size:13px;line-height:2.2;
- background:#090909;border:1px solid #292929;
- border-radius:10px;padding:16px;margin-top:15px;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+ color:#ccc;
+ font-size:13px;
+ line-height:2.2;
+ background:#090909;
+ border:1px solid #292929;
+ border-radius:10px;
+ padding:16px;
+ margin-top:15px;
 }
 .note-date{color:#888;font-size:10px;margin-top:8px}
 
@@ -350,6 +364,7 @@ tr.clickable:hover{background:#202020}
 <div class="footer">REZX / BUILT FOR DISCIPLINE</div>
 </div>
 
+<!-- LOGIN -->
 <div class="auth-backdrop" id="authBackdrop">
  <div class="auth-box">
   <div class="auth-logo">REZX</div><div class="auth-sub">TRADING JOURNAL / ACCESS</div>
@@ -366,6 +381,7 @@ tr.clickable:hover{background:#202020}
  </div>
 </div>
 
+<!-- TRADE MODAL -->
 <div class="modal-backdrop hidden" id="tradeBackdrop">
  <div class="modal">
   <button class="modal-close" onclick="closeTradeForm()">✕</button>
@@ -399,11 +415,12 @@ tr.clickable:hover{background:#202020}
  </div>
 </div>
 
+<!-- TRADE DETAIL -->
 <div class="modal-backdrop hidden" id="detailBackdrop" onclick="if(event.target===this)closeDetail()">
  <div class="modal"><button class="modal-close" onclick="closeDetail()">✕</button><div id="detailContent"></div></div>
 </div>
 
-<!-- RULE MODAL -->
+<!-- DARK RULE MODAL -->
 <div class="modal-backdrop hidden" id="ruleBackdrop" onclick="if(event.target===this)closeRuleForm()">
  <div class="modal rule-modal">
   <button class="modal-close" onclick="closeRuleForm()">✕</button>
@@ -426,7 +443,7 @@ tr.clickable:hover{background:#202020}
  </div>
 </div>
 
-<!-- NOTE DETAIL MODAL -->
+<!-- NOTE DETAIL -->
 <div class="modal-backdrop hidden" id="noteDetailBackdrop" onclick="if(event.target===this)closeNoteDetail()">
  <div class="modal">
   <button class="modal-close" onclick="closeNoteDetail()">✕</button>
@@ -449,7 +466,8 @@ let pendingImages={entry:null,exit:null};
 let selectedStrategy=null,drillState=null;
 
 const blankData=()=>({
- trades:[],rules:[],notes:[],settings:{accountName:"Trading Account",initialBalance:10000,defaultRisk:1,currency:"$"}
+ trades:[],rules:[],notes:[],
+ settings:{accountName:"Trading Account",initialBalance:10000,defaultRisk:1,currency:"$"}
 });
 const safeRead=(key,fallback)=>{
  try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}
@@ -466,7 +484,6 @@ const emotion=t=>t.emotion||"ثبت‌نشده";
 const strategy=t=>(t.strategy||t.setupName||"بدون استراتژی").trim();
 const quality=t=>t.quality||t.qualityLabel||"ثبت‌نشده";
 const isFollowed=t=>t.followed===true||t.followed==="yes"||t.followed==="بله";
-const tradeDate=t=>t.date||"";
 const faDate=d=>d?new Date(d+"T12:00:00").toLocaleDateString("fa-IR"):"—";
 
 function toast(message){
@@ -505,7 +522,7 @@ function loadUserData(name){
  if(!saved){
   const legacy=safeRead(DB_KEY,null);
   if(legacy){
-   saved=Array.isArray(legacy)?{...blankData(),trades:legacy}: {...blankData(),...legacy};
+   saved=Array.isArray(legacy)?{...blankData(),trades:legacy}:{...blankData(),...legacy};
    localStorage.setItem(userDataKey(name),JSON.stringify(saved));
   }
  }
@@ -515,8 +532,7 @@ function loadUserData(name){
  data.notes=normalizeNotes(data.notes);
  if(!data.settings)data.settings=blankData().settings;
  data.trades=data.trades.map(t=>({
-  ...t,
-  id:t.id||crypto.randomUUID(),
+  ...t,id:t.id||crypto.randomUUID(),
   pnl:Number(t.pnl??t.result??0),
   strategy:t.strategy||t.setupName||"",
   emotion:t.emotion||"آرامش",
@@ -589,9 +605,8 @@ function logout(){
 }
 function checkSession(){
  const s=safeRead(SESSION_KEY,null);
- if(sessionValid()){
-  currentUser=s.username;showApp();
- }else showAuth();
+ if(sessionValid()){currentUser=s.username;showApp()}
+ else showAuth();
 }
 setInterval(()=>{
  if(currentUser&&!sessionValid()){
@@ -681,10 +696,7 @@ function renderEquity(){
 }
 function strategyGroups(){
  const groups={};
- data.trades.forEach(t=>{
-  const name=strategy(t);
-  (groups[name]??=[]).push(t);
- });
+ data.trades.forEach(t=>{const name=strategy(t);(groups[name]??=[]).push(t)});
  return groups;
 }
 function renderDashboardStrategies(){
@@ -731,8 +743,7 @@ function previewUpload(type){
  const reader=new FileReader();
  reader.onload=async()=>{
   try{
-   const img=new Image();img.src=reader.result;
-   await img.decode();
+   const img=new Image();img.src=reader.result;await img.decode();
    const max=1400,scale=Math.min(1,max/Math.max(img.width,img.height));
    const canvas=document.createElement("canvas");
    canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
@@ -774,7 +785,7 @@ $("tradeForm").addEventListener("submit",e=>{
   exitImage:pendingImages.exit??existing?.exitImage??""
  };
  if(!t.date||!t.symbol){toast("تاریخ و نماد را وارد کن.");return}
- if(existing){data.trades=data.trades.map(x=>String(x.id)===String(id)?t:x)}
+ if(existing)data.trades=data.trades.map(x=>String(x.id)===String(id)?t:x);
  else data.trades.push(t);
  if(saveData()){closeTradeForm();renderAll();toast(existing?"معامله ویرایش شد.":"معامله ثبت شد.");}
 });
@@ -858,7 +869,7 @@ function renderAnalytics(){
 function showDrill(type,value){
  drillState={type,value};
  let items=data.trades.filter(t=>{
-  if(type==="daily")return (t.date||"بدون تاریخ")===value;
+  if(type==="daily")return value?(t.date||"بدون تاریخ")===value:true;
   if(type==="emotion")return emotion(t)===value;
   if(type==="session")return (t.session||"ثبت‌نشده")===value;
   if(type==="direction")return (t.direction||"ثبت‌نشده")===value;
@@ -959,7 +970,10 @@ function showStrategyTrades(name,type,value){
 /* RULES */
 function renderRules(){
  $("rulesList").innerHTML=data.rules.length?data.rules.map((r,i)=>`
- <div class="list-item"><div><strong>${esc(r.title)}</strong><small>${esc(r.description||"")}</small></div><button class="danger" onclick="deleteRule(${i})">حذف</button></div>`).join(""):'<div class="empty">هنوز قانونی ثبت نشده است.</div>';
+ <div class="list-item">
+  <div><strong>${esc(r.title)}</strong><small>${esc(r.description||"")}</small></div>
+  <button class="danger" onclick="deleteRule(${i})">حذف</button>
+ </div>`).join(""):'<div class="empty">هنوز قانونی ثبت نشده است.</div>';
 }
 function addRule(){
  $("ruleForm").reset();
@@ -974,16 +988,21 @@ $("ruleForm").addEventListener("submit",e=>{
  const title=$("ruleTitle").value.trim();
  const description=$("ruleDescription").value.trim();
  if(!title){toast("عنوان قانون را وارد کن.");return}
- data.rules.push({title,description,createdAt:Date.now()});
+ const rule={title,description,createdAt:Date.now()};
+ data.rules.push(rule);
  if(saveData()){
   closeRuleForm();
   renderRules();
   toast("قانون جدید ذخیره شد.");
+ }else{
+  data.rules.pop();
  }
 });
 function deleteRule(i){
  if(!confirm("این قانون حذف شود؟"))return;
- data.rules.splice(i,1);saveData();renderRules();
+ const removed=data.rules.splice(i,1);
+ if(saveData()){renderRules();toast("قانون حذف شد.");}
+ else data.rules.splice(i,0,...removed);
 }
 
 /* NOTES */
@@ -996,12 +1015,14 @@ function saveNote(){
   text,
   createdAt:Date.now()
  };
- data.notes.push(note);
+ data.notes.unshift(note);
  if(saveData()){
   $("dailyNote").value="";
   $("noteStatus").textContent="یادداشت با موفقیت ذخیره شد.";
   renderNotes();
   toast("یادداشت ذخیره شد.");
+ }else{
+  data.notes=data.notes.filter(n=>n.id!==note.id);
  }
 }
 function renderNotes(){
@@ -1028,9 +1049,7 @@ function showNoteDetail(id){
   <h2>جزئیات یادداشت</h2>
   <div class="note-date">تاریخ: ${faDate(note.date)} · ساعت: ${dateTime.toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"})}</div>
   <div class="note-detail-text">${esc(note.text)}</div>
-  <div class="form-actions">
-   <button onclick="closeNoteDetail()">بستن</button>
-  </div>
+  <div class="form-actions"><button onclick="closeNoteDetail()">بستن</button></div>
  `;
  $("noteDetailBackdrop").classList.remove("hidden");
 }
@@ -1053,7 +1072,7 @@ function saveSettings(){
   defaultRisk:Number($("defaultRisk").value)||0,
   currency:$("currency").value
  };
- saveData();renderAll();toast("تنظیمات ذخیره شد.");
+ if(saveData()){renderAll();toast("تنظیمات ذخیره شد.");}
 }
 
 /* BACKUP */
@@ -1072,9 +1091,11 @@ $("backupFile").addEventListener("change",async e=>{
   const imported=parsed.data||parsed;
   if(!Array.isArray(imported.trades))throw Error("invalid");
   if(!confirm("اطلاعات فعلی با پشتیبان جایگزین شود؟"))return;
+  const previous=data;
   data={...blankData(),...imported};
   data.notes=normalizeNotes(data.notes);
   if(saveData()){renderAll();toast("پشتیبان بازیابی شد.");}
+  else data=previous;
  }catch(err){toast("فایل پشتیبان معتبر نیست.");}
  e.target.value="";
 });
@@ -1087,8 +1108,13 @@ function exportCSV(){
 
 /* RENDER */
 function renderAll(){
- renderDashboard();renderTrades();renderAnalytics();renderStrategies();
- renderRules();renderNotes();renderSettings();
+ renderDashboard();
+ renderTrades();
+ renderAnalytics();
+ renderStrategies();
+ renderRules();
+ renderNotes();
+ renderSettings();
 }
 checkSession();
 </script>

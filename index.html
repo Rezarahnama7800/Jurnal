@@ -3,125 +3,117 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#050505">
 <title>REZX | Trading Journal</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
 :root{
- --bg:#050505;--panel:#0b0b0b;--panel2:#101010;--line:#222;
- --white:#f4f4f4;--muted:#777;--silver:#c5c5c5;
- --green:#b7ff54;--red:#ff5555;--gold:#c7a86c;
+--bg:#050505;--panel:#0c0c0c;--panel2:#111;--line:#252525;
+--white:#f4f4f4;--muted:#777;--silver:#c5c5c5;
+--green:#b7ff54;--red:#ff5555;--gold:#c7a86c
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);font-family:'Vazirmatn',sans-serif}
-button,input,select,textarea{font-family:inherit}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Vazirmatn,sans-serif}
+button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .app{max-width:1450px;margin:auto;padding:22px}
-header{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:25px}
-.brand{font-size:27px;font-weight:900;letter-spacing:4px;direction:ltr}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:25px}
+.brand{font-size:29px;font-weight:900;letter-spacing:4px;direction:ltr}
 .brand span{color:var(--silver)}
-.header-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.header-right{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .badge{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:6px 12px;border-radius:20px}
-.btn{border:1px solid var(--line);background:#111;color:#ddd;padding:10px 15px;border-radius:10px;font-size:13px;transition:.2s}
-.btn:hover{border-color:#777;background:#171717}
-.btn.primary{background:var(--white);color:#000;border-color:#fff;font-weight:700}
+.btn{border:1px solid var(--line);background:#111;color:#ddd;padding:10px 15px;border-radius:10px;font-size:12px;transition:.2s}
+.btn:hover{border-color:#777;background:#191919}
+.btn.primary{background:#eee;color:#000;border-color:#eee;font-weight:700}
 .btn.green{background:var(--green);color:#000;border-color:var(--green);font-weight:700}
-.btn.danger{border-color:#492222;color:#ff7474}
+.btn.danger{border-color:#542626;color:#ff7777}
 .btn.small{padding:6px 10px;font-size:11px}
-.btn.admin{border-color:#444;color:var(--silver)}
 .btn.admin.active{border-color:var(--green);color:var(--green)}
-.nav{display:flex;gap:8px;overflow:auto;padding:10px 0 20px;margin-bottom:15px}
+.nav{display:flex;gap:8px;overflow:auto;padding:10px 0 20px;margin-bottom:10px}
 .nav button{white-space:nowrap;background:transparent;border:1px solid var(--line);color:#888;padding:10px 18px;border-radius:10px}
 .nav button.active{background:#eee;color:#000;border-color:#eee;font-weight:700}
 .page{display:none}.page.active{display:block}
-.hero{padding:25px 0 22px}
-.eyebrow{font-size:11px;letter-spacing:3px;color:var(--muted);direction:ltr;text-align:right}
-.hero h1{font-size:29px;margin:9px 0 4px;font-weight:800}
-.hero p{color:var(--muted);font-size:13px;margin:0}
+.hero{padding:23px 0}
+.eyebrow{font-size:10px;letter-spacing:3px;color:var(--muted);direction:ltr}
+.hero h1{font-size:28px;margin:9px 0 4px}
+.hero p{font-size:12px;color:var(--muted);margin:0}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
-.stat-label{font-size:12px;color:var(--muted);margin-bottom:13px}
-.stat-value{font-size:25px;font-weight:700;direction:ltr;text-align:right}
-.stat-foot{font-size:11px;color:var(--muted);margin-top:8px}
+.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px}
+.stat-label{font-size:11px;color:var(--muted);margin-bottom:12px}
+.stat-value{font-size:24px;font-weight:700;direction:ltr;text-align:right}
+.stat-foot{font-size:10px;color:#666;margin-top:7px}
 .green-text{color:var(--green)!important}.red-text{color:var(--red)!important}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:28px 0 14px;flex-wrap:wrap}
-.section-head h2{font-size:17px;margin:0}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:15px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:26px 0 13px;flex-wrap:wrap}
+.section-head h2{font-size:16px;margin:0}
 .table-wrap{overflow:auto}
 table{width:100%;border-collapse:collapse;min-width:780px}
-th,td{text-align:right;padding:13px 10px;border-bottom:1px solid #1c1c1c;font-size:12px;white-space:nowrap}
+th,td{text-align:right;padding:12px 10px;border-bottom:1px solid #202020;font-size:11px;white-space:nowrap}
 th{color:var(--muted);font-weight:500}
 td{color:#ddd}
 tr:last-child td{border-bottom:0}
-.dir-buy{color:var(--green)}.dir-sell{color:#ff7777}
-.result-win{color:var(--green)}.result-loss{color:var(--red)}
+.dir-buy,.result-win{color:var(--green)}.dir-sell,.result-loss{color:var(--red)}
 .result-be{color:var(--gold)}
-.empty{padding:40px 15px;text-align:center;color:#666;font-size:13px}
 .actions{display:flex;gap:5px}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.field{display:flex;flex-direction:column;gap:7px;margin-bottom:13px}
-.field label{font-size:12px;color:#999}
-.field input,.field select,.field textarea{
- width:100%;background:#080808;border:1px solid #292929;border-radius:9px;
- padding:11px;color:#eee;outline:none;font-size:13px
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
+.field label{font-size:11px;color:#999}
+.field input,.field select,.field textarea,.filters input,.filters select{
+width:100%;background:#080808;border:1px solid #292929;border-radius:9px;
+padding:10px;color:#eee;outline:none;font-size:12px
 }
-.field input:focus,.field select:focus,.field textarea:focus{border-color:#777}
-.field textarea{min-height:90px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#888}
+.field textarea{min-height:95px;resize:vertical}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
-.filters input,.filters select{background:#0b0b0b;border:1px solid #252525;color:#ccc;padding:9px 12px;border-radius:9px}
-.rule{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid #1e1e1e}
-.rule:last-child{border-bottom:0}
-.rule-text{font-size:13px;line-height:1.9}
-.rule-check{color:var(--green);font-size:16px}
-.note-item{padding:15px;border:1px solid #222;border-radius:12px;background:#090909;margin-bottom:10px}
-.note-item h3{margin:0 0 7px;font-size:14px}
-.note-item p{margin:0;color:#999;font-size:12px;line-height:2;white-space:pre-wrap}
-.note-meta{color:#555;font-size:10px;margin-bottom:8px}
-.modal-backdrop{display:none;position:fixed;inset:0;background:#000c;z-index:100;align-items:center;justify-content:center;padding:15px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}
+.filters input,.filters select{width:auto}
+.empty{padding:35px 10px;text-align:center;color:#666;font-size:12px}
+.rule{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #202020}
+.rule:last-child{border:0}
+.rule-text{font-size:12px;line-height:1.9}
+.rule-check{color:var(--green)}
+.note-item{padding:14px;border:1px solid #222;border-radius:11px;background:#090909;margin-bottom:10px}
+.note-item h3{margin:0 0 7px;font-size:13px}
+.note-item p{margin:0;color:#999;font-size:11px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere}
+.note-meta{color:#555;font-size:10px;margin-bottom:7px}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#000d;z-index:100;align-items:center;justify-content:center;padding:14px}
 .modal-backdrop.show{display:flex}
-.modal{background:#0b0b0b;border:1px solid #333;border-radius:18px;width:100%;max-width:600px;max-height:92vh;overflow:auto;padding:22px}
-.modal h2{margin:0 0 18px;font-size:19px}
-.modal-actions{display:flex;gap:9px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
-.toast{position:fixed;bottom:20px;right:20px;background:#161616;border:1px solid #333;padding:12px 18px;border-radius:12px;z-index:200;display:none;font-size:13px}
-.toast.show{display:block}
-.admin-banner{display:none;border:1px solid #36521e;background:#10180a;color:var(--green);padding:12px 16px;border-radius:12px;margin-bottom:15px;font-size:12px}
-.admin-banner.show{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.chart-bars{display:flex;align-items:flex-end;gap:5px;height:130px;padding:10px 0}
-.chart-bar{flex:1;background:#555;border-radius:5px 5px 0 0;min-height:3px;position:relative}
+.modal{background:#0b0b0b;border:1px solid #333;border-radius:17px;width:100%;max-width:610px;max-height:92vh;overflow:auto;padding:21px}
+.modal h2{margin:0 0 17px;font-size:18px}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+.admin-banner{display:none;border:1px solid #36521e;background:#10180a;color:var(--green);padding:11px 15px;border-radius:11px;margin-bottom:15px;font-size:11px;justify-content:space-between;align-items:center}
+.admin-banner.show{display:flex}
+.chart-bars{display:flex;align-items:flex-end;gap:5px;height:135px;padding:10px 0}
+.chart-bar{flex:1;border-radius:4px 4px 0 0;min-height:3px}
 .chart-bar.pos{background:var(--green)}.chart-bar.neg{background:var(--red)}
 .chart-labels{display:flex;justify-content:space-between;color:#666;font-size:10px}
+.toast{position:fixed;bottom:20px;right:20px;background:#171717;border:1px solid #444;padding:12px 17px;border-radius:11px;z-index:200;display:none;font-size:12px}
+.toast.show{display:block}
 .disclaimer{font-size:10px;color:#555;line-height:2;margin:25px 0}
-hr{border:0;border-top:1px solid #222;margin:17px 0}
-footer{color:#444;text-align:center;padding:25px 0;font-size:10px;letter-spacing:2px;direction:ltr}
+footer{color:#444;text-align:center;padding:25px 0;font-size:10px;letter-spacing:3px;direction:ltr}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){
- .app{padding:14px}
- header{align-items:flex-start}
- .brand{font-size:23px}
- .hero h1{font-size:23px}
- .grid{grid-template-columns:1fr 1fr;gap:9px}
- .card{padding:13px}
- .stat-value{font-size:20px}
- .two-col{grid-template-columns:1fr}
- .form-grid{grid-template-columns:1fr}
- .nav button{padding:9px 14px}
+.app{padding:13px}.brand{font-size:23px}
+.hero h1{font-size:23px}.grid{gap:8px}
+.card{padding:12px}.stat-value{font-size:19px}
+.two-col{grid-template-columns:1fr}
+.form-grid{grid-template-columns:1fr}
+.nav button{padding:9px 13px}
 }
 </style>
 </head>
 <body>
 <div class="app">
 <header>
-  <div class="brand">REZ<span>X</span></div>
-  <div class="header-right">
-    <span class="badge" id="accountBadge">TRADING JOURNAL</span>
-    <button class="btn admin" id="adminToggle" onclick="toggleAdmin()">⚙ مدیریت</button>
-  </div>
+ <div class="brand">REZ<span>X</span></div>
+ <div class="header-right">
+  <span class="badge" id="accountBadge">TRADING JOURNAL</span>
+  <button class="btn admin" id="adminToggle" onclick="toggleAdmin()">⚙ مدیریت</button>
+ </div>
 </header>
 
-<div id="adminBanner" class="admin-banner">
- <span>● حالت مدیریت فعال است</span>
+<div class="admin-banner" id="adminBanner">
+ <span>● ADMIN MODE ACTIVE</span>
  <button class="btn small" onclick="logoutAdmin()">خروج از مدیریت</button>
 </div>
 
@@ -133,7 +125,6 @@ footer{color:#444;text-align:center;padding:25px 0;font-size:10px;letter-spacing
  <button onclick="showPage('settings',this)">تنظیمات</button>
 </nav>
 
-<!-- DASHBOARD -->
 <section class="page active" id="dashboard">
  <div class="hero">
   <div class="eyebrow">PERFORMANCE OVER PROFIT</div>
@@ -152,22 +143,24 @@ footer{color:#444;text-align:center;padding:25px 0;font-size:10px;letter-spacing
  </div>
  <div class="section-head"><h2>آخرین معاملات</h2><button class="btn small" onclick="showPage('trades')">مشاهده همه</button></div>
  <div class="panel table-wrap"><table><thead><tr><th>تاریخ</th><th>نماد</th><th>جهت</th><th>نتیجه</th><th>P&amp;L</th></tr></thead><tbody id="recentTrades"></tbody></table></div>
- <div class="section-head"><h2>نمودار عملکرد</h2></div>
+ <div class="section-head"><h2>نمودار عملکرد تجمعی</h2></div>
  <div class="panel"><div id="dashChart" class="chart-bars"></div><div id="dashChartLabels" class="chart-labels"></div></div>
 </section>
 
-<!-- TRADES -->
 <section class="page" id="trades">
- <div class="hero"><div class="eyebrow">TRADE DATABASE</div><h1>معاملات</h1><p>تمام معاملات را با جزئیات ثبت و بررسی کن.</p></div>
+ <div class="hero"><div class="eyebrow">TRADE DATABASE</div><h1>معاملات</h1><p>ثبت و بررسی تمام جزئیات معاملات.</p></div>
  <div class="section-head"><h2>لیست معاملات</h2><button class="btn primary" onclick="openTradeModal()">＋ افزودن معامله</button></div>
  <div class="filters">
   <input id="tradeSearch" placeholder="جستجوی نماد یا ستاپ..." oninput="renderTrades()">
-  <select id="tradeFilter" onchange="renderTrades()"><option value="">همه نتایج</option><option value="win">برد</option><option value="loss">باخت</option><option value="be">سر به سر</option></select>
+  <select id="tradeFilter" onchange="renderTrades()">
+   <option value="">همه نتایج</option><option value="win">برد</option><option value="loss">باخت</option><option value="be">سر به سر</option>
+  </select>
  </div>
- <div class="panel table-wrap"><table><thead><tr><th>تاریخ</th><th>نماد</th><th>جهت</th><th>ورود</th><th>خروج</th><th>ریسک</th><th>نتیجه</th><th>P&amp;L</th><th>ستاپ</th><th id="tradeActionsHead">مدیریت</th></tr></thead><tbody id="tradesTable"></tbody></table></div>
+ <div class="panel table-wrap"><table>
+ <thead><tr><th>تاریخ</th><th>نماد</th><th>جهت</th><th>ورود</th><th>خروج</th><th>ریسک</th><th>نتیجه</th><th>P&amp;L</th><th>ستاپ</th><th>مدیریت</th></tr></thead>
+ <tbody id="tradesTable"></tbody></table></div>
 </section>
 
-<!-- ANALYTICS -->
 <section class="page" id="analytics">
  <div class="hero"><div class="eyebrow">DATA &amp; ANALYSIS</div><h1>تحلیل عملکرد</h1><p>تحلیل آماری رفتار و خروجی سیستم معاملاتی.</p></div>
  <div class="grid">
@@ -176,17 +169,16 @@ footer{color:#444;text-align:center;padding:25px 0;font-size:10px;letter-spacing
   <div class="card"><div class="stat-label">بهترین معامله</div><div class="stat-value green-text" id="aBest">$0</div></div>
   <div class="card"><div class="stat-label">بدترین معامله</div><div class="stat-value red-text" id="aWorst">$0</div></div>
  </div>
- <div class="two-col" style="margin-top:15px">
-  <div class="panel"><h3 style="font-size:14px">عملکرد خرید / فروش</h3><div id="directionStats"></div></div>
-  <div class="panel"><h3 style="font-size:14px">عملکرد بر اساس سشن</h3><div id="sessionStats"></div></div>
+ <div class="two-col" style="margin-top:14px">
+  <div class="panel"><h3 style="font-size:13px">عملکرد خرید / فروش</h3><div id="directionStats"></div></div>
+  <div class="panel"><h3 style="font-size:13px">عملکرد سشن‌ها</h3><div id="sessionStats"></div></div>
  </div>
- <div class="section-head"><h2>عملکرد به تفکیک روز</h2></div>
+ <div class="section-head"><h2>عملکرد روزانه</h2></div>
  <div class="panel" id="dailyStats"></div>
  <div class="section-head"><h2>تحلیل روانشناسی</h2></div>
  <div class="panel" id="emotionStats"></div>
 </section>
 
-<!-- JOURNAL -->
 <section class="page" id="journal">
  <div class="hero"><div class="eyebrow">PROCESS &amp; DISCIPLINE</div><h1>ژورنال و قوانین</h1><p>رفتار، تصمیم و اجرای سیستم را مستند کن.</p></div>
  <div class="two-col">
@@ -201,42 +193,41 @@ footer{color:#444;text-align:center;padding:25px 0;font-size:10px;letter-spacing
  </div>
 </section>
 
-<!-- SETTINGS -->
 <section class="page" id="settings">
  <div class="hero"><div class="eyebrow">CONFIGURATION</div><h1>تنظیمات</h1><p>تنظیم حساب، داده‌ها و مدیریت ژورنال.</p></div>
  <div class="two-col">
   <div class="panel">
-   <h2 style="font-size:15px">تنظیم حساب</h2>
-   <div class="field"><label>نام حساب</label><input id="setAccountName" placeholder="مثلاً Prop Account"></div>
-   <div class="field"><label>موجودی اولیه (USD)</label><input id="setInitialBalance" type="number" step="0.01"></div>
-   <div class="field"><label>ریسک پیش‌فرض هر معامله (%)</label><input id="setRisk" type="number" step="0.1"></div>
+   <h2 style="font-size:14px">تنظیم حساب</h2>
+   <div class="field"><label>نام حساب</label><input id="setAccountName" placeholder="REZX Trading"></div>
+   <div class="field"><label>موجودی اولیه (USD)</label><input id="setInitialBalance" type="number" step="any"></div>
+   <div class="field"><label>ریسک پیش‌فرض (%)</label><input id="setRisk" type="number" step="any"></div>
    <button class="btn primary" onclick="saveSettings()">ذخیره تنظیمات</button>
   </div>
   <div class="panel">
-   <h2 style="font-size:15px">مدیریت داده‌ها</h2>
-   <p style="font-size:12px;color:#888;line-height:2">از اطلاعات ژورنال خروجی بگیر یا نسخه پشتیبان قبلی را بازیابی کن.</p>
+   <h2 style="font-size:14px">مدیریت داده‌ها</h2>
+   <p style="font-size:11px;color:#888;line-height:2">از اطلاعات ژورنال خروجی بگیر یا نسخه پشتیبان قبلی را بازیابی کن.</p>
    <div style="display:flex;gap:8px;flex-wrap:wrap">
     <button class="btn" onclick="exportData()">خروجی JSON</button>
-    <button class="btn" onclick="exportCSV()">خروجی معاملات CSV</button>
+    <button class="btn" onclick="exportCSV()">خروجی CSV</button>
     <button class="btn danger" onclick="clearData()">حذف همه اطلاعات</button>
    </div>
-   <hr>
-   <div class="field"><label>بازیابی فایل پشتیبان JSON</label><input type="file" id="importFile" accept=".json,application/json"></div>
+   <hr style="border:0;border-top:1px solid #252525;margin:17px 0">
+   <div class="field"><label>فایل پشتیبان JSON</label><input type="file" id="importFile" accept=".json,application/json"></div>
    <button class="btn" onclick="importData()">بازیابی اطلاعات</button>
   </div>
  </div>
- <div class="panel">
-  <h2 style="font-size:15px">دسترسی مدیریت</h2>
-  <p style="font-size:12px;color:#888;line-height:2">برای افزودن، ویرایش یا حذف اطلاعات، حالت مدیریت را فعال و وارد حساب مدیر شو.</p>
+ <div class="panel" style="margin-top:14px">
+  <h2 style="font-size:14px">دسترسی مدیریت</h2>
+  <p style="font-size:11px;color:#888;line-height:2">برای مدیریت اطلاعات، حالت مدیریت را فعال و وارد حساب مدیر شو.</p>
   <button class="btn admin" onclick="toggleAdmin()">فعال‌سازی پنل مدیریت</button>
  </div>
 </section>
 
-<div class="disclaimer">REZX TRADING JOURNAL — PERSONAL PERFORMANCE TOOL. DATA IS STORED LOCALLY IN YOUR BROWSER. CLIENT-SIDE ADMIN AUTHENTICATION IS NOT SECURE FOR SENSITIVE DATA.</div>
+<div class="disclaimer">REZX TRADING JOURNAL — PERSONAL PERFORMANCE TOOL. DATA IS STORED LOCALLY IN YOUR BROWSER. CLIENT-SIDE LOGIN IS NOT SECURE FOR SENSITIVE DATA.</div>
 <footer>REZX · BUILT FOR DISCIPLINE</footer>
 </div>
 
-<!-- LOGIN MODAL -->
+<!-- LOGIN -->
 <div class="modal-backdrop" id="loginModal">
  <div class="modal" style="max-width:400px">
   <h2>ورود مدیر</h2>
@@ -249,7 +240,7 @@ footer{color:#444;text-align:center;padding:25px 0;font-size:10px;letter-spacing
  </div>
 </div>
 
-<!-- TRADE MODAL -->
+<!-- TRADE -->
 <div class="modal-backdrop" id="tradeModal">
  <div class="modal">
   <h2 id="tradeModalTitle">ثبت معامله</h2>
@@ -258,7 +249,7 @@ footer{color:#444;text-align:center;padding:25px 0;font-size:10px;letter-spacing
    <div class="form-grid">
     <div class="field"><label>تاریخ</label><input type="date" id="tDate" required></div>
     <div class="field"><label>نماد</label><input id="tSymbol" placeholder="XAUUSD" required></div>
-    <div class="field"><label>جهت معامله</label><select id="tDirection"><option value="buy">Buy / خرید</option><option value="sell">Sell / فروش</option></select></div>
+    <div class="field"><label>جهت</label><select id="tDirection"><option value="buy">Buy / خرید</option><option value="sell">Sell / فروش</option></select></div>
     <div class="field"><label>سشن</label><select id="tSession"><option>London</option><option>New York</option><option>Asia</option><option>Overlap</option><option>Other</option></select></div>
     <div class="field"><label>قیمت ورود</label><input type="number" step="any" id="tEntry"></div>
     <div class="field"><label>قیمت خروج</label><input type="number" step="any" id="tExit"></div>
@@ -270,101 +261,143 @@ footer{color:#444;text-align:center;padding:25px 0;font-size:10px;letter-spacing
     <div class="field"><label>ستاپ</label><input id="tSetup" placeholder="Setup"></div>
     <div class="field"><label>احساس قبل معامله</label><select id="tEmotion"><option>آرام</option><option>تمرکز</option><option>ترس</option><option>طمع</option><option>عجله</option><option>انتقام</option><option>FOMO</option><option>خستگی</option><option>نامشخص</option></select></div>
    </div>
-   <div class="field"><label>توضیحات / تحلیل</label><textarea id="tNotes" placeholder="دلیل ورود، اجرای پلن، اشتباهات، نکات..."></textarea></div>
-   <div class="modal-actions"><button type="button" class="btn" onclick="closeTradeModal()">لغو</button><button class="btn primary" type="submit">ذخیره معامله</button></div>
+   <div class="field"><label>توضیحات و تحلیل</label><textarea id="tNotes" placeholder="دلیل ورود، اجرای پلن، اشتباهات و نکات..."></textarea></div>
+   <div class="modal-actions">
+    <button type="button" class="btn" onclick="closeTradeModal()">لغو</button>
+    <button class="btn primary" type="submit">ذخیره معامله</button>
+   </div>
   </form>
  </div>
 </div>
 
-<!-- NOTE MODAL -->
+<!-- NOTE -->
 <div class="modal-backdrop" id="noteModal">
  <div class="modal" style="max-width:450px">
-  <h2>یادداشت ژورنال</h2>
+  <h2 id="noteModalTitle">یادداشت ژورنال</h2>
+  <input type="hidden" id="noteId">
   <div class="field"><label>عنوان</label><input id="noteTitle"></div>
   <div class="field"><label>متن</label><textarea id="noteBody"></textarea></div>
-  <div class="modal-actions"><button class="btn" onclick="closeNoteModal()">لغو</button><button class="btn primary" onclick="saveNote()">ذخیره</button></div>
+  <div class="modal-actions">
+   <button class="btn" onclick="closeNoteModal()">لغو</button>
+   <button class="btn primary" onclick="saveNote()">ذخیره</button>
+  </div>
  </div>
 </div>
 <div class="toast" id="toast"></div>
 
 <script>
+"use strict";
+
 const ADMIN_USER="rezxadmin";
 const ADMIN_PASS="RX@2026#Vault91";
 const STORE_KEY="rezx_trading_journal_v1";
 
 let admin=false;
-let editingNoteId=null;
 
-let data={
+const defaultData={
  settings:{accountName:"REZX Trading",initialBalance:2500,risk:2},
  trades:[],
  rules:[
-  "فقط طبق پلن معاملاتی وارد می‌شوم.",
-  "بعد از اولین ضرر روزانه، بدون بررسی دوباره وارد معامله نمی‌شوم.",
-  "ریسک هر معامله از مقدار تعیین‌شده بیشتر نمی‌شود.",
-  "از معاملات خارج از ساعت و شرایط پلن اجتناب می‌کنم.",
-  "برای جبران ضرر، معامله نمی‌کنم.",
-  "قبل از ورود، ستاپ و دلیل معامله را ثبت می‌کنم.",
-  "بعد از پایان روز، عملکردم را بررسی می‌کنم."
+ "فقط طبق پلن معاملاتی وارد می‌شوم.",
+ "بعد از اولین ضرر روزانه، بدون بررسی دوباره وارد معامله نمی‌شوم.",
+ "ریسک هر معامله از مقدار تعیین‌شده بیشتر نمی‌شود.",
+ "از معاملات خارج از ساعت و شرایط پلن اجتناب می‌کنم.",
+ "برای جبران ضرر، معامله نمی‌کنم.",
+ "قبل از ورود، ستاپ و دلیل معامله را ثبت می‌کنم.",
+ "بعد از پایان روز، عملکردم را بررسی می‌کنم."
  ],
  notes:[]
 };
 
+let data=structuredClone(defaultData);
+
+function uid(){
+ return Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+}
+function esc(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+function money(n){
+ return "$"+Number(n||0).toLocaleString("en-US",{
+ minimumFractionDigits:2,maximumFractionDigits:2
+ });
+}
+function dateNow(){
+ const d=new Date();
+ return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+}
+function toast(msg){
+ const el=document.getElementById("toast");
+ el.textContent=msg;
+ el.classList.add("show");
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>el.classList.remove("show"),2300);
+}
 function loadData(){
  try{
   const saved=localStorage.getItem(STORE_KEY);
   if(saved){
    const parsed=JSON.parse(saved);
-   data={...data,...parsed};
-   data.settings={...data.settings,...(parsed.settings||{})};
-   data.trades=Array.isArray(parsed.trades)?parsed.trades:[];
-   data.rules=Array.isArray(parsed.rules)?parsed.rules:data.rules;
-   data.notes=Array.isArray(parsed.notes)?parsed.notes:[];
+   data={
+    ...defaultData,...parsed,
+    settings:{...defaultData.settings,...(parsed.settings||{})},
+    trades:Array.isArray(parsed.trades)?parsed.trades:[],
+    rules:Array.isArray(parsed.rules)?parsed.rules:[],
+    notes:Array.isArray(parsed.notes)?parsed.notes:[]
+   };
   }
- }catch(e){console.error(e)}
+ }catch(e){console.error(e);toast("خطا در خواندن اطلاعات ذخیره‌شده")}
 }
-function persist(){localStorage.setItem(STORE_KEY,JSON.stringify(data));renderAll()}
-function money(n){return "$"+Number(n||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
-function dateNow(){return new Date().toISOString().slice(0,10)}
-function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
-function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2300)}
+function persist(){
+ try{
+  localStorage.setItem(STORE_KEY,JSON.stringify(data));
+  renderAll();
+ }catch(e){toast("فضای ذخیره‌سازی مرورگر کافی نیست")}
+}
+
 function showPage(id,btn){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  document.getElementById(id).classList.add("active");
  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
  if(btn)btn.classList.add("active");
  else{
-  const buttons=[...document.querySelectorAll(".nav button")];
-  const map=["dashboard","trades","analytics","journal","settings"];
-  buttons[map.indexOf(id)]?.classList.add("active");
+  const ids=["dashboard","trades","analytics","journal","settings"];
+  document.querySelectorAll(".nav button")[ids.indexOf(id)]?.classList.add("active");
  }
  renderAll();
+ window.scrollTo({top:0,behavior:"smooth"});
 }
+
 function toggleAdmin(){
  if(admin){logoutAdmin();return}
+ document.getElementById("loginUser").value="";
+ document.getElementById("loginPass").value="";
  document.getElementById("loginModal").classList.add("show");
  document.getElementById("loginUser").focus();
 }
-function closeLogin(){document.getElementById("loginModal").classList.remove("show")}
+function closeLogin(){
+ document.getElementById("loginModal").classList.remove("show");
+}
 function loginAdmin(){
  const u=document.getElementById("loginUser").value;
  const p=document.getElementById("loginPass").value;
  if(u===ADMIN_USER&&p===ADMIN_PASS){
-  admin=true;closeLogin();renderAll();toast("حالت مدیریت فعال شد");
- }else toast("نام کاربری یا رمز اشتباه است");
+  admin=true;
+  closeLogin();
+  renderAll();
+  toast("حالت مدیریت فعال شد");
+ }else{
+  toast("نام کاربری یا رمز اشتباه است");
+ }
 }
 function logoutAdmin(){
  admin=false;
  renderAll();
  toast("از پنل مدیریت خارج شدی");
 }
-function renderAll(){
- document.getElementById("adminToggle").classList.toggle("active",admin);
- document.getElementById("adminToggle").textContent=admin?"● مدیریت فعال":"⚙ مدیریت";
- document.getElementById("adminBanner").classList.toggle("show",admin);
- document.getElementById("accountBadge").textContent=data.settings.accountName||"TRADING JOURNAL";
- renderDashboard();renderTrades();renderAnalytics();renderRules();renderNotes();renderSettings();
-}
+
 function calc(){
  const trades=data.trades;
  const wins=trades.filter(t=>t.result==="win");
@@ -375,60 +408,102 @@ function calc(){
  const grossLoss=Math.abs(losses.reduce((s,t)=>s+Math.min(0,Number(t.pnl||0)),0));
  const avgWin=wins.length?wins.reduce((s,t)=>s+Number(t.pnl||0),0)/wins.length:0;
  const avgLoss=losses.length?losses.reduce((s,t)=>s+Number(t.pnl||0),0)/losses.length:0;
- const winRate=trades.length?(wins.length/trades.length)*100:0;
- const pf=grossLoss?grossWin/grossLoss:(grossWin?Infinity:0);
- const expectancy=trades.length?totalPnL/trades.length:0;
- return{trades,wins,losses,bes,totalPnL,grossWin,grossLoss,avgWin,avgLoss,winRate,pf,expectancy};
+ return{
+ trades,wins,losses,bes,totalPnL,grossWin,grossLoss,avgWin,avgLoss,
+ winRate:trades.length?wins.length/trades.length*100:0,
+ pf:grossLoss?grossWin/grossLoss:(grossWin?Infinity:0),
+ expectancy:trades.length?totalPnL/trades.length:0
+ };
 }
+
+function renderAll(){
+ document.getElementById("adminToggle").classList.toggle("active",admin);
+ document.getElementById("adminToggle").textContent=admin?"● مدیریت فعال":"⚙ مدیریت";
+ document.getElementById("adminBanner").classList.toggle("show",admin);
+ document.getElementById("accountBadge").textContent=data.settings.accountName||"TRADING JOURNAL";
+ renderDashboard();
+ renderTrades();
+ renderAnalytics();
+ renderRules();
+ renderNotes();
+ renderSettings();
+}
+
 function renderDashboard(){
- const c=calc(),balance=Number(data.settings.initialBalance||0)+c.totalPnL;
+ const c=calc();
+ const balance=Number(data.settings.initialBalance||0)+c.totalPnL;
  document.getElementById("statBalance").textContent=money(balance);
- const pnlEl=document.getElementById("statPnL");pnlEl.textContent=money(c.totalPnL);pnlEl.className="stat-value "+(c.totalPnL>=0?"green-text":"red-text");
+ const pnl=document.getElementById("statPnL");
+ pnl.textContent=money(c.totalPnL);
+ pnl.className="stat-value "+(c.totalPnL>=0?"green-text":"red-text");
  document.getElementById("statWin").textContent=c.winRate.toFixed(1)+"%";
  document.getElementById("statTrades").textContent=c.trades.length;
  document.getElementById("statPF").textContent=c.pf===Infinity?"∞":c.pf.toFixed(2);
  document.getElementById("statAvgWin").textContent=money(c.avgWin);
  document.getElementById("statAvgLoss").textContent=money(c.avgLoss);
- const e=document.getElementById("statExpect");e.textContent=money(c.expectancy);e.className="stat-value "+(c.expectancy>=0?"green-text":"red-text");
- const sorted=[...data.trades].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,5);
- document.getElementById("recentTrades").innerHTML=sorted.length?sorted.map(t=>tradeRowRecent(t)).join(""):`<tr><td colspan="5"><div class="empty">هنوز معامله‌ای ثبت نشده است.</div></td></tr>`;
+ const ex=document.getElementById("statExpect");
+ ex.textContent=money(c.expectancy);
+ ex.className="stat-value "+(c.expectancy>=0?"green-text":"red-text");
+
+ const recent=[...data.trades].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,5);
+ document.getElementById("recentTrades").innerHTML=recent.length?recent.map(t=>`
+ <tr><td>${esc(t.date)}</td><td>${esc(t.symbol)}</td>
+ <td class="${t.direction==="buy"?"dir-buy":"dir-sell"}">${t.direction==="buy"?"BUY":"SELL"}</td>
+ <td class="${resultClass(t.result)}">${resultName(t.result)}</td>
+ <td class="${Number(t.pnl)>=0?"green-text":"red-text"}">${money(t.pnl)}</td></tr>
+ `).join(""):`<tr><td colspan="5"><div class="empty">هنوز معامله‌ای ثبت نشده است.</div></td></tr>`;
  renderChart();
 }
-function tradeRowRecent(t){
- return `<tr><td>${t.date||"-"}</td><td>${esc(t.symbol||"-")}</td><td class="${t.direction==="buy"?"dir-buy":"dir-sell"}">${t.direction==="buy"?"BUY":"SELL"}</td><td class="${resultClass(t.result)}">${resultName(t.result)}</td><td class="${Number(t.pnl)>=0?"green-text":"red-text"}">${money(t.pnl)}</td></tr>`;
-}
-function resultName(r){return r==="win"?"برد":r==="loss"?"باخت":"سر به سر"}
-function resultClass(r){return r==="win"?"result-win":r==="loss"?"result-loss":"result-be"}
+
 function renderChart(){
  const sorted=[...data.trades].sort((a,b)=>(a.date||"").localeCompare(b.date||""));
- let running=0;const vals=sorted.map(t=>running+=Number(t.pnl||0));
+ let running=0;
+ const vals=sorted.map(t=>running+=Number(t.pnl||0)).slice(-30);
  const box=document.getElementById("dashChart");
- if(!vals.length){box.innerHTML="<div class='empty' style='width:100%'>برای نمایش نمودار معامله ثبت کن.</div>";document.getElementById("dashChartLabels").innerHTML="";return}
+ if(!vals.length){
+  box.innerHTML="<div class='empty' style='width:100%'>برای نمایش نمودار معامله ثبت کن.</div>";
+  document.getElementById("dashChartLabels").innerHTML="";
+  return;
+ }
  const min=Math.min(0,...vals),max=Math.max(0,...vals),range=max-min||1;
- box.innerHTML=vals.slice(-30).map(v=>{
+ box.innerHTML=vals.map(v=>{
   const h=Math.max(5,((v-min)/range)*100);
-  return `<div class="chart-bar ${v>=0?"pos":"neg"}" style="height:${h}%" title="${money(v)}"></div>`
+  return `<div class="chart-bar ${v>=0?"pos":"neg"}" style="height:${h}%" title="${money(v)}"></div>`;
  }).join("");
  document.getElementById("dashChartLabels").innerHTML=`<span>${money(min)}</span><span>${money(max)}</span>`;
 }
+
+function resultName(r){
+ return r==="win"?"برد":r==="loss"?"باخت":"سر به سر";
+}
+function resultClass(r){
+ return r==="win"?"result-win":r==="loss"?"result-loss":"result-be";
+}
+
 function renderTrades(){
  const q=(document.getElementById("tradeSearch")?.value||"").toLowerCase();
  const f=document.getElementById("tradeFilter")?.value||"";
  let list=[...data.trades].sort((a,b)=>(b.date||"").localeCompare(a.date||""));
- list=list.filter(t=>(`${t.symbol} ${t.setup} ${t.notes}`.toLowerCase().includes(q))&&(!f||t.result===f));
- const actionsHead=document.getElementById("tradeActionsHead");
- if(actionsHead)actionsHead.style.display=admin?"":"none";
+ list=list.filter(t=>
+  (`${t.symbol||""} ${t.setup||""} ${t.notes||""}`).toLowerCase().includes(q)&&
+  (!f||t.result===f)
+ );
  document.getElementById("tradesTable").innerHTML=list.length?list.map(t=>`
  <tr>
- <td>${t.date||"-"}</td><td>${esc(t.symbol)}</td>
+ <td>${esc(t.date)}</td><td>${esc(t.symbol)}</td>
  <td class="${t.direction==="buy"?"dir-buy":"dir-sell"}">${t.direction==="buy"?"BUY":"SELL"}</td>
  <td>${t.entry??"-"}</td><td>${t.exit??"-"}</td><td>${t.risk??"-"}%</td>
  <td class="${resultClass(t.result)}">${resultName(t.result)}</td>
  <td class="${Number(t.pnl)>=0?"green-text":"red-text"}">${money(t.pnl)}</td>
  <td>${esc(t.setup||"-")}</td>
- <td style="${admin?"":"display:none"}"><div class="actions"><button class="btn small" onclick="editTrade('${t.id}')">ویرایش</button><button class="btn small danger" onclick="deleteTrade('${t.id}')">حذف</button></div></td>
- </tr>`).join(""):`<tr><td colspan="10"><div class="empty">معامله‌ای یافت نشد.</div></td></tr>`;
+ <td>${admin?`<div class="actions">
+ <button class="btn small" onclick="editTrade('${t.id}')">ویرایش</button>
+ <button class="btn small danger" onclick="deleteTrade('${t.id}')">حذف</button>
+ </div>`:"—"}</td>
+ </tr>
+ `).join(""):`<tr><td colspan="10"><div class="empty">معامله‌ای یافت نشد.</div></td></tr>`;
 }
+
 function openTradeModal(id){
  if(!admin){toast("برای افزودن معامله وارد حالت مدیریت شو");return}
  const t=id?data.trades.find(x=>x.id===id):null;
@@ -452,27 +527,44 @@ function openTradeModal(id){
 }
 function editTrade(id){openTradeModal(id)}
 function closeTradeModal(){document.getElementById("tradeModal").classList.remove("show")}
+function numOrNull(id){
+ const v=document.getElementById(id).value;
+ return v===""?null:Number(v);
+}
 function saveTrade(e){
- e.preventDefault();if(!admin)return;
+ e.preventDefault();
+ if(!admin)return;
  const id=document.getElementById("tradeId").value;
  const t={
- id:id||uid(),date:document.getElementById("tDate").value,
+ id:id||uid(),
+ date:document.getElementById("tDate").value,
  symbol:document.getElementById("tSymbol").value.trim().toUpperCase(),
- direction:document.getElementById("tDirection").value,session:document.getElementById("tSession").value,
- entry:numOrNull("tEntry"),exit:numOrNull("tExit"),sl:numOrNull("tSL"),tp:numOrNull("tTP"),
- risk:numOrNull("tRisk"),pnl:Number(document.getElementById("tPnL").value||0),
- result:document.getElementById("tResult").value,setup:document.getElementById("tSetup").value.trim(),
- emotion:document.getElementById("tEmotion").value,notes:document.getElementById("tNotes").value.trim()
+ direction:document.getElementById("tDirection").value,
+ session:document.getElementById("tSession").value,
+ entry:numOrNull("tEntry"),exit:numOrNull("tExit"),
+ sl:numOrNull("tSL"),tp:numOrNull("tTP"),
+ risk:numOrNull("tRisk"),
+ pnl:Number(document.getElementById("tPnL").value||0),
+ result:document.getElementById("tResult").value,
+ setup:document.getElementById("tSetup").value.trim(),
+ emotion:document.getElementById("tEmotion").value,
+ notes:document.getElementById("tNotes").value.trim()
  };
  const idx=data.trades.findIndex(x=>x.id===id);
- if(idx>=0)data.trades[idx]=t;else data.trades.push(t);
- closeTradeModal();persist();toast(idx>=0?"معامله ویرایش شد":"معامله ثبت شد");
+ if(idx>=0)data.trades[idx]=t;
+ else data.trades.push(t);
+ closeTradeModal();
+ persist();
+ toast(idx>=0?"معامله ویرایش شد":"معامله ثبت شد");
 }
-function numOrNull(id){const v=document.getElementById(id).value;return v===""?null:Number(v)}
 function deleteTrade(id){
  if(!admin)return;
- if(confirm("این معامله حذف شود؟")){data.trades=data.trades.filter(t=>t.id!==id);persist();toast("معامله حذف شد")}
+ if(confirm("این معامله حذف شود؟")){
+  data.trades=data.trades.filter(t=>t.id!==id);
+  persist();toast("معامله حذف شد");
+ }
 }
+
 function renderAnalytics(){
  const c=calc();
  document.getElementById("aWins").textContent=c.wins.length;
@@ -480,51 +572,122 @@ function renderAnalytics(){
  const pnls=data.trades.map(t=>Number(t.pnl||0));
  document.getElementById("aBest").textContent=money(pnls.length?Math.max(...pnls):0);
  document.getElementById("aWorst").textContent=money(pnls.length?Math.min(...pnls):0);
- const dir=["buy","sell"];
- document.getElementById("directionStats").innerHTML=dir.map(d=>{
-  const arr=data.trades.filter(t=>t.direction===d),sum=arr.reduce((s,t)=>s+Number(t.pnl||0),0);
-  return `<div class="rule"><span>${d==="buy"?"خرید (Buy)":"فروش (Sell)"}</span><span>${arr.length} معامله · <b class="${sum>=0?"green-text":"red-text"}">${money(sum)}</b></span></div>`
+
+ document.getElementById("directionStats").innerHTML=["buy","sell"].map(d=>{
+  const arr=data.trades.filter(t=>t.direction===d);
+  const sum=arr.reduce((s,t)=>s+Number(t.pnl||0),0);
+  return `<div class="rule"><span>${d==="buy"?"خرید (Buy)":"فروش (Sell)"}</span>
+  <span>${arr.length} معامله · <b class="${sum>=0?"green-text":"red-text"}">${money(sum)}</b></span></div>`;
  }).join("");
+
  const sessions=[...new Set(data.trades.map(t=>t.session||"Other"))];
  document.getElementById("sessionStats").innerHTML=sessions.length?sessions.map(s=>{
-  const arr=data.trades.filter(t=>(t.session||"Other")===s),sum=arr.reduce((a,t)=>a+Number(t.pnl||0),0);
-  return `<div class="rule"><span>${esc(s)}</span><span>${arr.length} · <b class="${sum>=0?"green-text":"red-text"}">${money(sum)}</b></span></div>`
+  const arr=data.trades.filter(t=>(t.session||"Other")===s);
+  const sum=arr.reduce((a,t)=>a+Number(t.pnl||0),0);
+  return `<div class="rule"><span>${esc(s)}</span><span>${arr.length} · <b class="${sum>=0?"green-text":"red-text"}">${money(sum)}</b></span></div>`;
  }).join(""):`<div class="empty">اطلاعاتی نیست.</div>`;
- const days={};data.trades.forEach(t=>{days[t.date]=days[t.date]||{n:0,p:0};days[t.date].n++;days[t.date].p+=Number(t.pnl||0)});
+
+ const days={};
+ data.trades.forEach(t=>{
+  const d=t.date||"بدون تاریخ";
+  days[d]=days[d]||{n:0,p:0};
+  days[d].n++;
+  days[d].p+=Number(t.pnl||0);
+ });
  const daily=Object.entries(days).sort((a,b)=>b[0].localeCompare(a[0]));
- document.getElementById("dailyStats").innerHTML=daily.length?daily.map(([d,v])=>`<div class="rule"><span>${d}</span><span>${v.n} معامله · <b class="${v.p>=0?"green-text":"red-text"}">${money(v.p)}</b></span></div>`).join(""):`<div class="empty">هنوز داده‌ای ثبت نشده است.</div>`;
- const emotions={};data.trades.forEach(t=>{const e=t.emotion||"نامشخص";emotions[e]=emotions[e]||{n:0,p:0};emotions[e].n++;emotions[e].p+=Number(t.pnl||0)});
- document.getElementById("emotionStats").innerHTML=Object.entries(emotions).length?Object.entries(emotions).map(([e,v])=>`<div class="rule"><span>${esc(e)}</span><span>${v.n} معامله · <b class="${v.p>=0?"green-text":"red-text"}">${money(v.p)}</b></span></div>`).join(""):`<div class="empty">احساسات معاملات هنوز ثبت نشده است.</div>`;
+ document.getElementById("dailyStats").innerHTML=daily.length?daily.map(([d,v])=>
+  `<div class="rule"><span>${esc(d)}</span><span>${v.n} معامله · <b class="${v.p>=0?"green-text":"red-text"}">${money(v.p)}</b></span></div>`
+ ).join(""):`<div class="empty">هنوز داده‌ای ثبت نشده است.</div>`;
+
+ const emotions={};
+ data.trades.forEach(t=>{
+  const e=t.emotion||"نامشخص";
+  emotions[e]=emotions[e]||{n:0,p:0};
+  emotions[e].n++;
+  emotions[e].p+=Number(t.pnl||0);
+ });
+ document.getElementById("emotionStats").innerHTML=Object.entries(emotions).length?
+ Object.entries(emotions).map(([e,v])=>
+  `<div class="rule"><span>${esc(e)}</span><span>${v.n} معامله · <b class="${v.p>=0?"green-text":"red-text"}">${money(v.p)}</b></span></div>`
+ ).join(""):`<div class="empty">احساسات معاملات هنوز ثبت نشده است.</div>`;
 }
+
 function renderRules(){
- document.getElementById("rulesList").innerHTML=data.rules.length?data.rules.map((r,i)=>`
- <div class="rule"><span class="rule-text">${i+1}. ${esc(r)}</span>${admin?`<button class="btn small danger" onclick="deleteRule(${i})">حذف</button>`:`<span class="rule-check">✓</span>`}</div>`).join(""):`<div class="empty">قانونی ثبت نشده.</div>`;
+ document.getElementById("rulesList").innerHTML=data.rules.length?
+ data.rules.map((r,i)=>`
+ <div class="rule">
+  <span class="rule-text">${i+1}. ${esc(r)}</span>
+  ${admin?`<div class="actions">
+   <button class="btn small" onclick="editRule(${i})">ویرایش</button>
+   <button class="btn small danger" onclick="deleteRule(${i})">حذف</button>
+  </div>`:`<span class="rule-check">✓</span>`}
+ </div>`).join(""):`<div class="empty">قانونی ثبت نشده.</div>`;
 }
 function addRule(){
  if(!admin){toast("برای مدیریت قوانین وارد پنل شو");return}
  const r=prompt("قانون جدید را وارد کن:");
  if(r?.trim()){data.rules.push(r.trim());persist();toast("قانون اضافه شد")}
 }
+function editRule(i){
+ if(!admin)return;
+ const updated=prompt("ویرایش قانون:",data.rules[i]);
+ if(updated!==null&&updated.trim()){
+  data.rules[i]=updated.trim();
+  persist();toast("قانون ویرایش شد");
+ }
+}
 function deleteRule(i){
- if(!admin)return;if(confirm("این قانون حذف شود؟")){data.rules.splice(i,1);persist()}
+ if(!admin)return;
+ if(confirm("این قانون حذف شود؟")){
+  data.rules.splice(i,1);persist();toast("قانون حذف شد");
+ }
 }
+
 function renderNotes(){
- document.getElementById("notesList").innerHTML=data.notes.length?[...data.notes].sort((a,b)=>b.created-a.created).map(n=>`
- <div class="note-item"><div class="note-meta">${new Date(n.created).toLocaleDateString("fa-IR")}</div><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p>${admin?`<div style="margin-top:10px"><button class="btn small danger" onclick="deleteNote('${n.id}')">حذف یادداشت</button></div>`:""}</div>`).join(""):`<div class="empty">یادداشتی ثبت نشده.</div>`;
+ document.getElementById("notesList").innerHTML=data.notes.length?
+ [...data.notes].sort((a,b)=>b.created-a.created).map(n=>`
+ <div class="note-item">
+  <div class="note-meta">${new Date(n.created).toLocaleDateString("fa-IR")}</div>
+  <h3>${esc(n.title)}</h3><p>${esc(n.body)}</p>
+  ${admin?`<div class="actions" style="margin-top:10px">
+   <button class="btn small" onclick="editNote('${n.id}')">ویرایش</button>
+   <button class="btn small danger" onclick="deleteNote('${n.id}')">حذف</button>
+  </div>`:""}
+ </div>`).join(""):`<div class="empty">یادداشتی ثبت نشده است.</div>`;
 }
-function openNoteModal(){
+function openNoteModal(id){
  if(!admin){toast("برای ثبت یادداشت وارد مدیریت شو");return}
- document.getElementById("noteTitle").value="";document.getElementById("noteBody").value="";
+ const n=id?data.notes.find(x=>x.id===id):null;
+ document.getElementById("noteModalTitle").textContent=n?"ویرایش یادداشت":"یادداشت ژورنال";
+ document.getElementById("noteId").value=n?.id||"";
+ document.getElementById("noteTitle").value=n?.title||"";
+ document.getElementById("noteBody").value=n?.body||"";
  document.getElementById("noteModal").classList.add("show");
 }
+function editNote(id){openNoteModal(id)}
 function closeNoteModal(){document.getElementById("noteModal").classList.remove("show")}
 function saveNote(){
  if(!admin)return;
- const title=document.getElementById("noteTitle").value.trim(),body=document.getElementById("noteBody").value.trim();
+ const id=document.getElementById("noteId").value;
+ const title=document.getElementById("noteTitle").value.trim();
+ const body=document.getElementById("noteBody").value.trim();
  if(!title||!body){toast("عنوان و متن یادداشت را وارد کن");return}
- data.notes.push({id:uid(),title,body,created:Date.now()});closeNoteModal();persist();toast("یادداشت ثبت شد");
+ if(id){
+  const n=data.notes.find(x=>x.id===id);
+  if(n){n.title=title;n.body=body}
+ }else{
+  data.notes.push({id:uid(),title,body,created:Date.now()});
+ }
+ closeNoteModal();persist();toast(id?"یادداشت ویرایش شد":"یادداشت ثبت شد");
 }
-function deleteNote(id){if(admin&&confirm("یادداشت حذف شود؟")){data.notes=data.notes.filter(n=>n.id!==id);persist()}}
+function deleteNote(id){
+ if(!admin)return;
+ if(confirm("یادداشت حذف شود؟")){
+  data.notes=data.notes.filter(n=>n.id!==id);
+  persist();toast("یادداشت حذف شد");
+ }
+}
+
 function renderSettings(){
  document.getElementById("setAccountName").value=data.settings.accountName||"";
  document.getElementById("setInitialBalance").value=data.settings.initialBalance??0;
@@ -537,6 +700,14 @@ function saveSettings(){
  data.settings.risk=Number(document.getElementById("setRisk").value||0);
  persist();toast("تنظیمات ذخیره شد");
 }
+
+function downloadBlob(blob,name){
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download=name;
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
 function exportData(){
  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
  downloadBlob(blob,"rezx-journal-backup.json");
@@ -546,20 +717,22 @@ function exportCSV(){
  const csv=[cols.join(","),...data.trades.map(t=>cols.map(k=>JSON.stringify(t[k]??"")).join(","))].join("\n");
  downloadBlob(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),"rezx-trades.csv");
 }
-function downloadBlob(blob,name){
- const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href);
-}
 function importData(){
  if(!admin){toast("برای بازیابی وارد مدیریت شو");return}
- const file=document.getElementById("importFile").files[0];if(!file){toast("فایل انتخاب نشده");return}
+ const file=document.getElementById("importFile").files[0];
+ if(!file){toast("فایل انتخاب نشده");return}
  const reader=new FileReader();
  reader.onload=()=>{
   try{
    const obj=JSON.parse(reader.result);
-   if(!obj||!Array.isArray(obj.trades))throw new Error();
-   if(confirm("اطلاعات فعلی جایگزین اطلاعات فایل شود؟")){
-    data={...data,...obj};data.settings={...data.settings,...obj.settings};
-    persist();toast("اطلاعات بازیابی شد")
+   if(!obj||!Array.isArray(obj.trades)||!Array.isArray(obj.rules)||!Array.isArray(obj.notes))throw new Error("invalid");
+   if(confirm("اطلاعات فعلی با اطلاعات فایل جایگزین شود؟")){
+    data={
+     ...defaultData,...obj,
+     settings:{...defaultData.settings,...(obj.settings||{})},
+     trades:obj.trades,rules:obj.rules,notes:obj.notes
+    };
+    persist();toast("اطلاعات بازیابی شد");
    }
   }catch(e){toast("فایل پشتیبان معتبر نیست")}
  };
@@ -568,17 +741,25 @@ function importData(){
 function clearData(){
  if(!admin){toast("برای حذف اطلاعات وارد مدیریت شو");return}
  if(confirm("تمام معاملات، یادداشت‌ها و قوانین حذف شوند؟ این عمل برگشت‌پذیر نیست.")){
-  data.trades=[];data.notes=[];data.rules=[];persist();toast("اطلاعات حذف شدند")
+  data.trades=[];
+  data.notes=[];
+  data.rules=[];
+  persist();
+  toast("اطلاعات حذف شدند");
  }
 }
-function esc(s){
- return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
+
 document.addEventListener("keydown",e=>{
- if(e.key==="Escape"){closeLogin();closeTradeModal();closeNoteModal()}
- if(e.key==="Enter"&&document.getElementById("loginModal").classList.contains("show"))loginAdmin();
+ if(e.key==="Escape"){
+  closeLogin();closeTradeModal();closeNoteModal();
+ }
+ if(e.key==="Enter"&&document.getElementById("loginModal").classList.contains("show")){
+  loginAdmin();
+ }
 });
-loadData();renderAll();
+
+loadData();
+renderAll();
 </script>
 </body>
 </html>

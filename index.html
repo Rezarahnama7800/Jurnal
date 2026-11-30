@@ -110,6 +110,121 @@ tr.clickable:hover{background:#1b1b1b}
 .toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#eee;color:#080808;padding:12px 18px;border-radius:9px;z-index:3000;font-size:12px;display:none;box-shadow:0 5px 30px #000}
 .image-modal img{max-width:95vw;max-height:85vh;object-fit:contain}
 .footer{text-align:center;color:#555;font-size:9px;letter-spacing:3px;margin-top:35px;direction:ltr}
+
+/* REZX INTERACTION EFFECTS */
+button,
+.btn,
+a,
+select,
+input[type="checkbox"],
+input[type="radio"],
+.clickable,
+tr.clickable,
+.thumb,
+.upload-box,
+.nav button,
+.list-item.clickable,
+.strategy-card.clickable,
+.stat.clickable,
+.auth-switch {
+ cursor:pointer;
+}
+
+button,
+.btn {
+ transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+
+button:hover,
+.btn:hover {
+ transform:translateY(-2px);
+}
+
+.nav button {
+ transition:transform .2s ease,color .2s ease,background .2s ease,border-color .2s ease;
+}
+
+.nav button:hover {
+ transform:translateY(-2px);
+ color:#eee;
+}
+
+.clickable {
+ transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+
+.clickable:hover {
+ transform:translateY(-2px);
+ border-color:#555;
+}
+
+tr.clickable {
+ transition:background .2s ease;
+}
+
+tr.clickable:hover {
+ background:#202020;
+}
+
+.list-item.clickable:hover {
+ background:#191919;
+ border-color:#666;
+}
+
+.strategy-card.clickable:hover {
+ background:linear-gradient(140deg,#202020,#111);
+ border-color:#777;
+ box-shadow:0 7px 22px #0006;
+}
+
+.thumb {
+ transition:transform .2s ease,border-color .2s ease;
+}
+
+.thumb:hover {
+ transform:scale(1.04);
+ border-color:#aaa;
+}
+
+.upload-box:hover {
+ border-color:#999;
+}
+
+.field input,
+.field select,
+.field textarea,
+.filters input,
+.filters select {
+ transition:border-color .2s ease,background .2s ease;
+}
+
+.field input:hover,
+.field select:hover,
+.field textarea:hover,
+.filters input:hover,
+.filters select:hover {
+ border-color:#666;
+}
+
+@media(hover:none) {
+ button:hover,
+ .btn:hover,
+ .clickable:hover,
+ .nav button:hover,
+ .thumb:hover {
+  transform:none;
+ }
+}
+
+@media(prefers-reduced-motion:reduce) {
+ *,
+ *::before,
+ *::after {
+  transition-duration:.01ms!important;
+  animation-duration:.01ms!important;
+ }
+}
+
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}.form-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){
  .app{padding:15px 12px 50px}.topbar{align-items:flex-start}.brand small{font-size:8px}
@@ -147,7 +262,6 @@ tr.clickable:hover{background:#1b1b1b}
  <button data-page="settings">تنظیمات و پشتیبان</button>
 </nav>
 
-<!-- DASHBOARD -->
 <section class="page active" id="page-dashboard">
  <div class="section-title"><div><h2>نمای کلی عملکرد</h2><p>کنترل سرمایه، کیفیت اجرا و نتیجه معاملات</p></div><span class="badge">REZX / OVERVIEW</span></div>
  <div class="grid">
@@ -180,7 +294,6 @@ tr.clickable:hover{background:#1b1b1b}
  <div id="dashboardStrategies"></div>
 </section>
 
-<!-- TRADES -->
 <section class="page" id="page-trades">
  <div class="section-title"><div><h2>دفتر ثبت معاملات</h2><p>اطلاعات ورود، خروج، ریسک، احساسات و تصاویر چارت</p></div><button class="primary" onclick="openTradeForm()">+ ثبت معامله</button></div>
  <div class="filters">
@@ -195,7 +308,6 @@ tr.clickable:hover{background:#1b1b1b}
  <p class="click-hint">برای مشاهده جزئیات هر معامله روی ردیف آن کلیک کن.</p>
 </section>
 
-<!-- ANALYTICS -->
 <section class="page" id="page-analytics">
  <div class="section-title"><div><h2>تحلیل عملکرد</h2><p>برای مشاهده معاملات مرتبط روی هر شاخص یا گزینه کلیک کن.</p></div><span class="badge">PERFORMANCE ANALYSIS</span></div>
  <div class="grid">
@@ -218,7 +330,6 @@ tr.clickable:hover{background:#1b1b1b}
  </div>
 </section>
 
-<!-- STRATEGIES -->
 <section class="page" id="page-strategies">
  <div class="section-title"><div><h2>مرکز تحلیل استراتژی‌ها</h2><p>عملکرد هر استراتژی به‌صورت مستقل و بر اساس معاملات واقعی ثبت‌شده</p></div><span class="badge">STRATEGY INTELLIGENCE</span></div>
  <div class="grid">
@@ -232,13 +343,11 @@ tr.clickable:hover{background:#1b1b1b}
  <div class="card" id="strategyDetail"><div class="empty">یک استراتژی را انتخاب کن تا گزارش کامل آن نمایش داده شود.</div></div>
 </section>
 
-<!-- RULES -->
 <section class="page" id="page-rules">
  <div class="section-title"><div><h2>قوانین معاملاتی</h2><p>چارچوب اجرایی و انضباط معاملاتی</p></div><button class="primary" onclick="addRule()">+ افزودن قانون</button></div>
  <div id="rulesList" class="list"></div>
 </section>
 
-<!-- NOTES -->
 <section class="page" id="page-notes">
  <div class="section-title"><div><h2>یادداشت‌های معاملاتی</h2><p>ثبت تحلیل‌ها، مشاهدات و نکات روزانه</p></div></div>
  <div class="card">
@@ -248,7 +357,6 @@ tr.clickable:hover{background:#1b1b1b}
  </div>
 </section>
 
-<!-- SETTINGS -->
 <section class="page" id="page-settings">
  <div class="section-title"><div><h2>تنظیمات حساب</h2><p>سرمایه اولیه، واحد پول و مدیریت اطلاعات</p></div></div>
  <div class="card">
@@ -275,7 +383,6 @@ tr.clickable:hover{background:#1b1b1b}
 <div class="footer">REZX / BUILT FOR DISCIPLINE</div>
 </div>
 
-<!-- AUTH MODAL -->
 <div class="auth-backdrop" id="authBackdrop">
  <div class="auth-box">
   <div class="auth-logo">REZX</div><div class="auth-sub">TRADING JOURNAL / ACCESS</div>
@@ -292,7 +399,6 @@ tr.clickable:hover{background:#1b1b1b}
  </div>
 </div>
 
-<!-- TRADE MODAL -->
 <div class="modal-backdrop hidden" id="tradeBackdrop">
  <div class="modal">
   <button class="modal-close" onclick="closeTradeForm()">✕</button>
@@ -326,7 +432,6 @@ tr.clickable:hover{background:#1b1b1b}
  </div>
 </div>
 
-<!-- DETAIL MODAL -->
 <div class="modal-backdrop hidden" id="detailBackdrop" onclick="if(event.target===this)closeDetail()">
  <div class="modal"><button class="modal-close" onclick="closeDetail()">✕</button><div id="detailContent"></div></div>
 </div>

@@ -112,129 +112,91 @@ tr.clickable:hover{background:#1b1b1b}
 .footer{text-align:center;color:#555;font-size:9px;letter-spacing:3px;margin-top:35px;direction:ltr}
 
 /* REZX INTERACTION EFFECTS */
-button,
-.btn,
-a,
-select,
-input[type="checkbox"],
-input[type="radio"],
-.clickable,
-tr.clickable,
-.thumb,
-.upload-box,
-.nav button,
-.list-item.clickable,
-.strategy-card.clickable,
-.stat.clickable,
-.auth-switch {
- cursor:pointer;
+button,.btn,a,select,input[type="checkbox"],input[type="radio"],.clickable,tr.clickable,.thumb,.upload-box,.nav button,.list-item.clickable,.strategy-card.clickable,.stat.clickable,.auth-switch{cursor:pointer}
+button,.btn{transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease}
+button:hover,.btn:hover{transform:translateY(-2px)}
+.nav button{transition:transform .2s ease,color .2s ease,background .2s ease,border-color .2s ease}
+.nav button:hover{transform:translateY(-2px);color:#eee}
+.clickable{transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease}
+.clickable:hover{transform:translateY(-2px);border-color:#555}
+tr.clickable{transition:background .2s ease}
+tr.clickable:hover{background:#202020}
+.list-item.clickable:hover{background:#191919;border-color:#666}
+.strategy-card.clickable:hover{background:linear-gradient(140deg,#202020,#111);border-color:#777;box-shadow:0 7px 22px #0006}
+.thumb{transition:transform .2s ease,border-color .2s ease}
+.thumb:hover{transform:scale(1.04);border-color:#aaa}
+.upload-box:hover{border-color:#999}
+.field input,.field select,.field textarea,.filters input,.filters select{transition:border-color .2s ease,background .2s ease}
+.field input:hover,.field select:hover,.field textarea:hover,.filters input:hover,.filters select:hover{border-color:#666}
+
+/* RULE MODAL */
+.rule-modal{
+ width:min(520px,100%);
+ background:linear-gradient(145deg,#191919,#090909);
+ border:1px solid #555;
+ box-shadow:0 25px 100px #000;
+}
+.rule-modal h2{color:#eee}
+.rule-modal .field input,.rule-modal .field textarea{
+ background:#080808;border:1px solid #383838;color:#eee
+}
+.rule-modal .field input:focus,.rule-modal .field textarea:focus{
+ border-color:#aaa;box-shadow:0 0 0 2px #ffffff0a
 }
 
-button,
-.btn {
- transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease;
+/* NOTE ITEMS */
+.note-item{
+ border:1px solid #292929;
+ border-radius:11px;
+ padding:15px;
+ background:linear-gradient(145deg,#141414,#0c0c0c);
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
 }
-
-button:hover,
-.btn:hover {
- transform:translateY(-2px);
+.note-item:hover{border-color:#555}
+.note-item-content{min-width:0;flex:1}
+.note-item-content strong{font-size:12px}
+.note-preview{
+ color:#888;font-size:11px;margin-top:7px;
+ line-height:1.9;overflow-wrap:anywhere;
 }
-
-.nav button {
- transition:transform .2s ease,color .2s ease,background .2s ease,border-color .2s ease;
+.note-actions{display:flex;gap:7px;flex-shrink:0}
+.note-detail-text{
+ white-space:pre-wrap;overflow-wrap:anywhere;
+ color:#ccc;font-size:13px;line-height:2.2;
+ background:#090909;border:1px solid #292929;
+ border-radius:10px;padding:16px;margin-top:15px;
 }
+.note-date{color:#888;font-size:10px;margin-top:8px}
 
-.nav button:hover {
- transform:translateY(-2px);
- color:#eee;
+@media(hover:none){
+ button:hover,.btn:hover,.clickable:hover,.nav button:hover,.thumb:hover{transform:none}
 }
-
-.clickable {
- transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease;
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
-
-.clickable:hover {
- transform:translateY(-2px);
- border-color:#555;
+@media(max-width:900px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .two-col{grid-template-columns:1fr}
+ .form-grid{grid-template-columns:repeat(2,1fr)}
 }
-
-tr.clickable {
- transition:background .2s ease;
-}
-
-tr.clickable:hover {
- background:#202020;
-}
-
-.list-item.clickable:hover {
- background:#191919;
- border-color:#666;
-}
-
-.strategy-card.clickable:hover {
- background:linear-gradient(140deg,#202020,#111);
- border-color:#777;
- box-shadow:0 7px 22px #0006;
-}
-
-.thumb {
- transition:transform .2s ease,border-color .2s ease;
-}
-
-.thumb:hover {
- transform:scale(1.04);
- border-color:#aaa;
-}
-
-.upload-box:hover {
- border-color:#999;
-}
-
-.field input,
-.field select,
-.field textarea,
-.filters input,
-.filters select {
- transition:border-color .2s ease,background .2s ease;
-}
-
-.field input:hover,
-.field select:hover,
-.field textarea:hover,
-.filters input:hover,
-.filters select:hover {
- border-color:#666;
-}
-
-@media(hover:none) {
- button:hover,
- .btn:hover,
- .clickable:hover,
- .nav button:hover,
- .thumb:hover {
-  transform:none;
- }
-}
-
-@media(prefers-reduced-motion:reduce) {
- *,
- *::before,
- *::after {
-  transition-duration:.01ms!important;
-  animation-duration:.01ms!important;
- }
-}
-
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}.form-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){
- .app{padding:15px 12px 50px}.topbar{align-items:flex-start}.brand small{font-size:8px}
+ .app{padding:15px 12px 50px}
+ .topbar{align-items:flex-start}
+ .brand small{font-size:8px}
  .nav{display:grid;grid-template-columns:repeat(3,1fr)}
  .nav button{padding:10px 5px;font-size:10px}
  .grid{gap:8px}.stat{padding:12px}.stat-value{font-size:21px}
- .form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}
+ .form-grid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
  .strategy-grid{grid-template-columns:repeat(2,1fr)}
  .metric-row{grid-template-columns:repeat(2,1fr)}
  .section-title h2{font-size:16px}
+ .note-item{align-items:flex-start;flex-direction:column}
+ .note-actions{width:100%}
+ .note-actions button{flex:1}
 }
 </style>
 </head>
@@ -351,10 +313,15 @@ tr.clickable:hover {
 <section class="page" id="page-notes">
  <div class="section-title"><div><h2>یادداشت‌های معاملاتی</h2><p>ثبت تحلیل‌ها، مشاهدات و نکات روزانه</p></div></div>
  <div class="card">
-  <div class="field"><label>یادداشت روزانه</label><textarea id="dailyNote" placeholder="امروز چه چیزی یاد گرفتم؟ چه اشتباهی داشتم؟"></textarea></div>
+  <div class="field"><label>یادداشت جدید</label><textarea id="dailyNote" placeholder="امروز چه چیزی یاد گرفتم؟ چه اشتباهی داشتم؟"></textarea></div>
   <div class="form-actions"><button class="primary" onclick="saveNote()">ذخیره یادداشت</button></div>
   <div id="noteStatus" class="small muted" style="margin-top:10px"></div>
  </div>
+ <div class="section-title">
+  <div><h2>سوابق یادداشت‌ها</h2><p>تمام یادداشت‌های ذخیره‌شده</p></div>
+  <span class="badge" id="noteCount">0 یادداشت</span>
+ </div>
+ <div id="notesList" class="list"></div>
 </section>
 
 <section class="page" id="page-settings">
@@ -435,6 +402,38 @@ tr.clickable:hover {
 <div class="modal-backdrop hidden" id="detailBackdrop" onclick="if(event.target===this)closeDetail()">
  <div class="modal"><button class="modal-close" onclick="closeDetail()">✕</button><div id="detailContent"></div></div>
 </div>
+
+<!-- RULE MODAL -->
+<div class="modal-backdrop hidden" id="ruleBackdrop" onclick="if(event.target===this)closeRuleForm()">
+ <div class="modal rule-modal">
+  <button class="modal-close" onclick="closeRuleForm()">✕</button>
+  <h2>افزودن قانون معاملاتی</h2>
+  <p class="small muted">قانون جدید را برای حفظ انضباط معاملاتی ثبت کن.</p>
+  <form id="ruleForm">
+   <div class="field" style="margin-top:20px">
+    <label>عنوان قانون</label>
+    <input id="ruleTitle" required maxlength="100" placeholder="مثلاً: حداکثر دو معامله در روز">
+   </div>
+   <div class="field" style="margin-top:14px">
+    <label>توضیحات قانون</label>
+    <textarea id="ruleDescription" placeholder="توضیحات و جزئیات قانون را بنویس..."></textarea>
+   </div>
+   <div class="form-actions">
+    <button type="submit" class="primary">ذخیره قانون</button>
+    <button type="button" onclick="closeRuleForm()">انصراف</button>
+   </div>
+  </form>
+ </div>
+</div>
+
+<!-- NOTE DETAIL MODAL -->
+<div class="modal-backdrop hidden" id="noteDetailBackdrop" onclick="if(event.target===this)closeNoteDetail()">
+ <div class="modal">
+  <button class="modal-close" onclick="closeNoteDetail()">✕</button>
+  <div id="noteDetailContent"></div>
+ </div>
+</div>
+
 <div class="modal-backdrop hidden image-modal" id="imageBackdrop" onclick="this.classList.add('hidden')"><img id="largeImage" alt="Trade chart"></div>
 <div class="toast" id="toast"></div>
 
@@ -450,7 +449,7 @@ let pendingImages={entry:null,exit:null};
 let selectedStrategy=null,drillState=null;
 
 const blankData=()=>({
- trades:[],rules:[],notes:{},settings:{accountName:"Trading Account",initialBalance:10000,defaultRisk:1,currency:"$"}
+ trades:[],rules:[],notes:[],settings:{accountName:"Trading Account",initialBalance:10000,defaultRisk:1,currency:"$"}
 });
 const safeRead=(key,fallback)=>{
  try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}
@@ -469,6 +468,7 @@ const quality=t=>t.quality||t.qualityLabel||"ثبت‌نشده";
 const isFollowed=t=>t.followed===true||t.followed==="yes"||t.followed==="بله";
 const tradeDate=t=>t.date||"";
 const faDate=d=>d?new Date(d+"T12:00:00").toLocaleDateString("fa-IR"):"—";
+
 function toast(message){
  const el=$("toast");el.textContent=message;el.style.display="block";
  clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display="none",2600);
@@ -479,6 +479,27 @@ async function hashPassword(password){
  return Array.from(new Uint8Array(bytes)).map(b=>b.toString(16).padStart(2,"0")).join("");
 }
 function userDataKey(name){return "rezx_journal_data_v2_"+encodeURIComponent(name.toLowerCase())}
+
+function normalizeNotes(notes){
+ if(Array.isArray(notes)){
+  return notes.filter(n=>n&&typeof n==="object").map(n=>({
+   id:n.id||crypto.randomUUID(),
+   date:n.date||today(),
+   text:String(n.text??n.content??""),
+   createdAt:n.createdAt||Date.now()
+  }));
+ }
+ if(notes&&typeof notes==="object"){
+  return Object.entries(notes).map(([date,text])=>({
+   id:crypto.randomUUID(),
+   date,
+   text:String(text??""),
+   createdAt:new Date(date+"T12:00:00").getTime()||Date.now()
+  })).filter(n=>n.text.trim());
+ }
+ return [];
+}
+
 function loadUserData(name){
  let saved=safeRead(userDataKey(name),null);
  if(!saved){
@@ -491,7 +512,7 @@ function loadUserData(name){
  data={...blankData(),...(saved||{})};
  if(!Array.isArray(data.trades))data.trades=[];
  if(!Array.isArray(data.rules))data.rules=[];
- if(!data.notes||typeof data.notes!=="object")data.notes={};
+ data.notes=normalizeNotes(data.notes);
  if(!data.settings)data.settings=blankData().settings;
  data.trades=data.trades.map(t=>({
   ...t,
@@ -585,6 +606,7 @@ function goPage(page){
  document.querySelectorAll("#mainNav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
  if(page==="analytics")renderAnalytics();
  if(page==="strategies")renderStrategies();
+ if(page==="notes")renderNotes();
 }
 $("mainNav").addEventListener("click",e=>{
  const b=e.target.closest("button[data-page]");if(b)goPage(b.dataset.page);
@@ -940,11 +962,25 @@ function renderRules(){
  <div class="list-item"><div><strong>${esc(r.title)}</strong><small>${esc(r.description||"")}</small></div><button class="danger" onclick="deleteRule(${i})">حذف</button></div>`).join(""):'<div class="empty">هنوز قانونی ثبت نشده است.</div>';
 }
 function addRule(){
- const title=prompt("عنوان قانون معاملاتی:");
- if(!title||!title.trim())return;
- const description=prompt("توضیحات قانون:")||"";
- data.rules.push({title:title.trim(),description});saveData();renderRules();
+ $("ruleForm").reset();
+ $("ruleBackdrop").classList.remove("hidden");
+ setTimeout(()=>$("ruleTitle").focus(),100);
 }
+function closeRuleForm(){
+ $("ruleBackdrop").classList.add("hidden");
+}
+$("ruleForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const title=$("ruleTitle").value.trim();
+ const description=$("ruleDescription").value.trim();
+ if(!title){toast("عنوان قانون را وارد کن.");return}
+ data.rules.push({title,description,createdAt:Date.now()});
+ if(saveData()){
+  closeRuleForm();
+  renderRules();
+  toast("قانون جدید ذخیره شد.");
+ }
+});
 function deleteRule(i){
  if(!confirm("این قانون حذف شود؟"))return;
  data.rules.splice(i,1);saveData();renderRules();
@@ -952,11 +988,54 @@ function deleteRule(i){
 
 /* NOTES */
 function saveNote(){
- data.notes[today()]=$("dailyNote").value;
- saveData();$("noteStatus").textContent="ذخیره شد · "+new Date().toLocaleTimeString("fa-IR");
+ const text=$("dailyNote").value.trim();
+ if(!text){toast("متن یادداشت را وارد کن.");return}
+ const note={
+  id:crypto.randomUUID(),
+  date:today(),
+  text,
+  createdAt:Date.now()
+ };
+ data.notes.push(note);
+ if(saveData()){
+  $("dailyNote").value="";
+  $("noteStatus").textContent="یادداشت با موفقیت ذخیره شد.";
+  renderNotes();
+  toast("یادداشت ذخیره شد.");
+ }
 }
 function renderNotes(){
- $("dailyNote").value=data.notes[today()]||"";
+ const notes=[...data.notes].sort((a,b)=>(Number(b.createdAt)||0)-(Number(a.createdAt)||0));
+ $("noteCount").textContent=notes.length+" یادداشت";
+ $("notesList").innerHTML=notes.length?notes.map(n=>`
+  <div class="note-item">
+   <div class="note-item-content">
+    <strong>${faDate(n.date)}</strong>
+    <div class="note-preview">${esc(n.text).replace(/\n/g,"<br>").slice(0,180)}${n.text.length>180?"...":""}</div>
+    <div class="note-date">${new Date(Number(n.createdAt)||Date.now()).toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"})}</div>
+   </div>
+   <div class="note-actions">
+    <button onclick="showNoteDetail('${esc(n.id)}')">مشاهده جزئیات</button>
+   </div>
+  </div>
+ `).join(""):'<div class="empty">هنوز یادداشتی ثبت نکرده‌ای.</div>';
+}
+function showNoteDetail(id){
+ const note=data.notes.find(n=>String(n.id)===String(id));
+ if(!note)return;
+ const dateTime=new Date(Number(note.createdAt)||Date.now());
+ $("noteDetailContent").innerHTML=`
+  <h2>جزئیات یادداشت</h2>
+  <div class="note-date">تاریخ: ${faDate(note.date)} · ساعت: ${dateTime.toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"})}</div>
+  <div class="note-detail-text">${esc(note.text)}</div>
+  <div class="form-actions">
+   <button onclick="closeNoteDetail()">بستن</button>
+  </div>
+ `;
+ $("noteDetailBackdrop").classList.remove("hidden");
+}
+function closeNoteDetail(){
+ $("noteDetailBackdrop").classList.add("hidden");
 }
 
 /* SETTINGS */
@@ -994,6 +1073,7 @@ $("backupFile").addEventListener("change",async e=>{
   if(!Array.isArray(imported.trades))throw Error("invalid");
   if(!confirm("اطلاعات فعلی با پشتیبان جایگزین شود؟"))return;
   data={...blankData(),...imported};
+  data.notes=normalizeNotes(data.notes);
   if(saveData()){renderAll();toast("پشتیبان بازیابی شد.");}
  }catch(err){toast("فایل پشتیبان معتبر نیست.");}
  e.target.value="";
